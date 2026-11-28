@@ -9,7 +9,8 @@ import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 import java.util.concurrent.TimeUnit;
 
-public class Intake extends SubsystemBase {
+public class Intake extends SubsystemBase
+{
     double downPos; ///Todo: change
     double polenOnlyPos; ///Todo: change
     double outtakePos; ///Todo: change
@@ -24,6 +25,7 @@ public class Intake extends SubsystemBase {
     private final MotorEx intakeMotor;
     private final ServoEx intakeServo;
 
+
     public enum INTAKE_STATE{
         DOWN,
         REST,
@@ -32,7 +34,9 @@ public class Intake extends SubsystemBase {
     }
     INTAKE_STATE intakeState = INTAKE_STATE.REST;
 
-    public Intake(HardwareMap hardwareMap){
+
+    public Intake(HardwareMap hardwareMap)
+    {
         this.intakeMotor = new MotorEx(hardwareMap, "int_m");
         intakeMotor.setRunMode(Motor.RunMode.RawPower);
         intakeMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
@@ -44,38 +48,47 @@ public class Intake extends SubsystemBase {
         this.down();
     }
 
-    private void setState(INTAKE_STATE state){
+    private void setState(INTAKE_STATE state)
+    {
         this.intakeState = state;
         timer.reset();
     }
-    public void down(){this.setState(INTAKE_STATE.DOWN);}
-    public void rest(){this.setState(INTAKE_STATE.REST);}
-    public void polenOnly(){this.setState(INTAKE_STATE.POLEN_ONLY);}
-    public void outtake(){this.setState(INTAKE_STATE.OUTTAKE);}
 
-    public void normal(){
-        switch(this.intakeState){
-            case REST:{
+    public void down() {this.setState(INTAKE_STATE.DOWN);}
+    public void rest() {this.setState(INTAKE_STATE.REST);}
+    public void polenOnly() {this.setState(INTAKE_STATE.POLEN_ONLY);}
+    public void outtake() {this.setState(INTAKE_STATE.OUTTAKE);}
+
+    public void normal()
+    {
+        switch(this.intakeState)
+        {
+            case REST:
+            {
                 intakeServo.set(restPos);
             }
-            case DOWN:{
+
+            case DOWN:
+            {
                 intakeServo.set(downPos);
-                if(timer.now(TimeUnit.MILLISECONDS) > min_time){
-                    intakeMotor.setVelocity(intakeVelocity);
-                }
+                if(timer.now(TimeUnit.MILLISECONDS) > min_time)
+                {intakeMotor.setVelocity(intakeVelocity);}
             }
-            case POLEN_ONLY:{
+
+            case POLEN_ONLY:
+            {
                 intakeServo.set(polenOnlyPos);
-                if(timer.now(TimeUnit.MILLISECONDS) > min_time){
-                    intakeMotor.setVelocity(intakeVelocity);
-                }
+                if(timer.now(TimeUnit.MILLISECONDS) > min_time)
+                {intakeMotor.setVelocity(intakeVelocity);}
             }
-            case OUTTAKE:{
+
+            case OUTTAKE:
+            {
                 intakeServo.set(outtakePos);
-                if(timer.now(TimeUnit.MILLISECONDS) > min_time){
-                    intakeMotor.setVelocity(outtakeVelocity);
-                }
+                if(timer.now(TimeUnit.MILLISECONDS) > min_time)
+                {intakeMotor.setVelocity(outtakeVelocity);}
             }
         }
     }
+
 }

@@ -34,6 +34,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot{
     public Slides slides;
     public Intake intake;
     public FlowerMechanism flowerMechanism;
+    public Camera camera;
     public VoltageSensor voltageSensor;
     public ElapsedTime voltageTimer;
     private double cachedVoltage;
@@ -44,6 +45,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot{
         slides = new Slides(hardwareMap);
         intake = new Intake(hardwareMap);
         flowerMechanism = new FlowerMechanism(hardwareMap);
+        camera = new Camera(hardwareMap);
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
 
@@ -54,11 +56,11 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot{
 
     public void initHasMovement() {
         //drive.init(); ///Todo: ceva de genul, acum nu e
-        //camera.init(); ///Todo: ceva de genul, acum nu e
         intake.initialize();
         shooter.initialize();
         slides.initialize();
         flowerMechanism.initialize();
+        camera.initialize();
     }
 
     public double getVoltage() {
