@@ -63,6 +63,7 @@ public class ShotCalculator {
 
     public static double rpmForTargetBallSpeed(double targetBallSpeed){
         if(targetBallSpeed < 0){return Double.NaN;}
+        return Double.NaN;
 
     }
     
