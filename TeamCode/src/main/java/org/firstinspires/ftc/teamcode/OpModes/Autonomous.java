@@ -40,7 +40,7 @@ public class Autonomous extends OpMode
     private final double SHOOT_TIME = 0; // Wait for shooting before starting path
     private final double INTAKE_SPEED = 0.5;
 
-    private final double FIELD_LENGTH = 144; // in pedroPathing coordinates
+    private final double FIELD_LENGTH = 142; // in pedroPathing coordinates
 
     LaunchBoard LaunchBoard = new LaunchBoard();
 
@@ -51,13 +51,14 @@ public class Autonomous extends OpMode
 
 
     //Red bottom
-    private final Pose startBottom = new Pose(56, 9, Math.toRadians(90));
-    private final Pose leftWallBottom = new Pose(24, 36, Math.toRadians(90));
-    private final Pose loadingBottom = new Pose(11, 104, Math.toRadians(90));
+    private final Pose startBottom = new Pose(59, 8.5, Math.toRadians(90));
+    private final Pose sideWallBottom = new Pose(24, 40, Math.toRadians(90));
+    private final Pose loadingBottom = new Pose(11, 100, Math.toRadians(90));
 
     //Red top
-    private final Pose loadingTop = new Pose(loadingBottom.getX(), loadingBottom.getY() ,Math.toRadians(270));
-    private final Pose goalTop = new Pose(56, 108, Math.toRadians(270));
+    private final Pose sideWallTop = new Pose(40, 115, Math.toRadians(270));
+    private final Pose loadingTop = new Pose(loadingBottom.getX(), 115, Math.toRadians(270));
+
 
     private Pose currentPose;
 
@@ -125,7 +126,7 @@ public class Autonomous extends OpMode
             StartRoutine(startBottom);
 
             LaunchBoard.Rev();
-            AddRoutineStep(leftWallBottom, () -> LaunchBoard.Shoot(), 1, SHOOT_TIME, SHOOT_DELAY);
+            AddRoutineStep(sideWallBottom, () -> LaunchBoard.Shoot(), 1, SHOOT_TIME, SHOOT_DELAY);
             AddRoutineStep(loadingBottom, () -> LaunchBoard.Idle(), 1, 0 , 0);
         }
         else
@@ -133,7 +134,7 @@ public class Autonomous extends OpMode
             StartRoutine(MirrorPose(startBottom, false));
 
             LaunchBoard.Rev();
-            AddRoutineStep(goalTop, () -> LaunchBoard.Shoot(), 1, SHOOT_TIME, SHOOT_DELAY);
+            AddRoutineStep(sideWallTop, () -> LaunchBoard.Shoot(), 1, SHOOT_TIME, SHOOT_DELAY);
             AddRoutineStep(loadingTop, () -> LaunchBoard.Idle(), 1, 0, 0);
         }
     }
@@ -150,6 +151,10 @@ public class Autonomous extends OpMode
                 follower.getClosestPose().getPose().getY(),
                 follower.getClosestPose().getPose().getHeading()
         );
+        telemetry.addData("STARTED", "");
+        telemetry.addData("STEP", stepStarted);
+        telemetry.addData("ACTION", actionStarted);
+        telemetry.addData("PATH", pathStarted);
 
         if (opModeTimer.seconds() > 30) {requestOpModeStop();}
     }
@@ -200,7 +205,7 @@ public class Autonomous extends OpMode
 
     /** "Routine" means path chain that follows this structure:
      *  - the end pose of a step is the start pose of the next step
-     *  - only the poses from one alliance (side of the field) is used
+     *  - only the poses from one alliance (side of the field) are used
      */
     private void StartRoutine(Pose start)
     {

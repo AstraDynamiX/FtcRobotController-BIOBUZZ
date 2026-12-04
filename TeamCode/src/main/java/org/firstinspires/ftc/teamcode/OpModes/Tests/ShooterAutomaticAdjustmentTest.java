@@ -21,8 +21,8 @@ import java.io.IOException;
 @TeleOp(group = "tests")
 public class ShooterAutomaticAdjustmentTest extends OpMode
 {
-    public static double GOAL_HEIGHT = 42; //in TODO
-    private final double LAUNCH_HEIGHT = 13.4; //TODO
+    public static double GOAL_HEIGHT = 42; //TODO
+    private final double LAUNCH_HEIGHT = 15.748; //TODO
     public static double LAUNCH_ANGLE_DEGREES = 15; //TODO
     private double LAUNCH_ANGLE;
     //public static double GOAL_ANGLE_DEGREES = 15;
@@ -39,7 +39,7 @@ public class ShooterAutomaticAdjustmentTest extends OpMode
     private MotorEx leftFlywheel;
     private MotorEx rightFlywheel;
 
-    private double distanceToGoal = 0;
+    private double distanceToGoal = 100;
     private double ballExitSpeed = 999999;
     private double flywheelRotSpeed = 0;
 
@@ -89,9 +89,10 @@ public class ShooterAutomaticAdjustmentTest extends OpMode
         if (distanceToGoal == 999999) return;
 
         ballExitSpeed = distanceToGoal / Math.cos(LAUNCH_ANGLE) *
-                Math.sqrt( GRAV_ACCEL / (2 * (distanceToGoal * Math.tan(LAUNCH_ANGLE) - GOAL_HEIGHT)) );
+                Math.sqrt( GRAV_ACCEL / (2 * (distanceToGoal * Math.tan(LAUNCH_ANGLE) - (GOAL_HEIGHT - LAUNCH_HEIGHT))) );
 
-        // TODO calculate the relationship between ballExitSpeed and flywheelSpeed
+        double flywheelRotSpeedRadiansPerSecond = (ballExitSpeed * 2) / FLYWHEEL_RADIUS;
+        flywheelRotSpeed = flywheelRotSpeedRadiansPerSecond / (2*Math.PI) * 60;
 
         if (gamepad1.xWasPressed() && writer != null)
         {
