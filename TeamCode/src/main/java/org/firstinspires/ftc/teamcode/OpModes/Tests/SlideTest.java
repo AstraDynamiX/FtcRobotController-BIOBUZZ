@@ -1,0 +1,33 @@
+package org.firstinspires.ftc.teamcode.OpModes.Tests;
+
+import com.bylazar.configurables.annotations.Configurable;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.seattlesolvers.solverslib.hardware.motors.Motor;
+import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
+
+@Configurable
+@TeleOp(name = "TEST Slide")
+public class SlideTest extends OpMode {
+    public MotorEx slideMotor;
+
+    @Override
+    public void init(){
+        slideMotor = new MotorEx(hardwareMap, "slide_m");
+        slideMotor.setRunMode(Motor.RunMode.PositionControl);
+        slideMotor.setPositionTolerance(10);
+        slideMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT);
+    }
+
+    @Override
+    public void loop(){
+        if(gamepad1.a){slideMotor.setTargetPosition(1370);}
+        if(gamepad1.b){slideMotor.setTargetPosition(0);}
+
+        slideMotor.setPositionCoefficient(0.005);
+        while (!slideMotor.atTargetPosition()) {
+            slideMotor.set(0.75);
+        }
+        telemetry.addData("MOTOR Slide: ", slideMotor.getCurrentPosition());
+    }
+}
