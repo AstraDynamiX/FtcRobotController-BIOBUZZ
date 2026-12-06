@@ -13,6 +13,7 @@ import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 import java.util.Arrays;
 
 
+@Deprecated
 public class SwerveBoard
 {
     private final double TICKS_PER_REV = 28; // TPR for GoBilda 5202 series motor
