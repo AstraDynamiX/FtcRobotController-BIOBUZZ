@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.OpModes.teleop;
 
 import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
@@ -14,7 +15,9 @@ import com.seattlesolvers.solverslib.pedroCommand.HoldPointCommand; //pedro comm
 import org.firstinspires.ftc.teamcode.Mechanisms.test.*; //all subsystems
 import  org.firstinspires.ftc.teamcode.Mechanisms.commands.*; //all commands
 
-public class ExempluCommandbase extends CommandOpMode { //use only CommandOpMode (or !OpMode) not LinearOpMode because of Sloth!
+@TeleOp(name = "EXEMPLU", group = "Exemple")
+public class ExempluCommandbase extends CommandOpMode { 
+    //use only CommandOpMode (or !OpMode!, not preferable) not LinearOpMode because of Sloth!
 
     //a singleton class which abstracts away all subsystems and everything
     //useful to keep track of what is actually a robot action, to debug and
