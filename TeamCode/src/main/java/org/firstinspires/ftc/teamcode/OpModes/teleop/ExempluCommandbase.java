@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.test.*; //all subsystems
 import  org.firstinspires.ftc.teamcode.Mechanisms.commands.*; //all commands
 
 @TeleOp(name = "EXEMPLU", group = "Exemple")
-public class ExempluCommandbase extends CommandOpMode { 
+public class ExempluCommandbase extends CommandOpMode {
     //use only CommandOpMode (or !OpMode!, not preferable) not LinearOpMode because of Sloth!
 
     //a singleton class which abstracts away all subsystems and everything
