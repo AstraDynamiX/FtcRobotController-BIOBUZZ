@@ -37,6 +37,7 @@ public class Intake extends SubsystemBase
 
     public Intake(HardwareMap hardwareMap)
     {
+        //create hardware and set its hardware properties
         this.intakeMotor = new MotorEx(hardwareMap, "in_m");
         intakeMotor.setRunMode(Motor.RunMode.RawPower);
         intakeMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
@@ -44,35 +45,49 @@ public class Intake extends SubsystemBase
         this.intakeServo = new ServoEx(hardwareMap, "in_s");
     }
 
-    public void initialize(){
+    public void initialize()
+    {
+        //has movement
         this.down();
     }
 
     private void setState(INTAKE_STATE state)
     {
+        //it is obvious what it does;
+        //it is private because it seems like
+        //it shouldn't be accessible elsewhere
         this.intakeState = state;
         timer.reset();
     }
 
-    public void down() {
+    public void down()
+    {
         this.setState(INTAKE_STATE.DOWN);
         this.normal();
+        //runs normal() once to actually do the change,
+        //but it is not necessary to do so for it will update next cycle
     }
-    public void rest() {
+    public void rest()
+    {
         this.setState(INTAKE_STATE.REST);
         this.normal();
     }
-    public void polenOnly() {
+    public void polenOnly()
+    {
         this.setState(INTAKE_STATE.POLEN_ONLY);
         this.normal();
     }
-    public void outtake() {
+    public void outtake()
+    {
         this.setState(INTAKE_STATE.OUTTAKE);
         this.normal();
     }
 
     public void normal()
     {
+        //this is the main state machine
+        //it should not use anything outside this subsystem
+        //with the exception of the states
         switch(this.intakeState)
         {
             case REST:
@@ -105,6 +120,17 @@ public class Intake extends SubsystemBase
                 break;
             }
         }
+    }
+
+    public void periodic(){ //runs once per CommandSchedule cycle
+        //for now, periodic() is functionally equivalent with normal()
+        //but I chose to keep periodic separate from the main state machine
+        this.normal();
+
+        //one of the main advantages of this command-based structure is the
+        //fact it can model a number of states equal to the product of the numbers
+        //of states of each subsystem, therefore defining a great number of states as
+        //permutations of the abelian group of states
     }
 
 }

@@ -17,6 +17,7 @@ public class SlideTest extends OpMode {
         slideMotor.setRunMode(Motor.RunMode.PositionControl);
         slideMotor.setPositionTolerance(10);
         slideMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT);
+        slideMotor.stopAndResetEncoder();
     }
 
     @Override
@@ -26,8 +27,9 @@ public class SlideTest extends OpMode {
 
         slideMotor.setPositionCoefficient(0.005);
         while (!slideMotor.atTargetPosition()) {
-            slideMotor.set(0.75);
+            slideMotor.set(0.5);
         }
         telemetry.addData("MOTOR Slide: ", slideMotor.getCurrentPosition());
+        telemetry.addData("MOTOR Slide: ", slideMotor.encoder.getPosition());
     }
 }

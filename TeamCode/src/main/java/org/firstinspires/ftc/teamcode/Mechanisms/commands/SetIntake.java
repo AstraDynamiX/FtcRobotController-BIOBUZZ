@@ -14,7 +14,7 @@ public class SetIntake extends CommandBase {
         REST,
         INTAKE_ALL
     }
-    private final INTAKING_STATE intakingState;
+    private INTAKING_STATE intakingState;
     public SetIntake(INTAKING_STATE intakingState){
         robot = Robot.getInstance();
         this.intakingState = intakingState;

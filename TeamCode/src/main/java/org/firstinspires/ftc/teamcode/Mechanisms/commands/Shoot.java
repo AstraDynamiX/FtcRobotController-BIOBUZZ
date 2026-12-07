@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.Mechanisms.commands;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandBase;
 
-import org.firstinspires.ftc.teamcode.Mathematics.Formulas;
+import org.firstinspires.ftc.teamcode.Mathematics.Formulas; //ignore the error, it exists and it works
 import org.firstinspires.ftc.teamcode.Mechanisms.test.Robot;
 import org.firstinspires.ftc.teamcode.Mechanisms.test.Shooter;
 

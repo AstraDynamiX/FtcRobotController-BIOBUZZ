@@ -5,14 +5,14 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
-import org.firstinspires.ftc.teamcode.Mathematics.Formulas;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Drive extends SubsystemBase {
 
-    private Follower follower;
+    public Follower follower;
 
     public Drive (HardwareMap hardwareMap){
         follower = Constants.create(hardwareMap);
