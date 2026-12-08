@@ -7,6 +7,8 @@ import org.firstinspires.ftc.teamcode.Mechanisms.test.*;
 
 import java.util.concurrent.TimeUnit;
 
+
+@Deprecated
 public class ShootPolen extends CommandBase {
     private final Robot robot;
     private ElapsedTime timer;
