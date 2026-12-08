@@ -29,6 +29,23 @@ public class Shoot extends CommandBase {
         addRequirements(robot.shooter, robot.slides);
     }
 
+    public Shoot(Shooter.Ball_type[] balls) throws IllegalArgumentException{
+        robot = Robot.getInstance();
+        if (balls.length != 4)
+        {
+            throw new IllegalArgumentException("Array balls must have length 4!");
+        }
+        else
+        {
+            this.balls[0] = balls[0];
+            this.balls[1] = balls[1];
+            this.balls[2] = balls[2];
+            this.balls[3] = balls[3];
+        }
+
+        addRequirements(robot.shooter, robot.slides);
+    }
+
     @Override
     public void initialize(){
         robot.shooter.setSlots(balls[0], balls[1], balls[2], balls[3]);
