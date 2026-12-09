@@ -1,9 +1,9 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.commands;
+package org.firstinspires.ftc.teamcode.Commands;
 
 import com.pedropathing.paths.Path;
 import com.seattlesolvers.solverslib.command.CommandBase;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.test.Robot;
+import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
 public class FollowPath extends CommandBase {
     private Robot robot;

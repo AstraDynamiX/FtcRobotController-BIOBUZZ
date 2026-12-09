@@ -1,9 +1,8 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.commands;
+package org.firstinspires.ftc.teamcode.Commands;
 
 import com.seattlesolvers.solverslib.command.CommandBase;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.test.Intake;
-import org.firstinspires.ftc.teamcode.Mechanisms.test.Robot;
+import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
 public class SetIntake extends CommandBase {
     private final Robot robot;
@@ -66,6 +65,6 @@ public class SetIntake extends CommandBase {
 
     @Override
     public boolean isFinished(){
-        return robot.slides.isFull();
+        return false; //TODO
     }
 }

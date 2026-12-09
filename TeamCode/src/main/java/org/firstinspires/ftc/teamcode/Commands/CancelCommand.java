@@ -1,9 +1,9 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.commands;
+package org.firstinspires.ftc.teamcode.Commands;
 
 import com.seattlesolvers.solverslib.command.CommandBase;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.test.Robot;
+import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
 public class CancelCommand extends CommandBase {
     private final Robot robot;

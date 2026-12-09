@@ -12,8 +12,11 @@ import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import com.seattlesolvers.solverslib.pedroCommand.HoldPointCommand; //pedro command
 
-import org.firstinspires.ftc.teamcode.Mechanisms.test.*; //all subsystems
-import  org.firstinspires.ftc.teamcode.Mechanisms.commands.*; //all commands
+import org.firstinspires.ftc.teamcode.Commands.SetIntake;
+import org.firstinspires.ftc.teamcode.Commands.Shoot;
+import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
+import org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
+
 
 @TeleOp(name = "EXEMPLU", group = "Exemple")
 public class ExempluCommandbase extends CommandOpMode {
@@ -37,7 +40,7 @@ public class ExempluCommandbase extends CommandOpMode {
 
         Button shootButton = new GamepadButton(operator, GamepadKeys.Button.CROSS)
                 .whenPressed(
-                        new Shoot(Shooter.Ball_type.NECTAR,Shooter.Ball_type.NECTAR,Shooter.Ball_type.NECTAR,Shooter.Ball_type.NECTAR),
+                        new Shoot(Shooter.SlotStatus.NECTAR, Shooter.SlotStatus.NECTAR, Shooter.SlotStatus.NECTAR, Shooter.SlotStatus.NECTAR),
                         false
                 );
         Button startIntakeButton = new GamepadButton(driver, GamepadKeys.Button.CIRCLE)

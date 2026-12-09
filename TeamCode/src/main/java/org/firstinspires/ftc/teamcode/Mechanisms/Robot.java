@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.test;
+package org.firstinspires.ftc.teamcode.Mechanisms;
 
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.lynx.LynxModule;
@@ -10,18 +10,21 @@ import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
 //singleton Robot class
-public class Robot extends com.seattlesolvers.solverslib.command.Robot{
+public class Robot extends com.seattlesolvers.solverslib.command.Robot
+{
     private static final Robot instance = new Robot();
     public static Robot getInstance() {
         return instance;
     }
 
-    public enum OP_MODE_TYPE{
+    public enum OP_MODE_TYPE
+    {
         AUTO,
         TELEOP
     }
 
-    public enum AllianceColor {
+    public enum AllianceColor
+    {
         BLUE(1), RED(-1);
 
         private final int multiplier;
@@ -35,18 +38,22 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot{
         }
     }
 
+    public static double VOLTAGE_SENSOR_POLLING_RATE = 5; // Hertz
+
     public Drive drive;
     public Shooter shooter;
-    public Slides slides;
+    public Lift lift;
     public Intake intake;
+    public SlotReading slotReading;
     public FlowerMechanism flowerMechanism;
     public Camera camera;
+
     public VoltageSensor voltageSensor;
     public ElapsedTime voltageTimer;
     private double cachedVoltage;
-    public static double VOLTAGE_SENSOR_POLLING_RATE = 5; // Hertz
 
-    public void init(HardwareMap hardwareMap, OP_MODE_TYPE opModeType){
+    public void init(HardwareMap hardwareMap, OP_MODE_TYPE opModeType)
+    {
         drive = new Drive(hardwareMap);
         //shooter = new Shooter(hardwareMap);
         //slides = new Slides(hardwareMap);

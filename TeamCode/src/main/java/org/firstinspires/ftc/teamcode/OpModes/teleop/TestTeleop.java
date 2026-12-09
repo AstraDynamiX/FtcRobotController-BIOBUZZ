@@ -10,7 +10,7 @@ import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import com.seattlesolvers.solverslib.hardware.motors.MotorGroup;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.test.Robot;
+import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
 @Configurable
 @TeleOp(name = "TEST Drive")
