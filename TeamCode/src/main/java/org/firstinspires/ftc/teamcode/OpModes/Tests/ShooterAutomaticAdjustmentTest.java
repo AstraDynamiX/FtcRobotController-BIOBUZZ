@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
-import static org.firstinspires.ftc.teamcode.Mechanisms.Extra.GRAV_ACCEL;
+import static org.firstinspires.ftc.teamcode.Functions.Extra.GRAV_ACCEL;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;

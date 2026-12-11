@@ -8,32 +8,27 @@ import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 public class Lift extends SubsystemBase
 {
-    private int upPos; ///Todo: change //in ticks
-    private int downPos; ///Todo: change //in ticks
-    private int middlePos; ///Todo: change //in ticks
+    private int UP_POS; //TODO
+    private int DOWN_POS; //TODO
+    private int MIDDLE_POS; //TODO
 
-    private double freePos; ///Todo: change
-    private double stopPos; ///Todo: change
+    private final MotorEx liftMotor;
 
-    private final MotorEx slidesMotor;
-    private final ServoEx stopperServo;
-
-    public enum SLIDES_STATE{
+    public enum LIFT_STATE
+    {
         UP,
         DOWN,
         MIDDLE
     }
-    private SLIDES_STATE slidesState = SLIDES_STATE.DOWN;
+    private LIFT_STATE liftState = LIFT_STATE.DOWN;
 
 
     public Lift(HardwareMap hardwareMap)
     {
-        slidesMotor = new MotorEx(hardwareMap, "slide_m");
-        slidesMotor.setRunMode(Motor.RunMode.PositionControl);
-        slidesMotor.setPositionTolerance(10);
-        slidesMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
-
-        stopperServo = new ServoEx(hardwareMap, "stopper_s");
+        liftMotor = new MotorEx(hardwareMap, "lift");
+        liftMotor.setRunMode(Motor.RunMode.PositionControl);
+        liftMotor.setPositionTolerance(10);
+        liftMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
     }
 
     public void initialize()
@@ -42,30 +37,29 @@ public class Lift extends SubsystemBase
     }
 
     public void up(){
-        slidesState = SLIDES_STATE.UP;
+        liftState = LIFT_STATE.UP;
     }
     public void middle(){
-        slidesState = SLIDES_STATE.MIDDLE;
+        liftState = LIFT_STATE.MIDDLE;
     }
     public void down(){
-        slidesState = SLIDES_STATE.DOWN;
+        liftState = LIFT_STATE.DOWN;
     }
 
-    public SLIDES_STATE getSlidesState() {return slidesState;}
-
+    public LIFT_STATE getLiftState() {return liftState;}
 
     public void normal()
     {
-        switch (slidesState)
+        switch (liftState)
         {
             case UP:
-            {slidesMotor.setTargetPosition(upPos);}
+            {liftMotor.setTargetPosition(UP_POS);}
 
             case MIDDLE:
-            {slidesMotor.setTargetPosition(middlePos);}
+            {liftMotor.setTargetPosition(MIDDLE_POS);}
 
             case DOWN:
-            {slidesMotor.setTargetPosition(downPos);}
+            {liftMotor.setTargetPosition(DOWN_POS);}
         }
     }
 

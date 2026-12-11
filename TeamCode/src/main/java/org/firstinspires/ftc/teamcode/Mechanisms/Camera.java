@@ -9,7 +9,8 @@ public class Camera extends SubsystemBase
 {
     private Limelight3A limelight;
 
-    public enum PIPELINE {
+    public enum PIPELINE
+    {
         POLEN(0), BLUE(1), RED(2), APRIL_TAGS(3);
 
         private final int number;
@@ -27,7 +28,6 @@ public class Camera extends SubsystemBase
     public Camera(HardwareMap hardwareMap)
     {
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
-
     }
 
     public void initialize()

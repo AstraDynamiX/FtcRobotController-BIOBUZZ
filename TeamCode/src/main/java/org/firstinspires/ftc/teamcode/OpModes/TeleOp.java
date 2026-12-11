@@ -1,18 +1,20 @@
 package org.firstinspires.ftc.teamcode.OpModes;
 
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
+import com.seattlesolvers.solverslib.command.CommandScheduler;
+import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.button.Button;
 import com.seattlesolvers.solverslib.command.button.GamepadButton;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
+import com.seattlesolvers.solverslib.pedroCommand.HoldPointCommand;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.LaunchBoard;
 import org.firstinspires.ftc.teamcode.Commands.SetIntake;
 import org.firstinspires.ftc.teamcode.Commands.Shoot;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
-import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp")
 public class TeleOp extends CommandOpMode
@@ -20,19 +22,12 @@ public class TeleOp extends CommandOpMode
     private final double MOTOR_MULTIPLIER = 0.95;
     private final double STRAFE_MULTIPLIER = 1.4;
 
-    public ElapsedTime timer;
     public Robot robot;
+    public ElapsedTime timer;
 
-    //Init loop booleans
+    // Init loop booleans
     private boolean redAlliance = false;
     private boolean confirmed = false;
-
-    private int launchState = 0;
-    private double flywheelMultiplier = 475;
-    private boolean autoAdjustment = false;
-    private boolean robotCentricDrive = true;
-    private boolean outtake = false;
-
 
     GamepadEx driver1 = new GamepadEx(gamepad1);
     GamepadEx driver2 = new GamepadEx(gamepad2);
@@ -49,25 +44,41 @@ public class TeleOp extends CommandOpMode
                 );
         Button startIntakeButton = new GamepadButton(driver2, GamepadKeys.Button.CIRCLE)
                 .whenPressed(
-                        new SetIntake(SetIntake.INTAKING_STATE.INTAKE_ALL), //this is a command
+                        new SetIntake(SetIntake.INTAKE_STATE.INTAKE_ALL),
                         true
                 );
-        //Trigger objects can also be created and used to bind commands
-        //such objects can be composed of multiple buttons and/or conditions
+        // Trigger objects can also be created and used to bind commands
+        // Such objects can be composed of multiple buttons and/or conditions
     }
 
     @Override
     public void initialize()
     {
-        follower = Constants.createFollower(hardwareMap);
-        follower.setStartingPose(startingPose == null ? new Pose() : startingPose);
-        follower.update();
+        super.reset(); // Reset CommandScheduler
 
-        telemetry.addData("BOOTED:", "");
+        robot = Robot.getInstance();
+        robot.init(hardwareMap, Robot.OP_MODE_TYPE.TELEOP);
+
+        register( // All subsystems
+                robot.drive,
+                robot.intake,
+                robot.lift,
+                robot.shooter,
+                robot.flowerMechanism,
+                robot.camera
+        );
+        //schedule( /*all commands which are to run on init*/);
+
+        this.configureBindings();
+
+        robot.drive.setDefaultCommand(
+                new InstantCommand
+                (()-> {robot.drive.driveRobotCentric(driver1.getLeftY(), driver1.getLeftX(), driver1.getRightX());})
+        );
     }
 
     @Override
-    public void init_loop()
+    public void initialize_loop()
     {
         if (confirmed)
         {telemetry.addData("CONFIRMED", (redAlliance) ? "red" : "blue");}
@@ -79,7 +90,6 @@ public class TeleOp extends CommandOpMode
             if (gamepad1.a)
             {
                 confirmed = true;
-                LaunchBoard.init(hardwareMap, redAlliance);
             }
 
             telemetry.addData("", "() - change alliance, X - confirm");
@@ -88,83 +98,32 @@ public class TeleOp extends CommandOpMode
     }
 
     @Override
-    public void start()
+    public void preRun()
     {
-        //LaunchBoard.start();
-        follower.startTeleopDrive(true);
+        timer = new ElapsedTime();
+        robot.start();
     }
 
     @Override
-    public void loop()
+    public void run()
     {
-        follower.setTeleOpDrive(
-                -gamepad1.left_stick_y * MOTOR_MULTIPLIER / (gamepad1.left_trigger+1),
-                -gamepad1.left_stick_x * MOTOR_MULTIPLIER * STRAFE_MULTIPLIER / (gamepad1.left_trigger+1),
-                -gamepad1.right_stick_x * MOTOR_MULTIPLIER / (gamepad1.left_trigger+1),
-                robotCentricDrive
-        );
-        follower.update();
-
-        /*if (gamepad1.optionsWasPressed())
-        {autoAdjustment = !autoAdjustment;}*/
-
-        if (gamepad1.shareWasPressed())
-        {robotCentricDrive = !robotCentricDrive;}
-
-        //Shooting
-        if (gamepad1.leftBumperWasPressed())
+        //if somebody is driving, drive, else hold position not to be pushed
+        if(Math.max(Math.max(driver1.getLeftY(), driver1.getLeftX()),driver1.getRightX()) > 1e-3)
         {
-            switch (launchState)
-            {
-                case 0: LaunchBoard.Intake(); break;
-                case 1: LaunchBoard.Rev(); break;
-            }
-            launchState++;
-            if (launchState == 2) {launchState = 0;}
+            // Pedro command
+            schedule(new HoldPointCommand(robot.drive.follower, new Pose(0,0,0), false));
         }
 
-        if(gamepad1.x)
-        {
-            outtake = true;
-            LaunchBoard.Outtake();
-        }
-        if (!gamepad1.x && outtake)
-        {
-            outtake = false;
-            LaunchBoard.Intake();
-        }
+        ///* THIS IS HIGHLY IMPORTANT *\\\
+        /// DO NOT DELETE ANYTHING IN run() AFTER THIS COMMENT
+        CommandScheduler.getInstance().run(); //this runs the command loop
 
-        if (gamepad1.rightBumperWasPressed())
-        {LaunchBoard.Shoot();}
-
-        if (gamepad1.y)
-        {LaunchBoard.Idle();}
-
-        //Flywheel and angle adjustment
-        if (gamepad1.dpadUpWasPressed())
-        {flywheelMultiplier += 12.5;}
-
-        if (gamepad1.dpadDownWasPressed())
-        {flywheelMultiplier -= 12.5;}
-
-        //Functions that get called every loop with no input condition
-        LaunchBoard.UpdateLaunch(autoAdjustment, flywheelMultiplier);
-
-        // ------ Telemetry ------
-        telemetry.addData("ROBOT CENTRIC", robotCentricDrive);
-        telemetry.addData("AUTO ADJUSTMENT", autoAdjustment);
-        telemetry.addData("DISTANCE", LaunchBoard.getDistance());
-        telemetry.addData("LAUNCH ANGLE", LaunchBoard.getLaunchAngle());
-        telemetry.addData("LAUNCH SPEED", LaunchBoard.getFlywheelSpeed());
-
-        if (!autoAdjustment)
-        {telemetry.addData("FLYWHEEL MULTIPLIER", flywheelMultiplier);}
+        /*the CommandScheduler runs stuff in this order:
+         * 1 -> subsystem periodic() methods
+         * 2 -> button polling and trigger bound commands
+         * 3 -> execute running commands and finish interrupted/completed ones
+         * 4 -> schedule default commands for idle subsystems
+         * */
     }
-
-    /*@Override
-    public void stop()
-    {
-        LaunchBoard.stop();
-    }*/
 
 }

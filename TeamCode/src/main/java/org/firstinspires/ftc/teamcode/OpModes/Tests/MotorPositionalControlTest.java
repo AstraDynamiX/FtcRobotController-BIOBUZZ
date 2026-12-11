@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
-import static org.firstinspires.ftc.teamcode.Mechanisms.Extra.ComputeTargetAngle;
+import static org.firstinspires.ftc.teamcode.Functions.Extra.ComputeTargetAngle;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;

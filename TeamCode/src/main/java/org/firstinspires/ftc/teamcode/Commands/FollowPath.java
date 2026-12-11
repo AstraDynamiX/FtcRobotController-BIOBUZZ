@@ -5,11 +5,13 @@ import com.seattlesolvers.solverslib.command.CommandBase;
 
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
-public class FollowPath extends CommandBase {
+public class FollowPath extends CommandBase
+{
     private Robot robot;
     private final Path path;
 
-    public FollowPath(Path path){
+    public FollowPath(Path path)
+    {
         this.path = path;
         robot = Robot.getInstance();
 
@@ -17,22 +19,26 @@ public class FollowPath extends CommandBase {
     }
 
     @Override
-    public void initialize(){
+    public void initialize()
+    {
         robot.drive.follower.follow(path);
     }
 
     @Override
-    public void execute(){
+    public void execute()
+    {
         robot.drive.follower.update();
     }
 
     @Override
-    public void end(boolean interrupted){
+    public void end(boolean interrupted)
+    {
         robot.drive.follower.hold(robot.drive.follower.pose());
     }
 
     @Override
-    public boolean isFinished(){
+    public boolean isFinished()
+    {
         return robot.drive.follower.isBusy();
     }
 }

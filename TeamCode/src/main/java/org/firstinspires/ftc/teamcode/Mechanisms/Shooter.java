@@ -12,13 +12,17 @@ public class Shooter extends SubsystemBase
 {
     private double RAMP_POLLEN_POS; //TODO
     private double RAMP_NECTAR_POS; //TODO
-    private double spinUpVel; //TODO
+    private double SUPPORT_FREE_POS; //TODO
+    private double SUPPORT_STOP_POS; //TODO
 
-    private double targetVel;
-    private double velocityTolerance;
+    private double SPIN_UP_VEL; //TODO
+    private double VEL_TOLERANCE; //TODO
 
     private final MotorGroup flywheelMotor;
+    private final ServoEx supportServo;
     private final ServoEx[] rampServos = new ServoEx[4];
+
+    private double targetVel;
 
 
     public enum STOPPER_STATE
@@ -38,6 +42,8 @@ public class Shooter extends SubsystemBase
                 new MotorEx(hardwareMap, "flywheelLeft"),
                 new MotorEx(hardwareMap, "flywheelRight").setInverted(true)
         );
+
+        supportServo = new ServoEx(hardwareMap, "support");
     }
 
     public void setupShooters(SlotReading.SlotStatus[] slotStatuses)
@@ -55,24 +61,24 @@ public class Shooter extends SubsystemBase
     }
 
     public void spinUp(){
-        flywheelMotor.set(spinUpVel);
+        flywheelMotor.set(SPIN_UP_VEL);
     }
 
     public boolean isSpunUp(double tolerance)
-    {return Math.abs(flywheelMotor.getVelocity() - spinUpVel) <= tolerance;}
+    {return Math.abs(flywheelMotor.getVelocity() - SPIN_UP_VEL) <= tolerance;}
 
     public boolean isSpunUp()
-    {return Math.abs(flywheelMotor.getVelocity() - spinUpVel) <= velocityTolerance;}
+    {return Math.abs(flywheelMotor.getVelocity() - SPIN_UP_VEL) <= VEL_TOLERANCE;}
 
     public void setFlywheelVelocity(double targetVelocity){
         this.targetVel = targetVelocity;
     }
 
     public boolean isAtTargetVelocity(double tolerance)
-    {return Math.abs(flywheelMotor.getVelocity() - spinUpVel) <= tolerance;}
+    {return Math.abs(flywheelMotor.getVelocity() - SPIN_UP_VEL) <= tolerance;}
 
     public boolean isAtTargetVelocity()
-    {return Math.abs(flywheelMotor.getVelocity() - spinUpVel) <= velocityTolerance;}
+    {return Math.abs(flywheelMotor.getVelocity() - SPIN_UP_VEL) <= VEL_TOLERANCE;}
 
     public void stopperDown(){
         stopperState = STOPPER_STATE.STOP;
@@ -87,18 +93,18 @@ public class Shooter extends SubsystemBase
     {
         flywheelMotor.setRunMode(Motor.RunMode.VelocityControl);
 
-        flywheelMotor.setVeloCoefficients(0.05, 0.01, 0.31); ///Todo: change
+        flywheelMotor.setVeloCoefficients(0.05, 0.01, 0.31); //TODO
         double[] coeffs = flywheelMotor.getVeloCoefficients();
         double kP = coeffs[0];
         double kI = coeffs[1];
         double kD = coeffs[2];
 
-        flywheelMotor.setFeedforwardCoefficients(0.92, 0.47); ///Todo: change
+        flywheelMotor.setFeedforwardCoefficients(0.92, 0.47); //TODO
         double[] ffCoeffs = flywheelMotor.getFeedforwardCoefficients();
         double kS = ffCoeffs[0];
         double kV = ffCoeffs[1];
 
-        flywheelMotor.setFeedforwardCoefficients(0.92, 0.47, 0.3); ///Todo: change
+        flywheelMotor.setFeedforwardCoefficients(0.92, 0.47, 0.3); //TODO
         ffCoeffs = flywheelMotor.getFeedforwardCoefficients();
 
         this.stopperFree();

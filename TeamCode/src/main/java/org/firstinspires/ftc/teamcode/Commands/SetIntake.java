@@ -4,46 +4,59 @@ import com.seattlesolvers.solverslib.command.CommandBase;
 
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
-public class SetIntake extends CommandBase {
+public class SetIntake extends CommandBase
+{
     private final Robot robot;
-    public enum INTAKING_STATE{
+
+    public enum INTAKE_STATE
+    {
         FLOWER,
-        POLEN_ONLY,
+        POLLEN_ONLY,
         OUTTAKE,
         REST,
         INTAKE_ALL
     }
-    private INTAKING_STATE intakingState;
-    public SetIntake(INTAKING_STATE intakingState){
+    private INTAKE_STATE intakeState;
+
+
+    public SetIntake(INTAKE_STATE intakeState)
+    {
         robot = Robot.getInstance();
-        this.intakingState = intakingState;
+        this.intakeState = intakeState;
         addRequirements(robot.intake, robot.flowerMechanism);
     }
 
     @Override
-    public void initialize(){
-        switch (intakingState){
-            case INTAKE_ALL:{
+    public void initialize()
+    {
+        switch (intakeState)
+        {
+            case INTAKE_ALL:
+            {
                 robot.flowerMechanism.up();
                 robot.intake.down();
                 break;
             }
-            case POLEN_ONLY:{
+            case POLLEN_ONLY:
+            {
                 robot.flowerMechanism.up();
-                robot.intake.polenOnly();
+                robot.intake.pollenOnly();
                 break;
             }
-            case OUTTAKE:{
+            case OUTTAKE:
+            {
                 robot.flowerMechanism.up();
                 robot.intake.outtake();
                 break;
             }
-            case FLOWER:{
+            case FLOWER:
+            {
                 robot.flowerMechanism.down();
                 robot.intake.rest();
                 break;
             }
-            case REST:{
+            case REST:
+            {
                 robot.flowerMechanism.up();
                 robot.intake.rest();
                 break;
@@ -52,19 +65,17 @@ public class SetIntake extends CommandBase {
     }
 
     @Override
-    public void execute(){
+    public void execute()
+    {
         robot.flowerMechanism.normal();
         robot.intake.normal();
     }
 
     @Override
-    public void end(boolean interrupted){
+    public void end(boolean interrupted)
+    {
         robot.flowerMechanism.up();
         robot.intake.rest();
     }
 
-    @Override
-    public boolean isFinished(){
-        return false; //TODO
-    }
 }

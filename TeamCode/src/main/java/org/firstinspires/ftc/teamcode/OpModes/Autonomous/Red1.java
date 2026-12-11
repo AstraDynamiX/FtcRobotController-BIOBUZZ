@@ -1,22 +1,7 @@
-package org.firstinspires.ftc.teamcode.OpModes.autonomous;
+package org.firstinspires.ftc.teamcode.OpModes.Autonomous;
 
-import static com.pedropathing.api.Paths.*;
-import com.pedropathing.api.Paths;
 
-import com.pedropathing.api.PoseFactory;
-import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
-import com.pedropathing.paths.interpolator.Interpolator;
-import com.seattlesolvers.solverslib.command.CommandOpMode;
-import com.seattlesolvers.solverslib.command.CommandScheduler;
-import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
-import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
-import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
-
-import org.firstinspires.ftc.teamcode.Mechanisms.commands.*;
-import org.firstinspires.ftc.teamcode.Mechanisms.test.*;
-
-public class Red1 extends CommandOpMode
+/*public class Red1 extends CommandOpMode
 {
     /*
     * This is a sample auto for us as single team on the field
@@ -28,7 +13,7 @@ public class Red1 extends CommandOpMode
     * https://visualizer.pedropathing.com/
     * */
 
-    public Robot robot;
+    /*public Robot robot;
 
 
     @Override
@@ -157,4 +142,4 @@ public class Red1 extends CommandOpMode
     public Path gotoShootingPosDown() {
         return Paths.curve(gotoShootingPosDownStart, gotoShootingPosDownControl1, gotoShootingPosDown).linear(gotoShootingPosDownStart, gotoShootingPosDown);
     }
-}
+}*/

@@ -10,17 +10,20 @@ import com.seattlesolvers.solverslib.command.SubsystemBase;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-public class Drive extends SubsystemBase {
-
+public class Drive extends SubsystemBase
+{
     public Follower follower;
 
-    public Drive (HardwareMap hardwareMap){
-        follower = Constants.create(hardwareMap);
-    }
-    public void initialize(Pose startPose){
+    public Drive (HardwareMap hardwareMap)
+    {follower = Constants.create(hardwareMap);}
+
+    public void initialize(Pose startPose)
+    {
         follower.setPose(startPose);
     }
-    public void driveRobotCentric(double forward, double lateral, double turn){
+
+    public void driveRobotCentric(double forward, double lateral, double turn)
+    {
         ManualDrive.driveOrHold(
                 follower,
                 forward,
@@ -29,7 +32,8 @@ public class Drive extends SubsystemBase {
         );
         follower.update(); ///HAS UPDATE
     }
-    public void driveFieldCentric(double y1, double x1, double x2){
+    public void driveFieldCentric(double y1, double x1, double x2)
+    {
         DrivePowers powers = ManualDrive.fieldCentric(
                 y1,
                 x1,
@@ -39,7 +43,7 @@ public class Drive extends SubsystemBase {
         ManualDrive.driveOrHold(follower, powers);
         follower.update(); ///HAS UPDATE
     }
-    public Pose getRawPedroPose(){
-        return follower.pose();
-    }
+
+    public Pose getRawPedroPose()
+    {return follower.pose();}
 }

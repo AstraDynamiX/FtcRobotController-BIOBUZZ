@@ -45,7 +45,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
     public Lift lift;
     public Intake intake;
     public SlotReading slotReading;
-    public FlowerMechanism flowerMechanism;
+    public FlowerRamp flowerMechanism;
     public Camera camera;
 
     public VoltageSensor voltageSensor;
@@ -63,37 +63,35 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
 
-        if (opModeType.equals(OP_MODE_TYPE.AUTO)) {
-            initHasMovement();
-        }
+        if (opModeType.equals(OP_MODE_TYPE.AUTO)) {start();}
     }
 
-    public void initHasMovement() {
+    public void start()
+    {
         drive.initialize(new Pose(0,0,0));
-        //intake.initialize();
+        intake.initialize();
         //shooter.initialize();
         //slides.initialize();
-        //flowerMechanism.initialize();
+        //flowerRamp.initialize();
         //camera.initialize();
     }
 
-    public double getVoltage() {
-        //return 12;
+    public double getVoltage()
+    {
         // this is chopped for loop times
-        if (voltageTimer == null) {
+        if (voltageTimer == null)
+        {
             cachedVoltage = voltageSensor.getVoltage();
             voltageTimer = new ElapsedTime();
             voltageTimer.reset();
-        } else if (voltageTimer.milliseconds() > (1.0 / VOLTAGE_SENSOR_POLLING_RATE) * 1000) {
-            cachedVoltage = voltageSensor.getVoltage();
         }
-        if (Double.isNaN(cachedVoltage) || cachedVoltage <= 0) {
-            cachedVoltage = 12;
-        }
+        else if (voltageTimer.milliseconds() > (1.0 / VOLTAGE_SENSOR_POLLING_RATE) * 1000)
+        {cachedVoltage = voltageSensor.getVoltage();}
+
+        if (Double.isNaN(cachedVoltage) || cachedVoltage <= 0)
+        {cachedVoltage = 999;}
         return cachedVoltage;
     }
-
-
 
 
     public static boolean isDisabled = false;
@@ -101,14 +99,14 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
     /**
      * Following code is copy-pasted from the example provided by Seattle Solvers
      */
-    public void reset() {CommandScheduler.getInstance().reset();    }
+    public void reset() {CommandScheduler.getInstance().reset();}
     public void run() {CommandScheduler.getInstance().run();}
     public void schedule(Command... commands) {CommandScheduler.getInstance().schedule(commands);}
-    public void register(Subsystem... subsystems) {
-        CommandScheduler.getInstance().registerSubsystem(subsystems);
-    }
+    public void register(Subsystem... subsystems) {CommandScheduler.getInstance().registerSubsystem(subsystems);}
+
     public static void disable() {isDisabled = true;}
     public static void enable() {isDisabled = false;}
+
     /**
      * Method to automatically set all hubs to bulk read, greatly reducing loop times.
      * @param hwMap hardwareMap to access hub objects
@@ -119,9 +117,8 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
      *                    a specific hardware is read the second time, even in a loop,
      *                    potentially leading to worse loop times.
      */
-    public void setBulkReading(HardwareMap hwMap, LynxModule.BulkCachingMode cachingMode) {
-        CommandScheduler.getInstance().setBulkReading(hwMap, cachingMode);
-    }
+    public void setBulkReading(HardwareMap hwMap, LynxModule.BulkCachingMode cachingMode)
+    {CommandScheduler.getInstance().setBulkReading(hwMap, cachingMode);}
 
 
 }
