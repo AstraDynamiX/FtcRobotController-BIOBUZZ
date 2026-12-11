@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
 
-public class SlotReading extends SubsystemBase
+public class SlotReader extends SubsystemBase
 {
     public enum SlotStatus
     {
@@ -24,7 +24,7 @@ public class SlotReading extends SubsystemBase
     };
 
 
-    public SlotReading(HardwareMap hardwareMap)
+    public SlotReader(HardwareMap hardwareMap)
     {
         for (int i = 0; i < 4; i++)
         {slotSensors[i] = hardwareMap.get(RevColorSensorV3.class, "slotSensor" + i);}

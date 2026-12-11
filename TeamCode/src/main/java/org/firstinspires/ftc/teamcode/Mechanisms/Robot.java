@@ -44,7 +44,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
     public Shooter shooter;
     public Lift lift;
     public Intake intake;
-    public SlotReading slotReading;
+    public SlotReader slotReader;
     public FlowerRamp flowerMechanism;
     public Camera camera;
 
@@ -74,6 +74,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
         //slides.initialize();
         //flowerRamp.initialize();
         //camera.initialize();
+        //slotReader.initialize();
     }
 
     public double getVoltage()

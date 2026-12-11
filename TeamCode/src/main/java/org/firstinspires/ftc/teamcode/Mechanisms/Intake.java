@@ -38,11 +38,11 @@ public class Intake extends SubsystemBase
 
     public Intake(HardwareMap hardwareMap)
     {
-        this.intakeMotor = new MotorEx(hardwareMap, "intake");
+        this.intakeMotor = new MotorEx(hardwareMap, "in_m");
         intakeMotor.setRunMode(Motor.RunMode.RawPower);
         intakeMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
 
-        this.intakeServo = new ServoEx(hardwareMap, "intakePositioner");
+        this.intakeServo = new ServoEx(hardwareMap, "in_s");
     }
 
     public void initialize()

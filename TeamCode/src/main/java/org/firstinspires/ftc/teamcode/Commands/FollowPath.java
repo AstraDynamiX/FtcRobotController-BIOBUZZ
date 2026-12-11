@@ -5,6 +5,7 @@ import com.seattlesolvers.solverslib.command.CommandBase;
 
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
+@Deprecated
 public class FollowPath extends CommandBase
 {
     private Robot robot;

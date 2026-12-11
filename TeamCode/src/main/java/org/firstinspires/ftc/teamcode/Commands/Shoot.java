@@ -23,13 +23,13 @@ public class Shoot extends CommandBase
     {
         robot = Robot.getInstance();
 
-        addRequirements(robot.shooter, robot.lift, robot.slotReading);
+        addRequirements(robot.shooter, robot.lift, robot.slotReader);
     }
 
     @Override
     public void initialize()
     {
-        robot.shooter.setupShooters(robot.slotReading.getSlotStatuses());
+        robot.shooter.setupShooters(robot.slotReader.getSlotStatuses());
         robot.shooter.setFlywheelVelocity(0);
 
         timer = new ElapsedTime();

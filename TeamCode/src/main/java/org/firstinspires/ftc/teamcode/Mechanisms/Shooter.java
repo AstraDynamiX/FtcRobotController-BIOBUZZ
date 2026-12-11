@@ -1,13 +1,19 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
+import com.seattlesolvers.solverslib.controller.PIDController;
+import com.seattlesolvers.solverslib.controller.wpilibcontroller.SimpleMotorFeedforward;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import com.seattlesolvers.solverslib.hardware.motors.MotorGroup;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
+import org.firstinspires.ftc.teamcode.Functions.Extra;
+import org.jetbrains.annotations.ApiStatus;
 
+@Configurable
 public class Shooter extends SubsystemBase
 {
     private double RAMP_POLLEN_POS; //TODO
@@ -23,6 +29,16 @@ public class Shooter extends SubsystemBase
     private final ServoEx[] rampServos = new ServoEx[4];
 
     private double targetVel;
+
+    public static double kP;
+    public static double kI = 0;
+    public static double kD = 0;
+    PIDController pid = new PIDController(kP, kI, kD);
+
+    public static double kS = 0;
+    public static double kV = 0;
+    public static double kA = 0;
+    SimpleMotorFeedforward ff = new SimpleMotorFeedforward(kS, kV, kA);
 
 
     public enum STOPPER_STATE
@@ -46,8 +62,10 @@ public class Shooter extends SubsystemBase
         supportServo = new ServoEx(hardwareMap, "support");
     }
 
-    public void setupShooters(SlotReading.SlotStatus[] slotStatuses)
+    public void setupShooters(SlotReader.SlotStatus[] slotStatuses)
     {
+        if (slotStatuses.length != 4){throw new IllegalArgumentException("There must be 4 slot statuses!");}
+
         for (int i = 0; i < 4; i++)
         {
             switch (slotStatuses[i])
@@ -56,17 +74,20 @@ public class Shooter extends SubsystemBase
                 case NECTAR: {rampServos[i].set(RAMP_NECTAR_POS);}
             }
 
-            //TODO: set up stopper
+            //TODO: set up stopper , nu cred ca mai avem stopper
         }
     }
 
+    @Deprecated
     public void spinUp(){
         flywheelMotor.set(SPIN_UP_VEL);
     }
 
+    @Deprecated
     public boolean isSpunUp(double tolerance)
     {return Math.abs(flywheelMotor.getVelocity() - SPIN_UP_VEL) <= tolerance;}
 
+    @Deprecated
     public boolean isSpunUp()
     {return Math.abs(flywheelMotor.getVelocity() - SPIN_UP_VEL) <= VEL_TOLERANCE;}
 
@@ -80,9 +101,11 @@ public class Shooter extends SubsystemBase
     public boolean isAtTargetVelocity()
     {return Math.abs(flywheelMotor.getVelocity() - SPIN_UP_VEL) <= VEL_TOLERANCE;}
 
+    @Deprecated
     public void stopperDown(){
         stopperState = STOPPER_STATE.STOP;
     }
+    @Deprecated
     public void stopperFree(){
         stopperState = STOPPER_STATE.FREE;
     }
@@ -91,26 +114,18 @@ public class Shooter extends SubsystemBase
 
     public void initialize()
     {
-        flywheelMotor.setRunMode(Motor.RunMode.VelocityControl);
-
-        flywheelMotor.setVeloCoefficients(0.05, 0.01, 0.31); //TODO
-        double[] coeffs = flywheelMotor.getVeloCoefficients();
-        double kP = coeffs[0];
-        double kI = coeffs[1];
-        double kD = coeffs[2];
-
-        flywheelMotor.setFeedforwardCoefficients(0.92, 0.47); //TODO
-        double[] ffCoeffs = flywheelMotor.getFeedforwardCoefficients();
-        double kS = ffCoeffs[0];
-        double kV = ffCoeffs[1];
-
-        flywheelMotor.setFeedforwardCoefficients(0.92, 0.47, 0.3); //TODO
-        ffCoeffs = flywheelMotor.getFeedforwardCoefficients();
-
+        flywheelMotor.setRunMode(Motor.RunMode.RawPower);
         this.stopperFree();
+        pid.reset();
     }
 
     public void normal(){
-        flywheelMotor.set(targetVel);
+        flywheelMotor.set(Extra.clamp(
+                pid.calculate(flywheelMotor.getCorrectedVelocity(), targetVel) + ff.calculate(targetVel),
+                0,
+                1
+        ));
     }
+
+    public void periodic(){this.normal();}
 }

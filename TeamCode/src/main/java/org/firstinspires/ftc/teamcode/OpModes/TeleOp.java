@@ -9,6 +9,7 @@ import com.seattlesolvers.solverslib.command.button.Button;
 import com.seattlesolvers.solverslib.command.button.GamepadButton;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
+import com.seattlesolvers.solverslib.gamepad.SlewRateLimiter;
 import com.seattlesolvers.solverslib.pedroCommand.HoldPointCommand;
 
 import org.firstinspires.ftc.teamcode.Commands.SetIntake;
@@ -16,7 +17,7 @@ import org.firstinspires.ftc.teamcode.Commands.Shoot;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp")
+@com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp", group = "MAIN")
 public class TeleOp extends CommandOpMode
 {
     private final double MOTOR_MULTIPLIER = 0.95;
@@ -34,15 +35,21 @@ public class TeleOp extends CommandOpMode
 
     private void configureBindings()
     {
-        driver1 = new GamepadEx(gamepad1);
+        driver1 = new GamepadEx(gamepad1)
+                .setJoystickSlewRateLimiters(
+                        new SlewRateLimiter(4.0), // left stick x
+                        new SlewRateLimiter(4.0), // left stick y
+                        new SlewRateLimiter(6.0), // right stick x (turning can respond faster)
+                        null                      // right stick y (not limited)
+                );
         driver2 = new GamepadEx(gamepad2);
 
-        Button shootButton = new GamepadButton(driver1, GamepadKeys.Button.CROSS)
+        driver1.getGamepadButton(GamepadKeys.Button.CROSS)
                 .whenPressed(
                         new Shoot(),
                         false
                 );
-        Button startIntakeButton = new GamepadButton(driver2, GamepadKeys.Button.CIRCLE)
+        driver2.getGamepadButton(GamepadKeys.Button.CIRCLE)
                 .whenPressed(
                         new SetIntake(SetIntake.INTAKE_STATE.INTAKE_ALL),
                         true
@@ -65,7 +72,8 @@ public class TeleOp extends CommandOpMode
                 robot.lift,
                 robot.shooter,
                 robot.flowerMechanism,
-                robot.camera
+                robot.camera,
+                robot.slotReader
         );
         //schedule( /*all commands which are to run on init*/);
 
@@ -84,10 +92,10 @@ public class TeleOp extends CommandOpMode
         {telemetry.addData("CONFIRMED", (redAlliance) ? "red" : "blue");}
         else
         {
-            if (gamepad1.bWasPressed())
+            if (gamepad1.bWasPressed()) //C: NU.
             {redAlliance = !redAlliance;}
 
-            if (gamepad1.a)
+            if (gamepad1.a) //C: Why?
             {
                 confirmed = true;
             }
@@ -108,10 +116,11 @@ public class TeleOp extends CommandOpMode
     public void run()
     {
         //if somebody is driving, drive, else hold position not to be pushed
-        if(Math.max(Math.max(driver1.getLeftY(), driver1.getLeftX()),driver1.getRightX()) > 1e-3)
+        if(Math.max(Math.max(driver1.getLeftY(), driver1.getLeftX()), driver1.getRightX()) > 1e-3)
         {
             // Pedro command
             schedule(new HoldPointCommand(robot.drive.follower, new Pose(0,0,0), false));
+            robot.drive.follower.update();
         }
 
         ///* THIS IS HIGHLY IMPORTANT *\\\

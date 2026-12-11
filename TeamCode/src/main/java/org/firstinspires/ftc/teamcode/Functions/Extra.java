@@ -26,4 +26,9 @@ public class Extra
         return currentAngle + error;
     }
 
+    public static double clamp(double value, double min, double max)
+    {
+        return Math.min(max, Math.max(value, min));
+    }
+
 }
