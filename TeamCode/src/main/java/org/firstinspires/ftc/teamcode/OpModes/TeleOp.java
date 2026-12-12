@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.InstantCommand;
+import com.seattlesolvers.solverslib.command.PerpetualCommand;
 import com.seattlesolvers.solverslib.command.button.Button;
 import com.seattlesolvers.solverslib.command.button.GamepadButton;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
@@ -32,6 +33,7 @@ public class TeleOp extends CommandOpMode
 
     GamepadEx driver1;
     GamepadEx driver2;
+
     TelemetryManager panels;
     PanelsTelemetry panelsTelemetry;
 
@@ -82,7 +84,7 @@ public class TeleOp extends CommandOpMode
         this.configureBindings();
 
         robot.drive.setDefaultCommand(
-                new InstantCommand
+                new PerpetualCommand
                 (()-> {
                     robot.drive.driveRobotCentric(driver1.getLeftY(), driver1.getLeftX(), driver1.getRightX());
                 }, robot.drive)
