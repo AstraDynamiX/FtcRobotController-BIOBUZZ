@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
-import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.controller.PIDController;
@@ -11,9 +10,7 @@ import com.seattlesolvers.solverslib.hardware.motors.MotorGroup;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 import org.firstinspires.ftc.teamcode.Functions.Extra;
-import org.jetbrains.annotations.ApiStatus;
 
-@Configurable
 public class Shooter extends SubsystemBase
 {
     private double RAMP_POLLEN_POS; //TODO
@@ -24,8 +21,7 @@ public class Shooter extends SubsystemBase
     private double SPIN_UP_VEL; //TODO
     private double VEL_TOLERANCE; //TODO
 
-    private final MotorGroup flywheelMotor;
-    private final ServoEx supportServo;
+    public MotorGroup flywheelMotor;
     private final ServoEx[] rampServos = new ServoEx[4];
 
     public static double targetVel;
@@ -51,15 +47,14 @@ public class Shooter extends SubsystemBase
 
     public Shooter(HardwareMap hardwareMap)
     {
-        for (int i = 0; i < 3; i++)
-        {rampServos[i] = hardwareMap.get(ServoEx.class, "ramp" + i);}
+        for (int i = 0; i < 4; i++)
+        {rampServos[i] = new ServoEx(hardwareMap, "ramp" + i);}
 
         flywheelMotor = new MotorGroup(
                 new MotorEx(hardwareMap, "flywheelLeft"),
                 new MotorEx(hardwareMap, "flywheelRight").setInverted(true)
         );
 
-        supportServo = new ServoEx(hardwareMap, "support");
     }
 
     public void setupShooters(SlotReader.SlotStatus[] slotStatuses)
@@ -74,7 +69,6 @@ public class Shooter extends SubsystemBase
                 case NECTAR: {rampServos[i].set(RAMP_NECTAR_POS);}
             }
 
-            //TODO: set up stopper , nu cred ca mai avem stopper
         }
     }
 
@@ -116,20 +110,26 @@ public class Shooter extends SubsystemBase
     {
         flywheelMotor.setRunMode(Motor.RunMode.RawPower);
         this.stopperFree();
+        this.updatePID();
         pid.reset();
     }
 
     public double getVelocity()
     {
-        return flywheelMotor.getCorrectedVelocity();
+        return flywheelMotor.getVelocity();
+    }
+    public void updatePID()
+    {
+        flywheelMotor.setVeloCoefficients(kP, kI, kD);
     }
 
     public void normal() {
-        flywheelMotor.set(Extra.clamp(
-                pid.calculate(flywheelMotor.getCorrectedVelocity(), targetVel) + ff.calculate(targetVel),
+        /*flywheelMotor.set(Extra.clamp(
+                pid.calculate(flywheelMotor.getVelocity(), targetVel) + ff.calculate(targetVel),
                 0,
                 1
-        ));
+        ));*/
+        flywheelMotor.set(targetVel);
     }
 
 

@@ -16,18 +16,18 @@ public class BasicMotorTest extends OpMode
 {
     private final String[] MOTOR_NAMES =
     {
-            "flWheel",
-            "frWheel",
-            "blWheel",
-            "brWheel"
+            "flywheelLeft",
+            "flywheelRight",
+            "lbWheel",
+            "rbWheel"
     }; // Names used in Control Hub config
 
     private final Motor.GoBILDA[] MOTOR_TYPES =
     {
-            Motor.GoBILDA.RPM_312,
-            Motor.GoBILDA.RPM_312,
-            Motor.GoBILDA.RPM_312,
-            Motor.GoBILDA.RPM_312
+            Motor.GoBILDA.RPM_1620,
+            Motor.GoBILDA.RPM_1620,
+            Motor.GoBILDA.RPM_1620,
+            Motor.GoBILDA.RPM_1620
     };
 
     private MotorEx[] motors = new MotorEx[MOTOR_NAMES.length];

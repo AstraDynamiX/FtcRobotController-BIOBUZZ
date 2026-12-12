@@ -1,8 +1,5 @@
 package org.firstinspires.ftc.teamcode.OpModes;
 
-import com.bylazar.panels.Panels;
-import com.bylazar.telemetry.PanelsTelemetry;
-import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
@@ -31,11 +28,16 @@ public class TeleOp extends CommandOpMode
     private boolean redAlliance = false;
     private boolean confirmed = false;
 
+    public static double targetVel = 0.5;
+    public static int testPanels = 0;
+
+    public static double kP = 0.01;
+    public static double kI = 0;
+    public static double kD = 0;
+
     GamepadEx driver1;
     GamepadEx driver2;
 
-    TelemetryManager panels;
-    PanelsTelemetry panelsTelemetry;
 
     private void configureBindings()
     {
@@ -121,21 +123,27 @@ public class TeleOp extends CommandOpMode
     public void run()
     {
         //if somebody is driving, drive, else hold position not to be pushed
-        if(Math.max(Math.max(driver1.getLeftY(), driver1.getLeftX()), driver1.getRightX()) < 1e-3)
+        /*if(Math.max(Math.max(driver1.getLeftY(), driver1.getLeftX()), driver1.getRightX()) < 1e-3)
         {
             // Pedro command
             schedule(new HoldPointCommand(robot.drive.follower, new Pose(0,0,0), false));
             robot.drive.follower.update();
+        }*/
+        robot.drive.driveRobotCentric(driver1.getLeftY(), -driver1.getLeftX(), -driver1.getRightX());
+        
+
+        if(gamepad1.a)
+        {
+            //robot.shooter.flywheelMotor.setVeloCoefficients(kP, kI, kD);
+            robot.shooter.flywheelMotor.set(targetVel);
         }
-
-
-        panels.addData("Current Velocity: ", robot.shooter.getVelocity());
-        panels.update();
+        telemetry.addData("Panels: ", testPanels);
+        telemetry.update();
 
         ///* THIS IS HIGHLY IMPORTANT *\\\
         /// DO NOT DELETE ANYTHING IN run() AFTER THIS COMMENT
         CommandScheduler.getInstance().run(); // This runs the command loop
-
+        robot.drive.follower.update();
         /*the CommandScheduler runs stuff in this order:
          * 1 -> subsystem periodic() methods
          * 2 -> button polling and trigger bound commands

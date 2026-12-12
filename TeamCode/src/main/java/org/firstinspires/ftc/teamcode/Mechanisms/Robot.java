@@ -56,8 +56,8 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
     public void init(HardwareMap hardwareMap, OP_MODE_TYPE opModeType)
     {
         drive = new Drive(hardwareMap);
-        intake = new Intake(hardwareMap);
-        //shooter = new Shooter(hardwareMap);
+        //intake = new Intake(hardwareMap);
+        shooter = new Shooter(hardwareMap);
         //slides = new Slides(hardwareMap);
         //flowerRamp = new FlowerRamp(hardwareMap);
         //camera = new Camera(hardwareMap);
