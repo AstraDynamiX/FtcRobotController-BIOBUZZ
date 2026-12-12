@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -55,7 +56,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
     public void init(HardwareMap hardwareMap, OP_MODE_TYPE opModeType)
     {
         drive = new Drive(hardwareMap);
-        //shooter = new Shooter(hardwareMap);
+        shooter = new Shooter(hardwareMap);
         //slides = new Slides(hardwareMap);
         //intake = new Intake(hardwareMap);
         //flowerMechanism = new FlowerMechanism(hardwareMap);
@@ -68,9 +69,9 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
 
     public void initialize()
     {
-        drive.initialize(new Pose(0,0,0));
-        intake.initialize();
-        //shooter.initialize();
+        drive.initialize(PoseFactory.degrees().of(57, 9.1, 270));
+        //intake.initialize();
+        shooter.initialize();
         //slides.initialize();
         //flowerRamp.initialize();
         //camera.initialize();

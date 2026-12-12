@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.OpModes;
 
+import com.bylazar.panels.Panels;
+import com.bylazar.telemetry.PanelsTelemetry;
+import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
@@ -30,8 +33,10 @@ public class TeleOp extends CommandOpMode
     private boolean redAlliance = false;
     private boolean confirmed = false;
 
-    GamepadEx driver1 = new GamepadEx(gamepad1);
-    GamepadEx driver2 = new GamepadEx(gamepad2);
+    GamepadEx driver1;
+    GamepadEx driver2;
+    TelemetryManager panels;
+    PanelsTelemetry panelsTelemetry;
 
     private void configureBindings()
     {
@@ -42,7 +47,7 @@ public class TeleOp extends CommandOpMode
                         new SlewRateLimiter(6.0), // right stick x (turning can respond faster)
                         null                      // right stick y (not limited)
                 );
-        driver2 = new GamepadEx(gamepad2);
+        /*driver2 = new GamepadEx(gamepad2);
 
         driver1.getGamepadButton(GamepadKeys.Button.CROSS)
                 .whenPressed(
@@ -53,7 +58,7 @@ public class TeleOp extends CommandOpMode
                 .whenPressed(
                         new SetIntake(SetIntake.INTAKE_STATE.INTAKE_ALL),
                         true
-                );
+                );*/
         // Trigger objects can also be created and used to bind commands
         // Such objects can be composed of multiple buttons and/or conditions
     }
@@ -68,12 +73,12 @@ public class TeleOp extends CommandOpMode
 
         register( // All subsystems
                 robot.drive,
-                robot.intake,
-                robot.lift,
-                robot.shooter,
-                robot.flowerMechanism,
-                robot.camera,
-                robot.slotReader
+                //robot.intake,
+                //robot.lift,
+                robot.shooter
+                //robot.flowerMechanism,
+                //robot.camera,
+                //robot.slotReader
         );
         //schedule( /*all commands which are to run on init*/);
 
@@ -81,7 +86,9 @@ public class TeleOp extends CommandOpMode
 
         robot.drive.setDefaultCommand(
                 new InstantCommand
-                (()-> {robot.drive.driveRobotCentric(driver1.getLeftY(), driver1.getLeftX(), driver1.getRightX());})
+                (()-> {
+                    robot.drive.driveRobotCentric(driver1.getLeftY(), driver1.getLeftX(), driver1.getRightX());
+                }, robot.drive)
         );
     }
 
@@ -109,19 +116,23 @@ public class TeleOp extends CommandOpMode
     public void preRun()
     {
         timer = new ElapsedTime();
-        robot.start();
+        robot.initialize();
     }
 
     @Override
     public void run()
     {
         //if somebody is driving, drive, else hold position not to be pushed
-        if(Math.max(Math.max(driver1.getLeftY(), driver1.getLeftX()), driver1.getRightX()) > 1e-3)
+        if(Math.max(Math.max(driver1.getLeftY(), driver1.getLeftX()), driver1.getRightX()) < 1e-3)
         {
             // Pedro command
             schedule(new HoldPointCommand(robot.drive.follower, new Pose(0,0,0), false));
             robot.drive.follower.update();
         }
+
+
+        panels.addData("Current Velocity: ", robot.shooter.getVelocity());
+        panels.update();
 
         ///* THIS IS HIGHLY IMPORTANT *\\\
         /// DO NOT DELETE ANYTHING IN run() AFTER THIS COMMENT

@@ -28,9 +28,9 @@ public class Shooter extends SubsystemBase
     private final ServoEx supportServo;
     private final ServoEx[] rampServos = new ServoEx[4];
 
-    private double targetVel;
+    public static double targetVel;
 
-    public static double kP;
+    public static double kP = 0.01;
     public static double kI = 0;
     public static double kD = 0;
     PIDController pid = new PIDController(kP, kI, kD);
@@ -119,13 +119,19 @@ public class Shooter extends SubsystemBase
         pid.reset();
     }
 
-    public void normal(){
+    public double getVelocity()
+    {
+        return flywheelMotor.getCorrectedVelocity();
+    }
+
+    public void normal() {
         flywheelMotor.set(Extra.clamp(
                 pid.calculate(flywheelMotor.getCorrectedVelocity(), targetVel) + ff.calculate(targetVel),
                 0,
                 1
         ));
     }
+
 
     public void periodic(){this.normal();}
 }

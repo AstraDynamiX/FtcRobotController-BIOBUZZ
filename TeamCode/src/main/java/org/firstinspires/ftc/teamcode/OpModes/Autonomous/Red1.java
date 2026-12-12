@@ -5,6 +5,8 @@ import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.pedropathing.paths.interpolator.Interpolator;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
@@ -13,6 +15,7 @@ import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
 
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
+@Autonomous(name = "RED1")
 public class Red1 extends CommandOpMode
 {
     /*
@@ -36,8 +39,8 @@ public class Red1 extends CommandOpMode
         robot.init(hardwareMap, Robot.OP_MODE_TYPE.TELEOP);
 
         register( //all subsystems
-                robot.drive,
-                robot.intake
+                robot.drive
+                //robot.intake
                 //robot.lift,
                 //robot.shooter,
                 //robot.flowerMechanism,
@@ -84,6 +87,35 @@ public class Red1 extends CommandOpMode
     @Override
     public void run()
     {
+        schedule(new SequentialCommandGroup(
+                //new CancelCommand(),
+                //new Shoot(Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN),
+                new ParallelCommandGroup(
+                        new FollowPathCommand(robot.drive.follower, getFlower1())
+                        //new SetIntake(SetIntake.INTAKING_STATE.FLOWER)
+                ),
+                new ParallelCommandGroup(
+                        new FollowPathCommand(robot.drive.follower, gotoUpShootingPos())
+                        //new SetIntake(SetIntake.INTAKING_STATE.REST)
+                ),
+                //new Shoot(Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN),
+                new ParallelCommandGroup(
+                        new FollowPathCommand(robot.drive.follower, getFlower2())
+                        //new SetIntake(SetIntake.INTAKING_STATE.FLOWER)
+                ),
+                new ParallelCommandGroup(
+                        new FollowPathCommand(robot.drive.follower, gotoShootingPosUp2())
+                        //new SetIntake(SetIntake.INTAKING_STATE.REST)
+                ),
+                new FollowPathCommand(robot.drive.follower, gotoGetLine()),
+                new ParallelCommandGroup(
+                        new FollowPathCommand(robot.drive.follower, gotoGetLine2())
+                        //new SetIntake(SetIntake.INTAKING_STATE.POLEN_ONLY)
+                ),
+                new FollowPathCommand(robot.drive.follower, gotoShootingPosDown())
+                //new Shoot(Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN),
+                //new CancelCommand()
+        ));
 
         ///* THIS IS HIGHLY IMPORTANT *\\\
         /// DO NOT DELETE ANYTHING IN run() AFTER THIS COMMENT
