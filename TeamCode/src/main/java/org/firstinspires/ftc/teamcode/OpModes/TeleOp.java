@@ -84,10 +84,11 @@ public class TeleOp extends CommandOpMode
         this.configureBindings();
 
         robot.drive.setDefaultCommand(
-                new PerpetualCommand
+                new PerpetualCommand(
+                new InstantCommand
                 (()-> {
                     robot.drive.driveRobotCentric(driver1.getLeftY(), driver1.getLeftX(), driver1.getRightX());
-                }, robot.drive)
+                }, robot.drive))
         );
     }
 
