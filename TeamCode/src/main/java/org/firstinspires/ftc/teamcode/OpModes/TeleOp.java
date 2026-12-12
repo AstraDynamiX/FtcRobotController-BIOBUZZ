@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.OpModes;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
@@ -19,6 +20,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp", group = "MAIN")
+@Config
 public class TeleOp extends CommandOpMode
 {
     public Robot robot;
@@ -28,12 +30,12 @@ public class TeleOp extends CommandOpMode
     private boolean redAlliance = false;
     private boolean confirmed = false;
 
-    public static double targetVel = 0.5;
+    public static volatile double targetVel = 0.5;
     public static int testPanels = 0;
 
-    public static double kP = 0.01;
-    public static double kI = 0;
-    public static double kD = 0;
+    public static volatile double kP = 0.01;
+    public static volatile double kI = 0;
+    public static volatile double kD = 0;
 
     GamepadEx driver1;
     GamepadEx driver2;
@@ -130,7 +132,7 @@ public class TeleOp extends CommandOpMode
             robot.drive.follower.update();
         }*/
         robot.drive.driveRobotCentric(driver1.getLeftY(), -driver1.getLeftX(), -driver1.getRightX());
-        
+
 
         if(gamepad1.a)
         {
