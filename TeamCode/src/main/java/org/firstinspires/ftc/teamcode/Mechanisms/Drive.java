@@ -30,7 +30,6 @@ public class Drive extends SubsystemBase
                 lateral,
                 turn
         );
-        follower.update(); ///HAS UPDATE
     }
     public void driveFieldCentric(double y1, double x1, double x2)
     {
@@ -41,7 +40,6 @@ public class Drive extends SubsystemBase
                 follower.pose().heading()
         );
         ManualDrive.driveOrHold(follower, powers);
-        follower.update(); ///HAS UPDATE
     }
 
     public Pose getRawPedroPose()

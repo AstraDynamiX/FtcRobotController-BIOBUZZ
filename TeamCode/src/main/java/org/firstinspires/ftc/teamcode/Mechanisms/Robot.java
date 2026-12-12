@@ -10,7 +10,7 @@ import com.seattlesolvers.solverslib.command.Command;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
-//singleton Robot class
+// Singleton Robot class
 public class Robot extends com.seattlesolvers.solverslib.command.Robot
 {
     private static final Robot instance = new Robot();
@@ -46,7 +46,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
     public Lift lift;
     public Intake intake;
     public SlotReader slotReader;
-    public FlowerRamp flowerMechanism;
+    public FlowerRamp flowerRamp;
     public Camera camera;
 
     public VoltageSensor voltageSensor;
@@ -56,18 +56,18 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
     public void init(HardwareMap hardwareMap, OP_MODE_TYPE opModeType)
     {
         drive = new Drive(hardwareMap);
-        shooter = new Shooter(hardwareMap);
+        intake = new Intake(hardwareMap);
+        //shooter = new Shooter(hardwareMap);
         //slides = new Slides(hardwareMap);
-        //intake = new Intake(hardwareMap);
-        //flowerMechanism = new FlowerMechanism(hardwareMap);
+        //flowerRamp = new FlowerRamp(hardwareMap);
         //camera = new Camera(hardwareMap);
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
 
-        if (opModeType.equals(OP_MODE_TYPE.AUTO)) {initialize();}
+        if (opModeType.equals(OP_MODE_TYPE.AUTO)) {start();}
     }
 
-    public void initialize()
+    public void start()
     {
         drive.initialize(PoseFactory.degrees().of(57, 9.1, 270));
         //intake.initialize();
