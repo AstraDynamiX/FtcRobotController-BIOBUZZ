@@ -63,10 +63,10 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
 
-        if (opModeType.equals(OP_MODE_TYPE.AUTO)) {start();}
+        if (opModeType.equals(OP_MODE_TYPE.AUTO)) {initialize();}
     }
 
-    public void start()
+    public void initialize()
     {
         drive.initialize(new Pose(0,0,0));
         intake.initialize();

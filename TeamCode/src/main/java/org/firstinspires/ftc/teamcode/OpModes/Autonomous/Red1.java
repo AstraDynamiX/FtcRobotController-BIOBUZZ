@@ -1,7 +1,19 @@
 package org.firstinspires.ftc.teamcode.OpModes.Autonomous;
 
 
-/*public class Red1 extends CommandOpMode
+import com.pedropathing.api.Paths;
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
+import com.seattlesolvers.solverslib.command.CommandOpMode;
+import com.seattlesolvers.solverslib.command.CommandScheduler;
+import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
+import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
+import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
+
+import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
+
+public class Red1 extends CommandOpMode
 {
     /*
     * This is a sample auto for us as single team on the field
@@ -13,7 +25,7 @@ package org.firstinspires.ftc.teamcode.OpModes.Autonomous;
     * https://visualizer.pedropathing.com/
     * */
 
-    /*public Robot robot;
+    public Robot robot;
 
 
     @Override
@@ -25,48 +37,48 @@ package org.firstinspires.ftc.teamcode.OpModes.Autonomous;
 
         register( //all subsystems
                 robot.drive,
-                robot.intake,
-                robot.slides,
-                robot.shooter,
-                robot.flowerMechanism,
-                robot.camera
+                robot.intake
+                //robot.lift,
+                //robot.shooter,
+                //robot.flowerMechanism,
+                //robot.camera
         );
 
         schedule(new SequentialCommandGroup(
-                new CancelCommand(),
-                new Shoot(Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN),
+                //new CancelCommand(),
+                //new Shoot(Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN),
                 new ParallelCommandGroup(
-                        new FollowPathCommand(robot.drive.follower, getFlower1()),
-                        new SetIntake(SetIntake.INTAKING_STATE.FLOWER)
+                        new FollowPathCommand(robot.drive.follower, getFlower1())
+                        //new SetIntake(SetIntake.INTAKING_STATE.FLOWER)
                 ),
                 new ParallelCommandGroup(
-                        new FollowPathCommand(robot.drive.follower, gotoUpShootingPos()),
-                        new SetIntake(SetIntake.INTAKING_STATE.REST)
+                        new FollowPathCommand(robot.drive.follower, gotoUpShootingPos())
+                        //new SetIntake(SetIntake.INTAKING_STATE.REST)
                 ),
-                new Shoot(Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN),
+                //new Shoot(Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN),
                 new ParallelCommandGroup(
-                        new FollowPathCommand(robot.drive.follower, getFlower2()),
-                        new SetIntake(SetIntake.INTAKING_STATE.FLOWER)
+                        new FollowPathCommand(robot.drive.follower, getFlower2())
+                        //new SetIntake(SetIntake.INTAKING_STATE.FLOWER)
                 ),
                 new ParallelCommandGroup(
-                        new FollowPathCommand(robot.drive.follower, gotoShootingPosUp2()),
-                        new SetIntake(SetIntake.INTAKING_STATE.REST)
+                        new FollowPathCommand(robot.drive.follower, gotoShootingPosUp2())
+                        //new SetIntake(SetIntake.INTAKING_STATE.REST)
                 ),
                 new FollowPathCommand(robot.drive.follower, gotoGetLine()),
                 new ParallelCommandGroup(
-                        new FollowPathCommand(robot.drive.follower, gotoGetLine2()),
-                        new SetIntake(SetIntake.INTAKING_STATE.POLEN_ONLY)
+                        new FollowPathCommand(robot.drive.follower, gotoGetLine2())
+                        //new SetIntake(SetIntake.INTAKING_STATE.POLEN_ONLY)
                 ),
-                new FollowPathCommand(robot.drive.follower, gotoShootingPosDown()),
-                new Shoot(Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN),
-                new CancelCommand()
+                new FollowPathCommand(robot.drive.follower, gotoShootingPosDown())
+                //new Shoot(Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN, Shooter.Ball_type.POLEN),
+                //new CancelCommand()
         ));
     }
 
     @Override
     public void preRun()
     {
-        robot.initHasMovement();
+        robot.initialize();
     }
 
     @Override
@@ -142,4 +154,4 @@ package org.firstinspires.ftc.teamcode.OpModes.Autonomous;
     public Path gotoShootingPosDown() {
         return Paths.curve(gotoShootingPosDownStart, gotoShootingPosDownControl1, gotoShootingPosDown).linear(gotoShootingPosDownStart, gotoShootingPosDown);
     }
-}*/
+}
