@@ -7,8 +7,9 @@ import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
 @Configurable
-@TeleOp(name = "TEST Slide")
-public class SlideTest extends OpMode {
+@TeleOp(name = "SildeTest", group = "tests")
+public class SlideTest extends OpMode
+{
     public MotorEx slideMotor;
 
     @Override

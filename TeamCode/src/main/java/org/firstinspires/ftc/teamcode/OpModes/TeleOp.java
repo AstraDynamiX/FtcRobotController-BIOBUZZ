@@ -20,9 +20,6 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp", group = "MAIN")
 public class TeleOp extends CommandOpMode
 {
-    private final double MOTOR_MULTIPLIER = 0.95;
-    private final double STRAFE_MULTIPLIER = 1.4;
-
     public Robot robot;
     public ElapsedTime timer;
 
@@ -68,12 +65,13 @@ public class TeleOp extends CommandOpMode
 
         register( // All subsystems
                 robot.drive,
-                robot.intake,
-                robot.lift,
-                robot.shooter,
-                robot.flowerMechanism,
-                robot.camera,
-                robot.slotReader
+                robot.intake
+                //robot.lift,
+                //robot.shooter,
+                //robot.flowerRamp,
+                //robot.camera
+                //robot.flowerRamp,
+                //robot.slotReader
         );
         //schedule( /*all commands which are to run on init*/);
 
@@ -92,13 +90,11 @@ public class TeleOp extends CommandOpMode
         {telemetry.addData("CONFIRMED", (redAlliance) ? "red" : "blue");}
         else
         {
-            if (gamepad1.bWasPressed()) //C: NU.
+            if (driver1.wasJustPressed(GamepadKeys.Button.CIRCLE))
             {redAlliance = !redAlliance;}
 
-            if (gamepad1.a) //C: Why?
-            {
-                confirmed = true;
-            }
+            if (driver1.wasJustPressed(GamepadKeys.Button.CROSS))
+            {confirmed = true;}
 
             telemetry.addData("", "() - change alliance, X - confirm");
             telemetry.addData("ALLIANCE", (redAlliance) ? "red" : "blue");
@@ -125,7 +121,7 @@ public class TeleOp extends CommandOpMode
 
         ///* THIS IS HIGHLY IMPORTANT *\\\
         /// DO NOT DELETE ANYTHING IN run() AFTER THIS COMMENT
-        CommandScheduler.getInstance().run(); //this runs the command loop
+        CommandScheduler.getInstance().run(); // This runs the command loop
 
         /*the CommandScheduler runs stuff in this order:
          * 1 -> subsystem periodic() methods

@@ -23,7 +23,7 @@ public class SetIntake extends CommandBase
     {
         robot = Robot.getInstance();
         this.intakeState = intakeState;
-        addRequirements(robot.intake, robot.flowerMechanism);
+        addRequirements(robot.intake, robot.flowerRamp);
     }
 
     @Override
@@ -33,31 +33,31 @@ public class SetIntake extends CommandBase
         {
             case INTAKE_ALL:
             {
-                robot.flowerMechanism.up();
+                robot.flowerRamp.up();
                 robot.intake.down();
                 break;
             }
             case POLLEN_ONLY:
             {
-                robot.flowerMechanism.up();
+                robot.flowerRamp.up();
                 robot.intake.pollenOnly();
                 break;
             }
             case OUTTAKE:
             {
-                robot.flowerMechanism.up();
+                robot.flowerRamp.up();
                 robot.intake.outtake();
                 break;
             }
             case FLOWER:
             {
-                robot.flowerMechanism.down();
+                robot.flowerRamp.down();
                 robot.intake.rest();
                 break;
             }
             case REST:
             {
-                robot.flowerMechanism.up();
+                robot.flowerRamp.up();
                 robot.intake.rest();
                 break;
             }
@@ -67,14 +67,14 @@ public class SetIntake extends CommandBase
     @Override
     public void execute()
     {
-        robot.flowerMechanism.normal();
+        robot.flowerRamp.normal();
         robot.intake.normal();
     }
 
     @Override
     public void end(boolean interrupted)
     {
-        robot.flowerMechanism.up();
+        robot.flowerRamp.up();
         robot.intake.rest();
     }
 
