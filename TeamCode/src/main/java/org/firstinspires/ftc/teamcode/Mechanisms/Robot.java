@@ -56,10 +56,10 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
     public void init(HardwareMap hardwareMap, OP_MODE_TYPE opModeType)
     {
         drive = new Drive(hardwareMap);
-        //intake = new Intake(hardwareMap);
+        intake = new Intake(hardwareMap);
         shooter = new Shooter(hardwareMap);
         //slides = new Slides(hardwareMap);
-        //flowerRamp = new FlowerRamp(hardwareMap);
+        flowerRamp = new FlowerRamp(hardwareMap);
         //camera = new Camera(hardwareMap);
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
@@ -70,10 +70,10 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
     public void start()
     {
         drive.initialize(PoseFactory.degrees().of(57, 9.1, 270));
-        //intake.initialize();
+        intake.initialize();
         shooter.initialize();
         //slides.initialize();
-        //flowerRamp.initialize();
+        flowerRamp.initialize();
         //camera.initialize();
         //slotReader.initialize();
     }

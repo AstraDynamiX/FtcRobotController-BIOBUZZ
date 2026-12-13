@@ -6,6 +6,7 @@ import com.acmerobotics.dashboard.config.ValueProvider;
 import com.acmerobotics.dashboard.config.reflection.ReflectionConfig;
 import com.acmerobotics.dashboard.config.variable.CustomVariable;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.RobotLog;
@@ -15,6 +16,7 @@ import java.lang.reflect.Modifier;
 
 @Config
 @TeleOp(name = "Dashboard Config Diagnostic")
+@Disabled
 public class DashboardConfigDiagnostic extends LinearOpMode {
 
     public static double TEST = 11;

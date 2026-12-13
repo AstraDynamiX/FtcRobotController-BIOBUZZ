@@ -20,7 +20,7 @@ public class FlowerRamp extends SubsystemBase
 
     public FlowerRamp(HardwareMap hardwareMap)
     {
-        this.flowerServo = new ServoEx(hardwareMap, "flowerRamp");
+        this.flowerServo = new ServoEx(hardwareMap, "flowerPos");
     }
 
     public void up() {flowerState = FLOWER_RAMP_STATE.UP;}

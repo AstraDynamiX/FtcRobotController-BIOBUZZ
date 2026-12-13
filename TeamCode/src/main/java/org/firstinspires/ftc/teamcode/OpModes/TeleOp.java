@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.OpModes;
 
+import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
@@ -19,6 +21,8 @@ import org.firstinspires.ftc.teamcode.Commands.Shoot;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+import java.util.Set;
+
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp", group = "MAIN")
 @Config
 public class TeleOp extends CommandOpMode
@@ -29,9 +33,10 @@ public class TeleOp extends CommandOpMode
     // Init loop booleans
     private boolean redAlliance = false;
     private boolean confirmed = false;
+    private boolean isFtcDashboardEnabled = true;
 
     public static volatile double targetVel = 0.5;
-    public static int testPanels = 0;
+    public static int testDash = 0;
 
     public static volatile double kP = 0.01;
     public static volatile double kI = 0;
@@ -50,6 +55,14 @@ public class TeleOp extends CommandOpMode
                         new SlewRateLimiter(6.0), // right stick x (turning can respond faster)
                         null                      // right stick y (not limited)
                 );
+        driver1.getGamepadButton(GamepadKeys.Button.CROSS).whenPressed(
+                new SetIntake(SetIntake.INTAKING_STATE.INTAKE_ALL),
+                true
+        );
+        driver1.getGamepadButton(GamepadKeys.Button.CIRCLE).whenPressed(
+                new SetIntake(SetIntake.INTAKING_STATE.REST),
+                true
+        );
         /*driver2 = new GamepadEx(gamepad2);
 
         driver1.getGamepadButton(GamepadKeys.Button.CROSS)
@@ -71,6 +84,7 @@ public class TeleOp extends CommandOpMode
     {
         super.reset(); // Reset CommandScheduler
 
+
         robot = Robot.getInstance();
         robot.init(hardwareMap, Robot.OP_MODE_TYPE.TELEOP);
 
@@ -78,8 +92,8 @@ public class TeleOp extends CommandOpMode
                 robot.drive,
                 //robot.intake,
                 //robot.lift,
-                robot.shooter
-                //robot.flowerMechanism,
+                robot.shooter,
+                robot.flowerRamp
                 //robot.camera,
                 //robot.slotReader
         );
@@ -134,13 +148,18 @@ public class TeleOp extends CommandOpMode
         robot.drive.driveRobotCentric(driver1.getLeftY(), -driver1.getLeftX(), -driver1.getRightX());
 
 
-        if(gamepad1.a)
+        /*if(gamepad1.a)
         {
             //robot.shooter.flywheelMotor.setVeloCoefficients(kP, kI, kD);
-            robot.shooter.flywheelMotor.set(targetVel);
+            new SetIntake(SetIntake.INTAKING_STATE.INTAKE_ALL);
         }
-        telemetry.addData("Panels: ", testPanels);
+        if (gamepad1.b){
+            new SetIntake(SetIntake.INTAKING_STATE.REST);
+        }*/
         telemetry.update();
+        TelemetryPacket packet = new TelemetryPacket();
+        packet.put("x", 3.7);
+        packet.put("status", "alive");
 
         ///* THIS IS HIGHLY IMPORTANT *\\\
         /// DO NOT DELETE ANYTHING IN run() AFTER THIS COMMENT

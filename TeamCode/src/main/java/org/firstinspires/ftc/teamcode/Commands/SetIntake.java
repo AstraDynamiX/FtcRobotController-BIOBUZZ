@@ -8,7 +8,7 @@ public class SetIntake extends CommandBase
 {
     private final Robot robot;
 
-    public enum INTAKE_STATE
+    public enum INTAKING_STATE
     {
         FLOWER,
         POLLEN_ONLY,
@@ -16,20 +16,20 @@ public class SetIntake extends CommandBase
         REST,
         INTAKE_ALL
     }
-    private INTAKE_STATE intakeState;
+    private INTAKING_STATE intakingState;
 
 
-    public SetIntake(INTAKE_STATE intakeState)
+    public SetIntake(INTAKING_STATE intakingState)
     {
         robot = Robot.getInstance();
-        this.intakeState = intakeState;
+        this.intakingState = intakingState;
         addRequirements(robot.intake, robot.flowerRamp);
     }
 
     @Override
     public void initialize()
     {
-        switch (intakeState)
+        switch (intakingState)
         {
             case INTAKE_ALL:
             {
@@ -67,15 +67,17 @@ public class SetIntake extends CommandBase
     @Override
     public void execute()
     {
-        robot.flowerRamp.normal();
-        robot.intake.normal();
     }
 
     @Override
     public void end(boolean interrupted)
     {
-        robot.flowerRamp.up();
-        robot.intake.rest();
+    }
+
+    @Override
+    public boolean isFinished()
+    {
+        return false;
     }
 
 }

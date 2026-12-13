@@ -11,13 +11,13 @@ import java.util.concurrent.TimeUnit;
 
 public class Intake extends SubsystemBase
 {
-    private double DOWN_POS = 0.3;
+    private double DOWN_POS = 0.45;
     private double POLLEN_ONLY_POS = 0.25;
     private double OUTTAKE_POS = 0.8;
     private double REST_POS = 1;
 
-    private double INTAKE_VEL = -0.7; // Between -1 and 1
-    private double OUTTAKE_VEL = 0.9; // Between -1 and 1
+    private double INTAKE_VEL = -1; // Between -1 and 1
+    private double OUTTAKE_VEL = 1; // Between -1 and 1
 
     ElapsedTime timer = new ElapsedTime();
     double min_time = 50; // in milliseconds
@@ -38,11 +38,11 @@ public class Intake extends SubsystemBase
 
     public Intake(HardwareMap hardwareMap)
     {
-        this.intakeMotor = new MotorEx(hardwareMap, "in_m");
+        this.intakeMotor = new MotorEx(hardwareMap, "intake");
         intakeMotor.setRunMode(Motor.RunMode.RawPower);
         intakeMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
 
-        this.intakeServo = new ServoEx(hardwareMap, "in_s");
+        this.intakeServo = new ServoEx(hardwareMap, "intakePos");
     }
 
     public void initialize()
@@ -75,30 +75,27 @@ public class Intake extends SubsystemBase
             case REST:
             {
                 intakeServo.set(REST_POS);
+                intakeMotor.set(0);
                 break;
             }
 
             case DOWN:
             {
                 intakeServo.set(DOWN_POS);
-                if(timer.now(TimeUnit.MILLISECONDS) > min_time) {
-                    intakeMotor.setVelocity(INTAKE_VEL);
-                }
+                intakeMotor.set(INTAKE_VEL);
                 break;
             }
 
             case POLLEN_ONLY: {
                 intakeServo.set(POLLEN_ONLY_POS);
-                if(timer.now(TimeUnit.MILLISECONDS) > min_time)
-                {intakeMotor.setVelocity(INTAKE_VEL);}
+                intakeMotor.set(INTAKE_VEL);
                 break;
             }
 
             case OUTTAKE:
             {
                 intakeServo.set(OUTTAKE_POS);
-                if(timer.now(TimeUnit.MILLISECONDS) > min_time)
-                {intakeMotor.setVelocity(OUTTAKE_VEL);}
+                intakeMotor.set(OUTTAKE_VEL);
                 break;
             }
         }
