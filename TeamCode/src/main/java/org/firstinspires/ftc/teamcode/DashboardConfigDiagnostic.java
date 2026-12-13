@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.config.ValueProvider;
 import com.acmerobotics.dashboard.config.reflection.ReflectionConfig;
 import com.acmerobotics.dashboard.config.variable.CustomVariable;
 
@@ -16,7 +17,8 @@ import java.lang.reflect.Modifier;
 @TeleOp(name = "Dashboard Config Diagnostic")
 public class DashboardConfigDiagnostic extends LinearOpMode {
 
-    public static volatile double TEST_VALUE = 123.456;
+    public static double TEST = 11;
+    private int counter = 0;
 
     private static final String TAG = "DASH_CONFIG_TEST";
 
@@ -35,105 +37,30 @@ public class DashboardConfigDiagnostic extends LinearOpMode {
                 annotationPresent
         );
 
-        // TEST 2: Can Java reflection discover the field?
-        boolean fieldValid = false;
 
-        try {
-            Field field = clazz.getField("TEST_VALUE");
+        FtcDashboard.getInstance().addConfigVariable(
+                "PROVIDER_TEST",
+                "VALUE",
+                new ValueProvider<Double>() {
 
-            int modifiers = field.getModifiers();
+                    @Override
+                    public Double get() {
+                        return TEST;
+                    }
 
-            fieldValid =
-                    Modifier.isPublic(modifiers)
-                            && Modifier.isStatic(modifiers)
-                            && !Modifier.isFinal(modifiers);
+                    @Override
+                    public void set(Double value) {
+                        RobotLog.ii(
+                                TAG,
+                                "Provider received: %f",
+                                value
+                        );
 
-            RobotLog.ii(
-                    TAG,
-                    "Field valid: %s",
-                    fieldValid
-            );
 
-            RobotLog.ii(
-                    TAG,
-                    "Field value: %f",
-                    field.getDouble(null)
-            );
-
-        } catch (Exception e) {
-            RobotLog.ee(TAG, e, "Reflection failed");
-        }
-
-        // TEST 3: Can Dashboard create a config representation?
-        boolean reflectionConfigWorks = false;
-        CustomVariable variable = null;
-
-        try {
-            variable =
-                    ReflectionConfig.createVariableFromClass(clazz);
-
-            reflectionConfigWorks = variable != null;
-
-            RobotLog.ii(
-                    TAG,
-                    "ReflectionConfig works: %s",
-                    reflectionConfigWorks
-            );
-
-        } catch (Exception e) {
-            RobotLog.ee(TAG, e, "ReflectionConfig failed");
-        }
-
-        // TEST 4: Manually register the class with Dashboard.
-        boolean manualRegistrationWorks = false;
-
-        try {
-            if (variable != null) {
-
-                final CustomVariable configVariable = variable;
-
-                FtcDashboard.getInstance().withConfigRoot(
-                        root -> root.putVariable(
-                                "MANUAL_CONFIG_TEST",
-                                configVariable
-                        )
-                );
-
-                manualRegistrationWorks = true;
-            }
-
-        } catch (Exception e) {
-            RobotLog.ee(TAG, e, "Manual registration failed");
-        }
-
-        RobotLog.ii(
-                TAG,
-                "Manual registration completed: %s",
-                manualRegistrationWorks
-        );
-
-        telemetry.addData(
-                "Annotation",
-                annotationPresent ? "PASS" : "FAIL"
-        );
-
-        telemetry.addData(
-                "Field reflection",
-                fieldValid ? "PASS" : "FAIL"
-        );
-
-        telemetry.addData(
-                "ReflectionConfig",
-                reflectionConfigWorks ? "PASS" : "FAIL"
-        );
-
-        telemetry.addData(
-                "Manual registration",
-                manualRegistrationWorks ? "PASS" : "FAIL"
-        );
-
-        telemetry.addLine(
-                "Check Dashboard for MANUAL_CONFIG_TEST"
+                        counter = counter+1;
+                        TEST = value;
+                    }
+                }
         );
 
         telemetry.update();
@@ -142,10 +69,9 @@ public class DashboardConfigDiagnostic extends LinearOpMode {
 
         while (opModeIsActive()) {
 
-            telemetry.addData(
-                    "TEST_VALUE",
-                    TEST_VALUE
-            );
+            telemetry.addData("TEST_VALUE", TEST);
+            telemetry.addData("Counter", counter);
+            telemetry.addData("Dash: ", FtcDashboard.getInstance().isEnabled());
 
             telemetry.update();
 
