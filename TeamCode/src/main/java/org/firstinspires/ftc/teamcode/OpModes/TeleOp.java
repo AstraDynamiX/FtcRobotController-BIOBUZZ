@@ -1,8 +1,8 @@
 package org.firstinspires.ftc.teamcode.OpModes;
 
-import com.bylazar.panels.Panels;
-import com.bylazar.telemetry.PanelsTelemetry;
-import com.bylazar.telemetry.TelemetryManager;
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
@@ -21,7 +21,10 @@ import org.firstinspires.ftc.teamcode.Commands.Shoot;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+import java.util.Set;
+
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp", group = "MAIN")
+@Config
 public class TeleOp extends CommandOpMode
 {
     public Robot robot;
@@ -30,12 +33,18 @@ public class TeleOp extends CommandOpMode
     // Init loop booleans
     private boolean redAlliance = false;
     private boolean confirmed = false;
+    private boolean isFtcDashboardEnabled = true;
+
+    public static volatile double targetVel = 0.5;
+    public static int testDash = 0;
+
+    public static volatile double kP = 0.01;
+    public static volatile double kI = 0;
+    public static volatile double kD = 0;
 
     GamepadEx driver1;
     GamepadEx driver2;
 
-    TelemetryManager panels;
-    PanelsTelemetry panelsTelemetry;
 
     private void configureBindings()
     {
@@ -46,6 +55,14 @@ public class TeleOp extends CommandOpMode
                         new SlewRateLimiter(6.0), // right stick x (turning can respond faster)
                         null                      // right stick y (not limited)
                 );
+        driver1.getGamepadButton(GamepadKeys.Button.CROSS).whenPressed(
+                new SetIntake(SetIntake.INTAKING_STATE.INTAKE_ALL),
+                true
+        );
+        driver1.getGamepadButton(GamepadKeys.Button.CIRCLE).whenPressed(
+                new SetIntake(SetIntake.INTAKING_STATE.REST),
+                true
+        );
         /*driver2 = new GamepadEx(gamepad2);
 
         driver1.getGamepadButton(GamepadKeys.Button.CROSS)
@@ -74,8 +91,8 @@ public class TeleOp extends CommandOpMode
                 robot.drive,
                 //robot.intake,
                 //robot.lift,
-                robot.shooter
-                //robot.flowerMechanism,
+                robot.shooter,
+                robot.flowerRamp
                 //robot.camera,
                 //robot.slotReader
         );
@@ -121,21 +138,32 @@ public class TeleOp extends CommandOpMode
     public void run()
     {
         //if somebody is driving, drive, else hold position not to be pushed
-        if(Math.max(Math.max(driver1.getLeftY(), driver1.getLeftX()), driver1.getRightX()) < 1e-3)
+        /*if(Math.max(Math.max(driver1.getLeftY(), driver1.getLeftX()), driver1.getRightX()) < 1e-3)
         {
             // Pedro command
             schedule(new HoldPointCommand(robot.drive.follower, new Pose(0,0,0), false));
             robot.drive.follower.update();
+        }*/
+        robot.drive.driveRobotCentric(driver1.getLeftY(), -driver1.getLeftX(), -driver1.getRightX());
+
+
+        /*if(gamepad1.a)
+        {
+            //robot.shooter.flywheelMotor.setVeloCoefficients(kP, kI, kD);
+            new SetIntake(SetIntake.INTAKING_STATE.INTAKE_ALL);
         }
-
-
-        panels.addData("Current Velocity: ", robot.shooter.getVelocity());
-        panels.update();
+        if (gamepad1.b){
+            new SetIntake(SetIntake.INTAKING_STATE.REST);
+        }*/
+        telemetry.update();
+        TelemetryPacket packet = new TelemetryPacket();
+        packet.put("x", 3.7);
+        packet.put("status", "alive");
 
         ///* THIS IS HIGHLY IMPORTANT *\\\
         /// DO NOT DELETE ANYTHING IN run() AFTER THIS COMMENT
         CommandScheduler.getInstance().run(); // This runs the command loop
-
+        robot.drive.follower.update();
         /*the CommandScheduler runs stuff in this order:
          * 1 -> subsystem periodic() methods
          * 2 -> button polling and trigger bound commands

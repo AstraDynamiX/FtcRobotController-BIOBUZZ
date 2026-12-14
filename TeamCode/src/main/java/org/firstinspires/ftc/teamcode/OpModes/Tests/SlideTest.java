@@ -1,12 +1,10 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
-import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
-@Configurable
 @TeleOp(name = "SildeTest", group = "tests")
 public class SlideTest extends OpMode
 {
