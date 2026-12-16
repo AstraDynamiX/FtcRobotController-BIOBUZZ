@@ -11,7 +11,6 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
@@ -35,10 +34,14 @@ public class LocalizationBoard
     private boolean odometryAvailable = false;
     private boolean useCamera = false;
 
+    private YawPitchRollAngles cameraTagOrientation = new YawPitchRollAngles(AngleUnit.RADIANS, 0, 0, 0,0);
+
 
     public void init(HardwareMap hwMap)
     {
         limelight = hwMap.get(Limelight3A.class, "limelight");
+
+        cameraPosition = new CameraPosition();
     }
 
     public void init(HardwareMap hwMap, Follower follower)
@@ -90,20 +93,20 @@ public class LocalizationBoard
         if (useCamera)
         {
             Pose3D cameraTag = detection.getFiducialResults().get(0).getTargetPoseCameraSpace();
-            Position cameraTagPosition = cameraTag.getPosition();
-            YawPitchRollAngles cameraTagOrientation = cameraTag.getOrientation();
 
-            Matrix3 cameraTagRotation = getRotation(cameraTagOrientation.getYaw(), cameraTagOrientation.getPitch(), cameraTagOrientation.getRoll());
+            Position cameraTagPosition = cameraTag.getPosition();
 
             Vector3 robotTagPosition = cameraPosition.getRobotTagPosition(cameraPosition.fromLimelightPosition(cameraTagPosition));
-
             tagForward = robotTagPosition.forward;
             tagRight = robotTagPosition.right;
+
+            /*YawPitchRollAngles*/ cameraTagOrientation = cameraTag.getOrientation();
+            Matrix3 cameraTagRotation = getRotation(cameraTagOrientation.getYaw(), cameraTagOrientation.getPitch(), cameraTagOrientation.getRoll());
 
             Matrix3 robotTagRotation = cameraPosition.getCameraRobotRotation().multiply(cameraTagRotation);
         }
         // Use odometry for positioning
-        else if (odometryAvailable)
+        /*else if (odometryAvailable)
         {
             // Calculate displacement in field plane first, then rotate in robot plane
             // so that rotations during movement don't mess up the values
@@ -123,7 +126,7 @@ public class LocalizationBoard
             // Tag coordinates rotated to match this frame's plane
             tagForward = prevPlaneTagForward * dtHeadingCos - prevPlaneTagRight * dtHeadingSin;
             tagRight = prevPlaneTagForward * dtHeadingSin + prevPlaneTagRight * dtHeadingCos;
-        }
+        }*/
 
         if ((tagForward + tagRight) < 999999)
         {
@@ -155,7 +158,7 @@ public class LocalizationBoard
         };
     }
 
-    public void SetAprilTagId(int aprilTagId) {limelight.pipelineSwitch(aprilTagId);}
+    public void SetLimelightPipelineId(int id) {limelight.pipelineSwitch(id);}
     
     public boolean IsUsingCamera()
     {
@@ -164,6 +167,11 @@ public class LocalizationBoard
     public double GetIMUHeading()
     {
         return Math.toDegrees(prevHeading);
+    }
+
+    public YawPitchRollAngles GetCameraOrientation()
+    {
+        return cameraTagOrientation;
     }
 
 }

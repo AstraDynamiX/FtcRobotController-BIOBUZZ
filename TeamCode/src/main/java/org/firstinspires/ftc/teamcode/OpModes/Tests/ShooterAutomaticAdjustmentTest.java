@@ -42,7 +42,7 @@ public class ShooterAutomaticAdjustmentTest extends OpMode
     private final double MIN_LAUNCH_ANGLE = Math.toRadians(30);
 
 
-    LocalizationBoard CamBoard = new LocalizationBoard();
+    LocalizationBoard LocalizationBoard = new LocalizationBoard();
     private FileWriter writer;
 
     private Servo angleAdjuster;
@@ -61,7 +61,7 @@ public class ShooterAutomaticAdjustmentTest extends OpMode
     @Override
     public void init()
     {
-        CamBoard.init(hardwareMap, 8);
+        LocalizationBoard.init(hardwareMap);
 
         intake = hardwareMap.get(DcMotor.class, "intake");
         leftFlywheel = initMotor(hardwareMap, true, "leftFlywheel");
@@ -95,14 +95,14 @@ public class ShooterAutomaticAdjustmentTest extends OpMode
     }
 
     @Override
-    public void start() {CamBoard.start();}
+    public void start() {LocalizationBoard.start();}
 
     @Override
     public void loop()
     {
         GOAL_ANGLE = Math.toRadians(GOAL_ANGLE_DEGREES);
 
-        distance = CamBoard.GetAprilTag("range");
+        distance = LocalizationBoard.GetAprilTagPosition("range");
         if (distance == 999999) return;
 
         List<Double> launchAngles = FindAllLaunchAngles(distance, GOAL_HEIGHT, LAUNCH_HEIGHT, GOAL_ANGLE);
@@ -202,7 +202,7 @@ public class ShooterAutomaticAdjustmentTest extends OpMode
     @Override
     public void stop()
     {
-        CamBoard.stop();
+        LocalizationBoard.stop();
 
         if (writer != null)
         {

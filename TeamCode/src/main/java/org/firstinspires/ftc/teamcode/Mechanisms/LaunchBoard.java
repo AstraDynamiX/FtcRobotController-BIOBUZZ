@@ -72,7 +72,7 @@ public class LaunchBoard
         GOAL_ANGLE = Math.toRadians(GOAL_ANGLE_DEGREES);
 
         LocalizationBoard.init(hwMap, follower);
-        LocalizationBoard.SetAprilTagId((redAlliance) ? 7 : 8);
+        LocalizationBoard.SetLimelightPipelineId((redAlliance) ? 0 : 1);
         //Initialize motors and servos
         intake = hwMap.get(DcMotor.class, "intake");
         leftFlywheel = initFlywheelMotor(hwMap, true, "leftFlywheel");

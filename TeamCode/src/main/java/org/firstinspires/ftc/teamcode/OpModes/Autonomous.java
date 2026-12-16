@@ -102,7 +102,7 @@ public class Autonomous extends OpMode
             if (gamepad1.aWasPressed())
             {
                 confirmed = true;
-                LaunchBoard.init(hardwareMap, redAlliance);
+                LaunchBoard.init(hardwareMap, follower, redAlliance);
             }
 
             telemetry.addData("", "() - change alliance, [] - change trajectory, X - confirm");

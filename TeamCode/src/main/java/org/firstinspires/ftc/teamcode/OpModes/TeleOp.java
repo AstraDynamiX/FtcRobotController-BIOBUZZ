@@ -17,7 +17,7 @@ public class TeleOp extends OpMode {
     LaunchBoard LaunchBoard = new LaunchBoard();
 
     private Follower follower;
-    public static Pose startingPose; //See ExampleAuto to understand how to use this
+    public static Pose startingPose;
 
     //Flags for buttons
     private boolean buttonHeld = false;
@@ -57,7 +57,7 @@ public class TeleOp extends OpMode {
             if (gamepad1.a)
             {
                 confirmed = true;
-                LaunchBoard.init(hardwareMap, redAlliance);
+                LaunchBoard.init(hardwareMap, follower, redAlliance);
             }
 
             telemetry.addData("", "() - change alliance, X - confirm");
