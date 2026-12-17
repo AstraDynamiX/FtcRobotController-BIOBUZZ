@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.controller.PIDController;
@@ -11,6 +12,7 @@ import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 import org.firstinspires.ftc.teamcode.Functions.Extra;
 
+@Config
 public class Shooter extends SubsystemBase
 {
     private double RAMP_POLLEN_POS; //TODO
@@ -109,6 +111,7 @@ public class Shooter extends SubsystemBase
     public void initialize()
     {
         flywheelMotor.setRunMode(Motor.RunMode.RawPower);
+        flywheelMotor.setInverted(true);
         this.stopperFree();
         this.updatePID();
         pid.reset();
@@ -124,12 +127,11 @@ public class Shooter extends SubsystemBase
     }
 
     public void normal() {
-        /*flywheelMotor.set(Extra.clamp(
+        flywheelMotor.set(Extra.clamp(
                 pid.calculate(flywheelMotor.getVelocity(), targetVel) + ff.calculate(targetVel),
-                0,
+                -1,
                 1
-        ));*/
-        flywheelMotor.set(targetVel);
+        ));
     }
 
 

@@ -1,22 +1,24 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
+@Config
 public class FlowerRamp extends SubsystemBase
 {
-    public double DOWN_POS = 0.32;
-    public double UP_POS = 0.68;
+    private double DOWN_POS = 0.32;
+    private double UP_POS = 0.68;
 
     private final ServoEx flowerServo;
 
-    public enum FLOWER_RAMP_STATE
+    public enum FlowerRampState
     {
         UP,
         DOWN
     }
-    FLOWER_RAMP_STATE flowerState = FLOWER_RAMP_STATE.UP;
+    public FlowerRampState flowerState = FlowerRampState.UP;
 
 
     public FlowerRamp(HardwareMap hardwareMap)
@@ -25,30 +27,19 @@ public class FlowerRamp extends SubsystemBase
     }
 
     public void initialize()
-    {this.up();}
+    {this.down();}
 
 
     public void up()
-    {flowerState = FLOWER_RAMP_STATE.UP;
-        flowerServo.set(UP_POS);}
-
-    public void down()
-    {flowerState = FLOWER_RAMP_STATE.DOWN;
-        flowerServo.set(DOWN_POS);}
-
-
-
-    public void normal()
     {
-        switch(flowerState)
-        {
-            case UP:
-            {flowerServo.set(UP_POS);}
-
-            case DOWN:
-            {flowerServo.set(DOWN_POS);}
-        }
+        flowerState = FlowerRampState.UP;
+        flowerServo.set(UP_POS);
     }
 
-    public void periodic() {}//this.normal();}
+    public void down()
+    {
+        flowerState = FlowerRampState.DOWN;
+        flowerServo.set(DOWN_POS);
+    }
+
 }

@@ -11,6 +11,7 @@ import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import com.seattlesolvers.solverslib.gamepad.SlewRateLimiter;
 
+import org.firstinspires.ftc.teamcode.Commands.SetFlower;
 import org.firstinspires.ftc.teamcode.Commands.SetIntake;
 import org.firstinspires.ftc.teamcode.Commands.Shoot;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
@@ -48,35 +49,37 @@ public class TeleOp extends CommandOpMode
                         null                      // right stick y (not limited)
                 );
 
-        driver1.getGamepadButton(GamepadKeys.Button.CIRCLE).whenPressed(
-                new SetIntake(SetIntake.INTAKE_STATE.REST),
+        driver1.getGamepadButton(GamepadKeys.Button.TRIANGLE).whenPressed(
+                new SetIntake(SetIntake.FrontState.REST),
                 true
         );
 
         driver1.getGamepadButton(GamepadKeys.Button.CROSS).whenPressed(
-                new SetIntake(SetIntake.INTAKE_STATE.INTAKE_ALL),
+                new SetIntake(SetIntake.FrontState.INTAKE_ALL),
                 true
         );
 
         driver1.getGamepadButton(GamepadKeys.Button.SQUARE).whenPressed(
-                new SetIntake(SetIntake.INTAKE_STATE.LOCK_BALLS_IN),
+                new SetIntake(SetIntake.FrontState.LOCK_BALLS_IN),
                 true
         );
 
-        driver1.getGamepadButton(GamepadKeys.Button.TRIANGLE).whenPressed(
-                new SetIntake(SetIntake.INTAKE_STATE.FLOWER),
+        driver1.getGamepadButton(GamepadKeys.Button.CIRCLE).whenPressed(
+                new SetIntake(SetIntake.FrontState.FLOWER),
                 true
         );
 
-        driver1.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(
-                new Shoot(),
-                false
+        driver1.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenPressed(
+                new SetFlower(SetFlower.FlowerState.UP)
+        );
+        driver1.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(
+                new SetFlower(SetFlower.FlowerState.DOWN)
         );
 
         driver2 = new GamepadEx(gamepad2);
 
        driver2.getGamepadButton(GamepadKeys.Button.CIRCLE).whenPressed(
-                new SetIntake(SetIntake.INTAKE_STATE.OUTTAKE),
+                new SetIntake(SetIntake.FrontState.OUTTAKE),
                 true
         );
         // Trigger objects can also be created and used to bind commands
@@ -107,7 +110,7 @@ public class TeleOp extends CommandOpMode
         robot.drive.setDefaultCommand(
                 new PerpetualCommand(
                 new InstantCommand(
-                        ()-> {robot.drive.driveRobotCentric(
+                        ()-> {robot.drive.driveFieldCentric(
                                 driver1.getLeftY(),
                                 driver1.getLeftX(),
                                 driver1.getRightX() * 0.7

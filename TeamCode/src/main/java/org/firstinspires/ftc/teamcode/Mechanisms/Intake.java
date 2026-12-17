@@ -19,19 +19,20 @@ public class Intake extends SubsystemBase
     private double INTAKE_POW = -0.95;
     private double OUTTAKE_POW = 0.95;
 
+
     ElapsedTime timer = new ElapsedTime();
 
     private final MotorEx intakeMotor;
     private final ServoEx intakeServo;
 
-    public enum INTAKE_STATE
+    public enum IntakeState
     {
         DOWN,
         REST,
         OUTTAKE,
         POLLEN_ONLY
     }
-    INTAKE_STATE intakeState = INTAKE_STATE.REST;
+    public IntakeState intakeState = IntakeState.REST;
 
 
     public Intake(HardwareMap hardwareMap)
@@ -47,23 +48,29 @@ public class Intake extends SubsystemBase
     {this.rest();}
 
 
-    private void setState(INTAKE_STATE state)
+    private void setState(IntakeState state)
     {
         this.intakeState = state;
         timer.reset();
     }
 
+    private boolean isDown()
+    {return (intakeState == IntakeState.DOWN);}
+
     public void down()
-    {this.setState(INTAKE_STATE.DOWN);}
+    {
+        this.setState(IntakeState.DOWN);
+        intakeMotor.set(INTAKE_POW);
+    }
 
     public void rest()
-    {this.setState(INTAKE_STATE.REST);}
+    {this.setState(IntakeState.REST);}
 
     public void pollenOnly()
-    {this.setState(INTAKE_STATE.POLLEN_ONLY);}
+    {this.setState(IntakeState.POLLEN_ONLY);}
 
     public void outtake()
-    {this.setState(INTAKE_STATE.OUTTAKE);}
+    {this.setState(IntakeState.OUTTAKE);}
 
 
     public void normal()

@@ -7,6 +7,8 @@ import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
+import java.util.concurrent.TimeUnit;
+
 public class Lift extends SubsystemBase
 {
     private int READY_POS = 1600; //TODO
@@ -16,54 +18,56 @@ public class Lift extends SubsystemBase
 
     ElapsedTime timer = new ElapsedTime();
     private final MotorEx liftMotor; // Note: gear ratio 14/16
+    private boolean isReset = false;
 
-    public enum LIFT_STATE
+    public enum LiftState
     {
         READY,
         SHOOT,
         INTAKE,
         REST
     }
-    private LIFT_STATE liftState = LIFT_STATE.REST;
+    private LiftState liftState = LiftState.REST;
 
 
     public Lift(HardwareMap hardwareMap)
     {
-        liftMotor = new MotorEx(hardwareMap, "lift", Motor.GoBILDA.RPM_312);
-        liftMotor.stopAndResetEncoder();
+        liftMotor = new MotorEx(hardwareMap, "lift");
         liftMotor.setRunMode(Motor.RunMode.PositionControl);
         liftMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT);
         liftMotor.setPositionTolerance(10);
         liftMotor.setPositionCoefficient(0.006);
+        liftMotor.stopAndResetEncoder();
     }
 
     public void initialize()
     {
         this.intake();
 
-        timer.startTime();
+        isReset = false;
+        timer.reset();
     }
 
 
     public void ready()
-    {liftState = LIFT_STATE.READY;}
+    {liftState = LiftState.READY;}
 
     public void shoot()
-    {liftState = LIFT_STATE.SHOOT;}
+    {liftState = LiftState.SHOOT;}
 
     public void rest()
     {
-        liftState = LIFT_STATE.REST;
+        liftState = LiftState.REST;
         timer.reset();
     }
 
     public void intake()
-    {liftState = LIFT_STATE.INTAKE;}
+    {liftState = LiftState.INTAKE;}
 
     public double getLiftPosition()
     {return liftMotor.getCurrentPosition();}
 
-    public LIFT_STATE getLiftState()
+    public LiftState getLiftState()
     {return liftState;}
 
 
@@ -84,6 +88,10 @@ public class Lift extends SubsystemBase
             case REST:
             {
                 liftMotor.setTargetPosition(REST_POS);
+                /*if (!isReset && timer.now(TimeUnit.MILLISECONDS) > 400){
+                    liftMotor.stopAndResetEncoder();
+                    isReset = true;
+                }*/
                 break;
             }
             case INTAKE:
@@ -94,7 +102,7 @@ public class Lift extends SubsystemBase
         }
 
         if (liftMotor.atTargetPosition()) {liftMotor.set(0);}
-        else {liftMotor.set(0.7);}
+        else {liftMotor.set(0.4);}
     }
 
     public void periodic() {this.normal();}
