@@ -8,44 +8,52 @@ public class SetIntake extends CommandBase
 {
     private final Robot robot;
 
-    public enum INTAKING_STATE
+    public enum INTAKE_STATE
     {
+        INTAKE_ALL,
+        LOCK_BALLS_IN,
         FLOWER,
         POLLEN_ONLY,
         OUTTAKE,
-        REST,
-        INTAKE_ALL
+        REST
     }
-    private INTAKING_STATE intakingState;
+    private final INTAKE_STATE intakeState;
 
 
-    public SetIntake(INTAKING_STATE intakingState)
+    public SetIntake(INTAKE_STATE intakeState)
     {
         robot = Robot.getInstance();
-        this.intakingState = intakingState;
-        addRequirements(robot.intake, robot.flowerRamp);
+        this.intakeState = intakeState;
+        addRequirements(robot.intake, robot.flowerRamp, robot.lift);
     }
 
     @Override
-    public void initialize()
+    public void execute()
     {
-        switch (intakingState)
+        switch (intakeState)
         {
             case INTAKE_ALL:
             {
-                robot.flowerRamp.up();
+                //robot.flowerRamp.up();
                 robot.intake.down();
+                robot.lift.rest();
+                break;
+            }
+            case LOCK_BALLS_IN:
+            {
+                //robot.flowerRamp.up();
+                robot.intake.down();
+                robot.lift.intake();
                 break;
             }
             case POLLEN_ONLY:
             {
-                robot.flowerRamp.up();
+                //robot.flowerRamp.up();
                 robot.intake.pollenOnly();
                 break;
             }
             case OUTTAKE:
             {
-                robot.flowerRamp.up();
                 robot.intake.outtake();
                 break;
             }
@@ -62,22 +70,6 @@ public class SetIntake extends CommandBase
                 break;
             }
         }
-    }
-
-    @Override
-    public void execute()
-    {
-    }
-
-    @Override
-    public void end(boolean interrupted)
-    {
-    }
-
-    @Override
-    public boolean isFinished()
-    {
-        return false;
     }
 
 }

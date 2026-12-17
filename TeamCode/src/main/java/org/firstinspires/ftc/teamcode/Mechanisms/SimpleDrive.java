@@ -20,10 +20,10 @@ public class SimpleDrive extends SubsystemBase
 
     public SimpleDrive (HardwareMap hardwareMap)
     {
-        rfMotor = new MotorEx(hardwareMap, "rf_m");
-        rbMotor = new MotorEx(hardwareMap, "rb_m");
-        lfMotor = new MotorEx(hardwareMap, "lf_m");
-        lbMotor = new MotorEx(hardwareMap, "lb_m");
+        rfMotor = new MotorEx(hardwareMap, "rfWheel");
+        rbMotor = new MotorEx(hardwareMap, "rbWheel");
+        lfMotor = new MotorEx(hardwareMap, "lfWheel");
+        lbMotor = new MotorEx(hardwareMap, "lbWheel");
     }
 
     public void initialize()
@@ -42,7 +42,7 @@ public class SimpleDrive extends SubsystemBase
         lbMotor.setRunMode(Motor.RunMode.RawPower);
     }
 
-    public void setPowers(double rfPower, double rbPower, double lfPower, double lbPower)
+    public void SetPowers(double rfPower, double rbPower, double lfPower, double lbPower)
     {
         rfMotor.set(rfPower);
         rbMotor.set(rbPower);
@@ -50,7 +50,7 @@ public class SimpleDrive extends SubsystemBase
         lbMotor.set(lbPower);
     }
 
-    public void giveMecanumPower(double forward, double strafe, double yaw)
+    public void PowerMecanum(double forward, double strafe, double yaw)
     {
         double modForward = forward * FORWARD_COEF;
         double modStrafe = strafe * STRAFE_COEF;
@@ -58,12 +58,11 @@ public class SimpleDrive extends SubsystemBase
 
         double denominator = Math.max(Math.abs(modForward) + Math.abs(modStrafe) + Math.abs(modYaw), 1);
 
-        //MECANUM FORMULAS
         double frontLeftPower = (modForward + modStrafe + modYaw) / denominator;
         double backLeftPower = modForward - modStrafe + modYaw;
         double frontRightPower = modForward - modStrafe - modYaw;
         double backRightPower = modForward + modStrafe - modYaw;
 
-        this.setPowers(frontRightPower, backRightPower, frontLeftPower, backLeftPower);
+        this.SetPowers(frontRightPower, backRightPower, frontLeftPower, backLeftPower);
     }
 }

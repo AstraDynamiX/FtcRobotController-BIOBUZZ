@@ -6,12 +6,13 @@ import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 public class FlowerRamp extends SubsystemBase
 {
-    public double DOWN_POS = 1;
-    public double UP_POS = 0;
+    public double DOWN_POS = 0.32;
+    public double UP_POS = 0.68;
 
     private final ServoEx flowerServo;
 
-    public enum FLOWER_RAMP_STATE{
+    public enum FLOWER_RAMP_STATE
+    {
         UP,
         DOWN
     }
@@ -20,16 +21,22 @@ public class FlowerRamp extends SubsystemBase
 
     public FlowerRamp(HardwareMap hardwareMap)
     {
-        this.flowerServo = new ServoEx(hardwareMap, "flowerPos");
+        this.flowerServo = new ServoEx(hardwareMap, "flowerRamp");
     }
-
-    public void up() {flowerState = FLOWER_RAMP_STATE.UP;}
-    public void down() {flowerState = FLOWER_RAMP_STATE.DOWN;}
 
     public void initialize()
-    {
-        this.up();
-    }
+    {this.up();}
+
+
+    public void up()
+    {flowerState = FLOWER_RAMP_STATE.UP;
+        flowerServo.set(UP_POS);}
+
+    public void down()
+    {flowerState = FLOWER_RAMP_STATE.DOWN;
+        flowerServo.set(DOWN_POS);}
+
+
 
     public void normal()
     {
@@ -42,4 +49,6 @@ public class FlowerRamp extends SubsystemBase
             {flowerServo.set(DOWN_POS);}
         }
     }
+
+    public void periodic() {}//this.normal();}
 }

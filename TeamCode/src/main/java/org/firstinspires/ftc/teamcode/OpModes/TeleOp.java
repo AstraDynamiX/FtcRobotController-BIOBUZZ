@@ -1,29 +1,21 @@
 package org.firstinspires.ftc.teamcode.OpModes;
 
-import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.PerpetualCommand;
-import com.seattlesolvers.solverslib.command.button.Button;
-import com.seattlesolvers.solverslib.command.button.GamepadButton;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import com.seattlesolvers.solverslib.gamepad.SlewRateLimiter;
-import com.seattlesolvers.solverslib.pedroCommand.HoldPointCommand;
 
 import org.firstinspires.ftc.teamcode.Commands.SetIntake;
 import org.firstinspires.ftc.teamcode.Commands.Shoot;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-import java.util.Set;
-
-@com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp", group = "MAIN")
+@com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp")
 @Config
 public class TeleOp extends CommandOpMode
 {
@@ -52,29 +44,41 @@ public class TeleOp extends CommandOpMode
                 .setJoystickSlewRateLimiters(
                         new SlewRateLimiter(4.0), // left stick x
                         new SlewRateLimiter(4.0), // left stick y
-                        new SlewRateLimiter(6.0), // right stick x (turning can respond faster)
+                        new SlewRateLimiter(8.0), // right stick x (turning can respond faster)
                         null                      // right stick y (not limited)
                 );
-        driver1.getGamepadButton(GamepadKeys.Button.CROSS).whenPressed(
-                new SetIntake(SetIntake.INTAKING_STATE.INTAKE_ALL),
-                true
-        );
-        driver1.getGamepadButton(GamepadKeys.Button.CIRCLE).whenPressed(
-                new SetIntake(SetIntake.INTAKING_STATE.REST),
-                true
-        );
-        /*driver2 = new GamepadEx(gamepad2);
 
-        driver1.getGamepadButton(GamepadKeys.Button.CROSS)
-                .whenPressed(
-                        new Shoot(),
-                        false
-                );
-        driver2.getGamepadButton(GamepadKeys.Button.CIRCLE)
-                .whenPressed(
-                        new SetIntake(SetIntake.INTAKE_STATE.INTAKE_ALL),
-                        true
-                );*/
+        driver1.getGamepadButton(GamepadKeys.Button.CIRCLE).whenPressed(
+                new SetIntake(SetIntake.INTAKE_STATE.REST),
+                true
+        );
+
+        driver1.getGamepadButton(GamepadKeys.Button.CROSS).whenPressed(
+                new SetIntake(SetIntake.INTAKE_STATE.INTAKE_ALL),
+                true
+        );
+
+        driver1.getGamepadButton(GamepadKeys.Button.SQUARE).whenPressed(
+                new SetIntake(SetIntake.INTAKE_STATE.LOCK_BALLS_IN),
+                true
+        );
+
+        driver1.getGamepadButton(GamepadKeys.Button.TRIANGLE).whenPressed(
+                new SetIntake(SetIntake.INTAKE_STATE.FLOWER),
+                true
+        );
+
+        driver1.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(
+                new Shoot(),
+                false
+        );
+
+        driver2 = new GamepadEx(gamepad2);
+
+       driver2.getGamepadButton(GamepadKeys.Button.CIRCLE).whenPressed(
+                new SetIntake(SetIntake.INTAKE_STATE.OUTTAKE),
+                true
+        );
         // Trigger objects can also be created and used to bind commands
         // Such objects can be composed of multiple buttons and/or conditions
     }
@@ -89,10 +93,10 @@ public class TeleOp extends CommandOpMode
 
         register( // All subsystems
                 robot.drive,
-                //robot.intake,
-                //robot.lift,
-                robot.shooter,
-                robot.flowerRamp
+                robot.intake,
+                robot.lift//,
+                //robot.shooter,
+                //robot.flowerRamp
                 //robot.camera,
                 //robot.slotReader
         );
@@ -103,13 +107,17 @@ public class TeleOp extends CommandOpMode
         robot.drive.setDefaultCommand(
                 new PerpetualCommand(
                 new InstantCommand(
-                        ()-> {robot.drive.driveRobotCentric(driver1.getLeftY(), driver1.getLeftX(), driver1.getRightX());},
+                        ()-> {robot.drive.driveRobotCentric(
+                                driver1.getLeftY(),
+                                driver1.getLeftX(),
+                                driver1.getRightX() * 0.7
+                        );},
                         robot.drive
                 )
         ));
     }
 
-    @Override
+    /*@Override
     public void initialize_loop()
     {
         if (confirmed)
@@ -125,13 +133,13 @@ public class TeleOp extends CommandOpMode
             telemetry.addData("", "() - change alliance, X - confirm");
             telemetry.addData("ALLIANCE", (redAlliance) ? "red" : "blue");
         }
-    }
+    }*/
 
     @Override
     public void preRun()
     {
         timer = new ElapsedTime();
-        robot.start();;
+        robot.start();
     }
 
     @Override
@@ -146,24 +154,28 @@ public class TeleOp extends CommandOpMode
         }*/
         robot.drive.driveRobotCentric(driver1.getLeftY(), -driver1.getLeftX(), -driver1.getRightX());
 
-
-        /*if(gamepad1.a)
-        {
-            //robot.shooter.flywheelMotor.setVeloCoefficients(kP, kI, kD);
-            new SetIntake(SetIntake.INTAKING_STATE.INTAKE_ALL);
-        }
-        if (gamepad1.b){
-            new SetIntake(SetIntake.INTAKING_STATE.REST);
-        }*/
         telemetry.update();
         TelemetryPacket packet = new TelemetryPacket();
         packet.put("x", 3.7);
         packet.put("status", "alive");
 
-        ///* THIS IS HIGHLY IMPORTANT *\\\
-        /// DO NOT DELETE ANYTHING IN run() AFTER THIS COMMENT
+        /*float[][] colors = robot.slotReader.getRawColors();
+        double[] distances = robot.slotReader.getDistances();
+        telemetry.addData("RAW RGB SLOT READINGS", "");*/
+        for (int i = 0; i < 4; i++)
+        {
+            /*telemetry.addData(
+                    "Slot " + i,
+                    "R: %.3f G: %.3f B: %.3f A: %.3f D: %.3f",
+                    colors[i][0], colors[i][1], colors[i][2], colors[i][3], distances[i]
+            );*/
+            telemetry.addData("Slot " + i, robot.slotReader.getLockedSlotStatuses()[i]);
+        }
+        telemetry.addData("LIFT POS", robot.lift.getLiftPosition());
+
         CommandScheduler.getInstance().run(); // This runs the command loop
         robot.drive.follower.update();
+
         /*the CommandScheduler runs stuff in this order:
          * 1 -> subsystem periodic() methods
          * 2 -> button polling and trigger bound commands

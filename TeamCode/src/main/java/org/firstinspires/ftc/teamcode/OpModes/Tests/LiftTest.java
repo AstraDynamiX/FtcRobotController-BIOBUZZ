@@ -7,33 +7,34 @@ import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
 @Config
-@TeleOp (name = "Lift TEST", group = "Test")
-public class LiftTest extends OpMode {
+@TeleOp (group = "tests")
+public class LiftTest extends OpMode
+{
     public MotorEx liftMotor;
-    public static int pos = 0;
-    public static double pow;
-    public static double tolerance = 10;
-    public static volatile double kP = 0.01;
+    private int pos = 0;
+
 
     @Override
-    public void init() {
-        liftMotor = new MotorEx(hardwareMap, "lift");
+    public void init()
+    {
+        liftMotor = new MotorEx(hardwareMap, "lift", Motor.GoBILDA.RPM_312);
         liftMotor.setRunMode(Motor.RunMode.PositionControl);
         liftMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
-        liftMotor.setPositionTolerance(15);
-        liftMotor.setPositionCoefficient(kP);
+        liftMotor.setPositionTolerance(2);
+        liftMotor.setPositionCoefficient(0.02);
     }
 
     @Override
-    public void loop() {
-        liftMotor.setPositionCoefficient(kP);
+    public void loop()
+    {
+        if (gamepad1.dpadUpWasPressed()) pos += 20;
+        if (gamepad1.dpadDownWasPressed()) pos -= 20;
         liftMotor.setTargetPosition(pos);
-        if(liftMotor.getCurrentPosition() - pos < -tolerance){
-            liftMotor.set(pow);
-        }else {
-            liftMotor.set(0);
-        }
 
-        telemetry.addData("pos", liftMotor.getCurrentPosition());
+        if (liftMotor.atTargetPosition()) {liftMotor.set(0);}
+        else {liftMotor.set(0.7);}
+
+        telemetry.addData("TARGET POS", pos);
+        telemetry.addData("CURRENT POS", liftMotor.getCurrentPosition());
     }
 }

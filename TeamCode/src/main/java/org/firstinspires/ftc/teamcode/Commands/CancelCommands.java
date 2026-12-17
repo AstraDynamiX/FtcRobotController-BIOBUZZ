@@ -5,25 +5,14 @@ import com.seattlesolvers.solverslib.command.CommandScheduler;
 
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
-public class CancelCommand extends CommandBase
+public class CancelCommands extends CommandBase
 {
     private final Robot robot;
 
-    /**
-     * Cancels all other commands (empty command with requirements for all subsystems)
-     * and sets the robot back to a known state
-     */
-    public CancelCommand()
+    public CancelCommands()
     {
         robot = Robot.getInstance();
         addRequirements(robot.drive, robot.flowerRamp, robot.intake, robot.shooter);
-    }
-
-    @Override
-    public void initialize()
-    {
-        robot.intake.rest();
-        robot.flowerRamp.up();
     }
 
     @Override

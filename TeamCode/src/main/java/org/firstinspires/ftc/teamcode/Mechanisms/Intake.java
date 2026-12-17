@@ -11,20 +11,18 @@ import java.util.concurrent.TimeUnit;
 
 public class Intake extends SubsystemBase
 {
-    private double DOWN_POS = 0.45;
-    private double POLLEN_ONLY_POS = 0.25;
-    private double OUTTAKE_POS = 0.8;
-    private double REST_POS = 1;
+    private double DOWN_POS = 0.09;
+    private double POLLEN_ONLY_POS = 0;
+    private double OUTTAKE_POS = 0.4;
+    private double REST_POS = 0.6; //0.702
 
-    private double INTAKE_VEL = -1; // Between -1 and 1
-    private double OUTTAKE_VEL = 1; // Between -1 and 1
+    private double INTAKE_POW = -0.95;
+    private double OUTTAKE_POW = 0.95;
 
     ElapsedTime timer = new ElapsedTime();
-    double min_time = 50; // in milliseconds
 
     private final MotorEx intakeMotor;
     private final ServoEx intakeServo;
-
 
     public enum INTAKE_STATE
     {
@@ -42,13 +40,12 @@ public class Intake extends SubsystemBase
         intakeMotor.setRunMode(Motor.RunMode.RawPower);
         intakeMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
 
-        this.intakeServo = new ServoEx(hardwareMap, "intakePos");
+        this.intakeServo = new ServoEx(hardwareMap, "intakeAngle");
     }
 
     public void initialize()
-    {
-        this.down();
-    }
+    {this.rest();}
+
 
     private void setState(INTAKE_STATE state)
     {
@@ -68,6 +65,7 @@ public class Intake extends SubsystemBase
     public void outtake()
     {this.setState(INTAKE_STATE.OUTTAKE);}
 
+
     public void normal()
     {
         switch(this.intakeState)
@@ -82,35 +80,26 @@ public class Intake extends SubsystemBase
             case DOWN:
             {
                 intakeServo.set(DOWN_POS);
-                intakeMotor.set(INTAKE_VEL);
+                //intakeMotor.set(INTAKE_POW);
                 break;
             }
 
-            case POLLEN_ONLY: {
+            case POLLEN_ONLY:
+            {
                 intakeServo.set(POLLEN_ONLY_POS);
-                intakeMotor.set(INTAKE_VEL);
+                intakeMotor.set(INTAKE_POW);
                 break;
             }
 
             case OUTTAKE:
             {
                 intakeServo.set(OUTTAKE_POS);
-                intakeMotor.set(OUTTAKE_VEL);
+                intakeMotor.set(OUTTAKE_POW);
                 break;
             }
         }
     }
 
-    public void periodic()
-    {
-        this.normal();
-
-        //one of the main advantages of this command-based structure is the
-        //fact it can model a number of states equal to the product of the numbers
-        //of states of each subsystem, therefore defining a great number of states as
-        //permutations of the abelian group of states
-
-        // ok coaie holy buzzwords
-    }
+    public void periodic() {this.normal();}
 
 }

@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
@@ -8,59 +9,94 @@ import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 public class Lift extends SubsystemBase
 {
-    private int UP_POS; //TODO
-    private int DOWN_POS; //TODO
-    private int MIDDLE_POS; //TODO
+    private int READY_POS = 1600; //TODO
+    private int SHOOT_POS = 2000;
+    private int INTAKE_POS = 500;
+    private int REST_POS = -5;
 
-    private final MotorEx liftMotor;
+    ElapsedTime timer = new ElapsedTime();
+    private final MotorEx liftMotor; // Note: gear ratio 14/16
 
     public enum LIFT_STATE
     {
-        UP,
-        DOWN,
-        MIDDLE
+        READY,
+        SHOOT,
+        INTAKE,
+        REST
     }
-    private LIFT_STATE liftState = LIFT_STATE.DOWN;
+    private LIFT_STATE liftState = LIFT_STATE.REST;
 
 
     public Lift(HardwareMap hardwareMap)
     {
-        liftMotor = new MotorEx(hardwareMap, "lift");
+        liftMotor = new MotorEx(hardwareMap, "lift", Motor.GoBILDA.RPM_312);
+        liftMotor.stopAndResetEncoder();
         liftMotor.setRunMode(Motor.RunMode.PositionControl);
+        liftMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT);
         liftMotor.setPositionTolerance(10);
-        liftMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
+        liftMotor.setPositionCoefficient(0.006);
     }
 
     public void initialize()
     {
-        this.up();
+        this.intake();
+
+        timer.startTime();
     }
 
-    public void up(){
-        liftState = LIFT_STATE.UP;
-    }
-    public void middle(){
-        liftState = LIFT_STATE.MIDDLE;
-    }
-    public void down(){
-        liftState = LIFT_STATE.DOWN;
+
+    public void ready()
+    {liftState = LIFT_STATE.READY;}
+
+    public void shoot()
+    {liftState = LIFT_STATE.SHOOT;}
+
+    public void rest()
+    {
+        liftState = LIFT_STATE.REST;
+        timer.reset();
     }
 
-    public LIFT_STATE getLiftState() {return liftState;}
+    public void intake()
+    {liftState = LIFT_STATE.INTAKE;}
+
+    public double getLiftPosition()
+    {return liftMotor.getCurrentPosition();}
+
+    public LIFT_STATE getLiftState()
+    {return liftState;}
+
 
     public void normal()
     {
-        switch (liftState)
+        switch (this.liftState)
         {
-            case UP:
-            {liftMotor.setTargetPosition(UP_POS);}
-
-            case MIDDLE:
-            {liftMotor.setTargetPosition(MIDDLE_POS);}
-
-            case DOWN:
-            {liftMotor.setTargetPosition(DOWN_POS);}
+            case READY:
+            {
+                liftMotor.setTargetPosition(READY_POS);
+                break;
+            }
+            case SHOOT:
+            {
+                liftMotor.setTargetPosition(SHOOT_POS);
+                break;
+            }
+            case REST:
+            {
+                liftMotor.setTargetPosition(REST_POS);
+                break;
+            }
+            case INTAKE:
+            {
+                liftMotor.setTargetPosition(INTAKE_POS);
+                break;
+            }
         }
+
+        if (liftMotor.atTargetPosition()) {liftMotor.set(0);}
+        else {liftMotor.set(0.7);}
     }
+
+    public void periodic() {this.normal();}
 
 }

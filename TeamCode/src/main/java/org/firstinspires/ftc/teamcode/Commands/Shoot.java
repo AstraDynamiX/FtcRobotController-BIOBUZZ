@@ -4,19 +4,18 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandBase;
 
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
 import java.util.concurrent.TimeUnit;
 
 
 public class Shoot extends CommandBase
 {
-    private double MAX_WAIT_TIME = 1000;
-    private double SHOOT_TIME = 2000;
+    private double MAX_WAIT_TIME = 2000;
+    private double SHOOT_TIME = 500;
 
     private final Robot robot;
-    private ElapsedTime timer;
-    private ElapsedTime timer2;
+    private ElapsedTime timer = new ElapsedTime();
+    private ElapsedTime finishTimer = new ElapsedTime();
 
 
     public Shoot()
@@ -29,32 +28,33 @@ public class Shoot extends CommandBase
     @Override
     public void initialize()
     {
-        robot.shooter.setupShooters(robot.slotReader.getSlotStatuses());
+        robot.shooter.setupShooters(robot.slotReader.getLockedSlotStatuses());
         robot.shooter.setFlywheelVelocity(0);
+        robot.slotReader.ResetSlotStatuses();
 
-        timer = new ElapsedTime();
-        timer2 = new ElapsedTime();
-        timer.reset();
+        robot.lift.ready();
+
+        timer.startTime();
+        finishTimer.startTime();
     }
 
     @Override
     public void execute()
     {
-        if (robot.shooter.isAtTargetVelocity(1e-3) || (timer.now(TimeUnit.MILLISECONDS) > MAX_WAIT_TIME))
+        if (robot.shooter.isAtTargetVelocity(1e-3) || (timer.milliseconds() > MAX_WAIT_TIME))
         {
-            robot.lift.up();
-            timer2.reset();
+            robot.lift.shoot();
+            finishTimer.reset();
         }
     }
 
     @Override
     public void end(boolean interrupted)
     {
-        robot.lift.down();
+        robot.lift.rest();
     }
 
     @Override
-    public boolean isFinished(){
-        return timer2.now(TimeUnit.MILLISECONDS) > SHOOT_TIME;
-    }
+    public boolean isFinished()
+    {return finishTimer.milliseconds() > SHOOT_TIME;}
 }

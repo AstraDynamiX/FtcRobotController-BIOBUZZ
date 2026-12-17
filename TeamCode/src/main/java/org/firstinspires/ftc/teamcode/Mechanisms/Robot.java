@@ -58,9 +58,10 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
         drive = new Drive(hardwareMap);
         intake = new Intake(hardwareMap);
         shooter = new Shooter(hardwareMap);
-        //slides = new Slides(hardwareMap);
+        lift = new Lift(hardwareMap);
         flowerRamp = new FlowerRamp(hardwareMap);
         //camera = new Camera(hardwareMap);
+        slotReader = new SlotReader(hardwareMap);
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
 
@@ -72,10 +73,10 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
         drive.initialize(PoseFactory.degrees().of(57, 9.1, 270));
         intake.initialize();
         shooter.initialize();
-        //slides.initialize();
+        lift.initialize();
         flowerRamp.initialize();
-        //camera.initialize();
-        //slotReader.initialize();
+        //camera.initialize(AllianceColor.BLUE);
+        slotReader.initialize();
     }
 
     public double getVoltage()
