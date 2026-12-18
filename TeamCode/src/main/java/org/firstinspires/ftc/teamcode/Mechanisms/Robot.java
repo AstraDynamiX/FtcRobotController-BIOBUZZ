@@ -70,7 +70,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
 
     public void start()
     {
-        drive.initialize(PoseFactory.degrees().of(57, 9.1, 270));
+        drive.initialize(PoseFactory.degrees().of(8.7913, 5.7683, 90));
         intake.initialize();
         shooter.initialize();
         lift.initialize();

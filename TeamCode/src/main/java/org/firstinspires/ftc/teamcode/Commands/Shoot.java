@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Commands;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandBase;
 
@@ -7,10 +8,13 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
 import java.util.concurrent.TimeUnit;
 
+@Config
 public class Shoot extends CommandBase
 {
     private final Robot robot;
     private ElapsedTime timer = new ElapsedTime();
+    public static double TARGET_VEL =0;
+    public static double REST_VEL =0;
 
 
     public enum ShootState
@@ -46,10 +50,11 @@ public class Shoot extends CommandBase
             case READY:
             {
                 robot.lift.ready();
-                robot.shooter.setFlywheelVelocity(20 * 2 * Math.PI);
+                robot.shooter.setFlywheelVelocity(TARGET_VEL);
+
 
                 timer.reset();
-                shootState = ShootState.SHOOT;
+                //shootState = ShootState.SHOOT;
                 break;
             }
             case SHOOT:
@@ -59,7 +64,7 @@ public class Shoot extends CommandBase
                     robot.lift.shoot();
 
                     timer.reset();
-                    shootState = ShootState.REST;
+                    //shootState = ShootState.REST;
                 }
                 break;
             }
@@ -68,11 +73,10 @@ public class Shoot extends CommandBase
                 if ((timer.milliseconds() > 800))
                 {
                     robot.lift.rest();
-                    robot.shooter.setFlywheelVelocity(0);
+                    robot.shooter.setFlywheelVelocity(REST_VEL);
                 }
                 break;
             }
         }
     }
-
 }
