@@ -69,15 +69,7 @@ public class SlotReader extends SubsystemBase
     {return prevSlotStatuses;}
 
     public SlotStatus[] getLockedSlotStatuses()
-    {
-        for (int i = 0; i < 4; i++)
-        {
-            // Ignore stabilization timer in case of quick Shoot command
-            if (lockedSlotStatuses[i] == SlotStatus.EMPTY)
-            {lockedSlotStatuses[i] = prevSlotStatuses[i];}
-        }
-        return lockedSlotStatuses;
-    }
+    {return lockedSlotStatuses;}
 
 
     public void normal()
@@ -106,7 +98,7 @@ public class SlotReader extends SubsystemBase
             // Wait and check if reading changes. If stable, lock it in for shooting use
             if (curSlotStatuses[i] == SlotStatus.EMPTY || prevSlotStatuses[i] != curSlotStatuses[i])
             {timer[i].reset();}
-            if (timer[i].milliseconds() >= 1000 && lockedSlotStatuses[i] == SlotStatus.EMPTY)
+            if (timer[i].milliseconds() >= 900)
             {lockedSlotStatuses[i] = curSlotStatuses[i];}
 
             prevSlotStatuses[i] = curSlotStatuses[i];

@@ -24,7 +24,7 @@ public class Shooter extends SubsystemBase
 
     public static double targetVel;
 
-    public static double kP = 0.01;
+    public static double kP = 0.03;
     public static double kI = 0;
     public static double kD = 0;
 
@@ -36,7 +36,10 @@ public class Shooter extends SubsystemBase
     public Shooter(HardwareMap hardwareMap)
     {
         for (int i = 0; i < 4; i++)
-        {rampServos[i] = new ServoEx(hardwareMap, "ramp" + i);}
+        {
+            rampServos[i] = new ServoEx(hardwareMap, "ramp" + i);
+            rampServos[i].set(RAMP_POLLEN_POS);
+        }
 
         flywheelLeftMotor = initMotor(hardwareMap, "flywheelLeft");
         flywheelRightMotor = initMotor(hardwareMap, "flywheelRight");
@@ -63,8 +66,16 @@ public class Shooter extends SubsystemBase
         {
             switch (slotStatuses[i])
             {
-                case POLLEN: {rampServos[i].set(RAMP_POLLEN_POS);}
-                case NECTAR: {rampServos[i].set(RAMP_NECTAR_POS);}
+                case POLLEN:
+                {
+                    rampServos[i].set(RAMP_POLLEN_POS);
+                    break;
+                }
+                case NECTAR:
+                {
+                    rampServos[i].set(RAMP_NECTAR_POS);
+                    break;
+                }
             }
         }
     }
@@ -73,7 +84,7 @@ public class Shooter extends SubsystemBase
     {targetVel = targetVelocity;}
 
     public boolean isAtTargetVelocity()
-    {return Math.abs(flywheelLeftMotor.getVelocity()) <= 0.01;}
+    {return Math.abs(flywheelLeftMotor.getVelocity()- targetVel) <= 0.01;}
 
     public double getVelocity()
     {return flywheelLeftMotor.getVelocity();}

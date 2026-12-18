@@ -164,7 +164,6 @@ public class TeleOp extends CommandOpMode
                     colors[i][0], colors[i][1], colors[i][2], colors[i][3], distances[i]
             );*/
             telemetry.addData("Slot " + i, robot.slotReader.getLockedSlotStatuses()[i]);
-            telemetry.addData("", robot.slotReader.getCurrentSlotStatuses()[i]);
         }
         telemetry.addData("LIFT POS", robot.lift.getLiftPosition());
 

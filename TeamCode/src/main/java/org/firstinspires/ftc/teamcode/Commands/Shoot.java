@@ -13,8 +13,8 @@ public class Shoot extends CommandBase
 {
     private final Robot robot;
     private ElapsedTime timer = new ElapsedTime();
-    public static double TARGET_VEL =0;
-    public static double REST_VEL =0;
+    public static double TARGET_VEL = 2500;
+    public static double REST_VEL = 0;
 
 
     public enum ShootState
@@ -35,12 +35,7 @@ public class Shoot extends CommandBase
 
     @Override
     public void initialize()
-    {
-        robot.shooter.setupShooters(robot.slotReader.getLockedSlotStatuses());
-        robot.slotReader.ResetSlotStatuses();
-
-        timer.reset();
-    }
+    {timer.reset();}
 
     @Override
     public void execute()
@@ -49,6 +44,7 @@ public class Shoot extends CommandBase
         {
             case READY:
             {
+                robot.shooter.setupShooters(robot.slotReader.getLockedSlotStatuses());
                 robot.lift.ready();
                 robot.shooter.setFlywheelVelocity(TARGET_VEL);
 
@@ -63,7 +59,7 @@ public class Shoot extends CommandBase
                     robot.lift.shoot();
 
                     timer.reset();
-                    //shootState = ShootState.REST;
+                    shootState = ShootState.REST;
                 }
                 break;
             }
@@ -73,6 +69,7 @@ public class Shoot extends CommandBase
                 {
                     robot.lift.rest();
                     robot.shooter.setFlywheelVelocity(REST_VEL);
+                    robot.slotReader.ResetSlotStatuses();
                 }
                 break;
             }
