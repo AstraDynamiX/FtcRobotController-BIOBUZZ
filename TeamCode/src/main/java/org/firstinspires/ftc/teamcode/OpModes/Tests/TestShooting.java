@@ -183,6 +183,8 @@ public class TestShooting extends CommandOpMode
         TelemetryPacket packet = new TelemetryPacket();
         packet.put("Voltage", robot.getVoltage());
         packet.put("Velocity:", robot.shooter.getVelocity());
+        packet.put("Target Velocity", Shooter.targetVel);
+        packet.fieldOverlay().setFill("blue").fillCircle(robot.drive.follower.pose().x(), robot.drive.follower.pose().y(), 10);
         FtcDashboard dashboard = FtcDashboard.getInstance();
         dashboard.sendTelemetryPacket(packet);
 
