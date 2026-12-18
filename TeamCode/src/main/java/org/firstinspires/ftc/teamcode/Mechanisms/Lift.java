@@ -13,12 +13,11 @@ public class Lift extends SubsystemBase
 {
     private int READY_POS = 1600; //TODO
     private int SHOOT_POS = 2000;
-    private int INTAKE_POS = 500;
-    private int REST_POS = -5;
+    private int INTAKE_POS = -5;
+    private int REST_POS = 500;
 
     ElapsedTime timer = new ElapsedTime();
     private final MotorEx liftMotor; // Note: gear ratio 14/16
-    private boolean isReset = false;
 
     public enum LiftState
     {
@@ -43,8 +42,6 @@ public class Lift extends SubsystemBase
     public void initialize()
     {
         this.intake();
-
-        isReset = false;
         timer.reset();
     }
 

@@ -15,15 +15,11 @@ import org.firstinspires.ftc.teamcode.Functions.Extra;
 @Config
 public class Shooter extends SubsystemBase
 {
-    private double RAMP_POLLEN_POS; //TODO
-    private double RAMP_NECTAR_POS; //TODO
-    private double SUPPORT_FREE_POS; //TODO
-    private double SUPPORT_STOP_POS; //TODO
+    private double RAMP_POLLEN_POS = 0.28; //TODO
+    private double RAMP_NECTAR_POS = 0.95; //TODO
 
-    private double SPIN_UP_VEL; //TODO
-    private double VEL_TOLERANCE; //TODO
-
-    public MotorGroup flywheelMotor;
+    public MotorEx flywheelLeftMotor;
+    public MotorEx flywheelRightMotor;
     private final ServoEx[] rampServos = new ServoEx[4];
 
     public static double targetVel;
@@ -31,20 +27,10 @@ public class Shooter extends SubsystemBase
     public static double kP = 0.01;
     public static double kI = 0;
     public static double kD = 0;
-    PIDController pid = new PIDController(kP, kI, kD);
 
     public static double kS = 0;
     public static double kV = 0;
     public static double kA = 0;
-    SimpleMotorFeedforward ff = new SimpleMotorFeedforward(kS, kV, kA);
-
-
-    public enum STOPPER_STATE
-    {
-        FREE,
-        STOP
-    }
-    private STOPPER_STATE stopperState = STOPPER_STATE.STOP;
 
 
     public Shooter(HardwareMap hardwareMap)
@@ -52,16 +38,23 @@ public class Shooter extends SubsystemBase
         for (int i = 0; i < 4; i++)
         {rampServos[i] = new ServoEx(hardwareMap, "ramp" + i);}
 
-        flywheelMotor = new MotorGroup(
-                new MotorEx(hardwareMap, "flywheelLeft"),
-                new MotorEx(hardwareMap, "flywheelRight").setInverted(true)
-        );
+        flywheelLeftMotor = initMotor(hardwareMap, "flywheelLeft");
+        flywheelRightMotor = initMotor(hardwareMap, "flywheelRight");
+        flywheelRightMotor.setInverted(true);
+    }
 
+    public MotorEx initMotor(HardwareMap hardwareMap, String id)
+    {
+        MotorEx motor = new MotorEx(hardwareMap, id, Motor.GoBILDA.RPM_1620);
+        motor.setVeloCoefficients(kP, kI, kD);
+        motor.setFeedforwardCoefficients(kS, kV, kA);
+
+        return motor;
     }
 
     public void setupShooters(SlotReader.SlotStatus[] slotStatuses)
     {
-        if (slotStatuses.length != 4){throw new IllegalArgumentException("There must be 4 slot statuses!");}
+        if (slotStatuses.length != 4) {throw new IllegalArgumentException("There must be 4 slot statuses!");}
 
         for (int i = 0; i < 4; i++)
         {
@@ -70,70 +63,27 @@ public class Shooter extends SubsystemBase
                 case POLLEN: {rampServos[i].set(RAMP_POLLEN_POS);}
                 case NECTAR: {rampServos[i].set(RAMP_NECTAR_POS);}
             }
-
         }
     }
 
-    @Deprecated
-    public void spinUp(){
-        flywheelMotor.set(SPIN_UP_VEL);
-    }
-
-    @Deprecated
-    public boolean isSpunUp(double tolerance)
-    {return Math.abs(flywheelMotor.getVelocity() - SPIN_UP_VEL) <= tolerance;}
-
-    @Deprecated
-    public boolean isSpunUp()
-    {return Math.abs(flywheelMotor.getVelocity() - SPIN_UP_VEL) <= VEL_TOLERANCE;}
-
-    public void setFlywheelVelocity(double targetVelocity){
-        this.targetVel = targetVelocity;
-    }
-
-    public boolean isAtTargetVelocity(double tolerance)
-    {return Math.abs(flywheelMotor.getVelocity() - SPIN_UP_VEL) <= tolerance;}
+    public void setFlywheelVelocity(double targetVelocity)
+    {targetVel = targetVelocity;}
 
     public boolean isAtTargetVelocity()
-    {return Math.abs(flywheelMotor.getVelocity() - SPIN_UP_VEL) <= VEL_TOLERANCE;}
-
-    @Deprecated
-    public void stopperDown(){
-        stopperState = STOPPER_STATE.STOP;
-    }
-    @Deprecated
-    public void stopperFree(){
-        stopperState = STOPPER_STATE.FREE;
-    }
-    public STOPPER_STATE getStopperState() {return stopperState;}
-
-
-    public void initialize()
-    {
-        flywheelMotor.setRunMode(Motor.RunMode.RawPower);
-        flywheelMotor.setInverted(true);
-        this.stopperFree();
-        this.updatePID();
-        pid.reset();
-    }
+    {return Math.abs(flywheelLeftMotor.getVelocity()) <= 0.01;}
 
     public double getVelocity()
+    {return flywheelLeftMotor.getVelocity();}
+
+
+    public void initialize() {}
+
+    public void normal()
     {
-        return flywheelMotor.getVelocity();
-    }
-    public void updatePID()
-    {
-        flywheelMotor.setVeloCoefficients(kP, kI, kD);
+        flywheelLeftMotor.setVelocity(targetVel);
+        flywheelRightMotor.setVelocity(targetVel);
     }
 
-    public void normal() {
-        flywheelMotor.set(Extra.clamp(
-                pid.calculate(flywheelMotor.getVelocity(), targetVel) + ff.calculate(targetVel),
-                -1,
-                1
-        ));
-    }
+    public void periodic() {this.normal();}
 
-
-    public void periodic(){this.normal();}
 }

@@ -7,21 +7,25 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
 import java.util.concurrent.TimeUnit;
 
-
 public class Shoot extends CommandBase
 {
-    private double MAX_WAIT_TIME = 2000;
-    private double SHOOT_TIME = 500;
-
     private final Robot robot;
     private ElapsedTime timer = new ElapsedTime();
-    private ElapsedTime finishTimer = new ElapsedTime();
 
 
-    public Shoot()
+    public enum ShootState
+    {
+        READY,
+        SHOOT,
+        REST
+    }
+    private ShootState shootState;
+
+
+    public Shoot(ShootState state)
     {
         robot = Robot.getInstance();
-
+        shootState = state;
         addRequirements(robot.shooter, robot.lift, robot.slotReader);
     }
 
@@ -29,32 +33,46 @@ public class Shoot extends CommandBase
     public void initialize()
     {
         robot.shooter.setupShooters(robot.slotReader.getLockedSlotStatuses());
-        robot.shooter.setFlywheelVelocity(0);
         robot.slotReader.ResetSlotStatuses();
 
-        robot.lift.ready();
-
-        timer.startTime();
-        finishTimer.startTime();
+        timer.reset();
     }
 
     @Override
     public void execute()
     {
-        if (robot.shooter.isAtTargetVelocity(1e-3) || (timer.milliseconds() > MAX_WAIT_TIME))
+        switch (shootState)
         {
-            robot.lift.shoot();
-            finishTimer.reset();
+            case READY:
+            {
+                robot.lift.ready();
+                robot.shooter.setFlywheelVelocity(20 * 2 * Math.PI);
+
+                timer.reset();
+                shootState = ShootState.SHOOT;
+                break;
+            }
+            case SHOOT:
+            {
+                if (robot.shooter.isAtTargetVelocity() || (timer.milliseconds() > 2000))
+                {
+                    robot.lift.shoot();
+
+                    timer.reset();
+                    shootState = ShootState.REST;
+                }
+                break;
+            }
+            case REST:
+            {
+                if ((timer.milliseconds() > 800))
+                {
+                    robot.lift.rest();
+                    robot.shooter.setFlywheelVelocity(0);
+                }
+                break;
+            }
         }
     }
 
-    @Override
-    public void end(boolean interrupted)
-    {
-        robot.lift.rest();
-    }
-
-    @Override
-    public boolean isFinished()
-    {return finishTimer.milliseconds() > SHOOT_TIME;}
 }

@@ -106,7 +106,7 @@ public class SlotReader extends SubsystemBase
             // Wait and check if reading changes. If stable, lock it in for shooting use
             if (curSlotStatuses[i] == SlotStatus.EMPTY || prevSlotStatuses[i] != curSlotStatuses[i])
             {timer[i].reset();}
-            if (timer[i].milliseconds() >= 300 && lockedSlotStatuses[i] == SlotStatus.EMPTY)
+            if (timer[i].milliseconds() >= 1000 && lockedSlotStatuses[i] == SlotStatus.EMPTY)
             {lockedSlotStatuses[i] = curSlotStatuses[i];}
 
             prevSlotStatuses[i] = curSlotStatuses[i];

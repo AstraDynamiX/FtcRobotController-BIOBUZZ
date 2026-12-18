@@ -12,7 +12,7 @@ import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import com.seattlesolvers.solverslib.gamepad.SlewRateLimiter;
 
 import org.firstinspires.ftc.teamcode.Commands.SetFlower;
-import org.firstinspires.ftc.teamcode.Commands.SetIntake;
+import org.firstinspires.ftc.teamcode.Commands.SetFrontState;
 import org.firstinspires.ftc.teamcode.Commands.Shoot;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
@@ -50,36 +50,34 @@ public class TeleOp extends CommandOpMode
                 );
 
         driver1.getGamepadButton(GamepadKeys.Button.TRIANGLE).whenPressed(
-                new SetIntake(SetIntake.FrontState.REST),
+                new SetFrontState(SetFrontState.FrontState.REST),
                 true
         );
 
         driver1.getGamepadButton(GamepadKeys.Button.CROSS).whenPressed(
-                new SetIntake(SetIntake.FrontState.INTAKE_ALL),
+                new SetFrontState(SetFrontState.FrontState.INTAKE_ALL),
                 true
         );
 
         driver1.getGamepadButton(GamepadKeys.Button.SQUARE).whenPressed(
-                new SetIntake(SetIntake.FrontState.LOCK_BALLS_IN),
+                new SetFrontState(SetFrontState.FrontState.LOCK_BALLS_IN),
                 true
         );
 
         driver1.getGamepadButton(GamepadKeys.Button.CIRCLE).whenPressed(
-                new SetIntake(SetIntake.FrontState.FLOWER),
+                new SetFrontState(SetFrontState.FrontState.FLOWER),
                 true
         );
 
-        driver1.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenPressed(
-                new SetFlower(SetFlower.FlowerState.UP)
-        );
-        driver1.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(
-                new SetFlower(SetFlower.FlowerState.DOWN)
+        driver1.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(
+                new Shoot(Shoot.ShootState.READY),
+                true
         );
 
         driver2 = new GamepadEx(gamepad2);
 
-       driver2.getGamepadButton(GamepadKeys.Button.CIRCLE).whenPressed(
-                new SetIntake(SetIntake.FrontState.OUTTAKE),
+       driver1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenPressed(
+                new SetFrontState(SetFrontState.FrontState.OUTTAKE),
                 true
         );
         // Trigger objects can also be created and used to bind commands
@@ -89,7 +87,7 @@ public class TeleOp extends CommandOpMode
     @Override
     public void initialize()
     {
-        super.reset(); // Reset CommandScheduler
+        super.reset();
 
         robot = Robot.getInstance();
         robot.init(hardwareMap, Robot.OP_MODE_TYPE.TELEOP);
@@ -97,13 +95,13 @@ public class TeleOp extends CommandOpMode
         register( // All subsystems
                 robot.drive,
                 robot.intake,
-                robot.lift//,
-                //robot.shooter,
-                //robot.flowerRamp
+                robot.lift,
+                robot.shooter,
+                robot.flowerRamp,
                 //robot.camera,
-                //robot.slotReader
+                robot.slotReader
         );
-        //schedule( /*all commands which are to run on init*/);
+        //schedule(/*all commands which are to run on init*/);
 
         this.configureBindings();
 
@@ -148,13 +146,6 @@ public class TeleOp extends CommandOpMode
     @Override
     public void run()
     {
-        //if somebody is driving, drive, else hold position not to be pushed
-        /*if(Math.max(Math.max(driver1.getLeftY(), driver1.getLeftX()), driver1.getRightX()) < 1e-3)
-        {
-            // Pedro command
-            schedule(new HoldPointCommand(robot.drive.follower, new Pose(0,0,0), false));
-            robot.drive.follower.update();
-        }*/
         robot.drive.driveRobotCentric(driver1.getLeftY(), -driver1.getLeftX(), -driver1.getRightX());
 
         telemetry.update();
@@ -173,6 +164,7 @@ public class TeleOp extends CommandOpMode
                     colors[i][0], colors[i][1], colors[i][2], colors[i][3], distances[i]
             );*/
             telemetry.addData("Slot " + i, robot.slotReader.getLockedSlotStatuses()[i]);
+            telemetry.addData("", robot.slotReader.getCurrentSlotStatuses()[i]);
         }
         telemetry.addData("LIFT POS", robot.lift.getLiftPosition());
 

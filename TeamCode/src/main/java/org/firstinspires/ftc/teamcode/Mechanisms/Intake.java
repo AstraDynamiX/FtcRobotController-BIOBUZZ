@@ -11,10 +11,9 @@ import java.util.concurrent.TimeUnit;
 
 public class Intake extends SubsystemBase
 {
-    private double DOWN_POS = 0.09;
+    private double DOWN_POS = 0.095;
     private double POLLEN_ONLY_POS = 0;
-    private double OUTTAKE_POS = 0.4;
-    private double REST_POS = 0.6; //0.702
+    private double REST_POS = 0.6;
 
     private double INTAKE_POW = -0.95;
     private double OUTTAKE_POW = 0.95;
@@ -54,7 +53,7 @@ public class Intake extends SubsystemBase
         timer.reset();
     }
 
-    private boolean isDown()
+    public boolean isDown()
     {return (intakeState == IntakeState.DOWN);}
 
     public void down()
@@ -100,7 +99,7 @@ public class Intake extends SubsystemBase
 
             case OUTTAKE:
             {
-                intakeServo.set(OUTTAKE_POS);
+                intakeServo.set(DOWN_POS);
                 intakeMotor.set(OUTTAKE_POW);
                 break;
             }

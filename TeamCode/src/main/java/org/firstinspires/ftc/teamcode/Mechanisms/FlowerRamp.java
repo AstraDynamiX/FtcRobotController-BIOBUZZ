@@ -8,7 +8,7 @@ import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 @Config
 public class FlowerRamp extends SubsystemBase
 {
-    private double DOWN_POS = 0.32;
+    private double DOWN_POS = 0.355;
     private double UP_POS = 0.68;
 
     private final ServoEx flowerServo;
@@ -29,6 +29,19 @@ public class FlowerRamp extends SubsystemBase
     public void initialize()
     {this.down();}
 
+
+    public void setState(FlowerRampState state)
+    {
+        if (flowerState != state)
+        {
+            if (state == FlowerRampState.UP) {flowerServo.set(UP_POS);}
+            else {flowerServo.set(DOWN_POS);}
+        }
+        flowerState = state;
+    }
+
+    public FlowerRampState getState()
+    {return flowerState;}
 
     public void up()
     {
