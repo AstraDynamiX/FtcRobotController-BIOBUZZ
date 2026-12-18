@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.util.ElapsedTime;
+import com.qualcomm.robotcore.util.RobotLog;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.InstantCommand;
@@ -16,11 +17,20 @@ import org.firstinspires.ftc.teamcode.Commands.SetFlower;
 import org.firstinspires.ftc.teamcode.Commands.SetFrontState;
 import org.firstinspires.ftc.teamcode.Commands.Shoot;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
+import org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
-@com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TestShooting", group = "TEST")
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+
+@com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TestShooting", group = "tests")
 @Config
 public class TestShooting extends CommandOpMode
 {
+    private FileWriter writer;
+    private double lastLogTime = 0;
+    private ElapsedTime now = new ElapsedTime();
+
     public Robot robot;
     public ElapsedTime timer;
 
@@ -28,6 +38,8 @@ public class TestShooting extends CommandOpMode
     private boolean redAlliance = false;
     private boolean confirmed = false;
     private boolean isFtcDashboardEnabled = true;
+
+    private Boolean goodShot = false;
 
     public static volatile double targetVel = 0.5;
     public static int testDash = 0;
@@ -83,7 +95,8 @@ public class TestShooting extends CommandOpMode
         );
 
         driver1.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenPressed(
-                new Shoot(Shoot.ShootState.SHOOT)
+                () -> {new Shoot(Shoot.ShootState.SHOOT);
+                }
         );
         driver1.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(
                 new Shoot(Shoot.ShootState.REST)
@@ -124,6 +137,16 @@ public class TestShooting extends CommandOpMode
                                 robot.drive
                         )
                 ));
+
+        File file = new File("/sdcard/FIRST/shootingData.csv");
+
+        try {
+            writer = new FileWriter(file, false);
+            writer.write("timestamp,robotX,robotY,Velocity,TargetVelocity,Voltage\n"); // header
+        }
+        catch (IOException e)
+        {
+            RobotLog.e("Failed to open file: " + e.getMessage());}
     }
 
     /*@Override
@@ -158,9 +181,8 @@ public class TestShooting extends CommandOpMode
 
         telemetry.update();
         TelemetryPacket packet = new TelemetryPacket();
-        packet.put("x", 3.7);
         packet.put("Voltage", robot.getVoltage());
-        packet.put("status", "alive");
+        packet.put("Velocity:", robot.shooter.getVelocity());
         FtcDashboard dashboard = FtcDashboard.getInstance();
         dashboard.sendTelemetryPacket(packet);
 
@@ -179,6 +201,28 @@ public class TestShooting extends CommandOpMode
         }
         telemetry.addData("LIFT POS", robot.lift.getLiftPosition());
 
+        if (writer != null && now.seconds() - lastLogTime >= 0.05) // 20 Hz
+        {
+            try {
+                writer.write(
+                        now.seconds() + "," +
+                                robot.drive.follower.pose().x() + "," +
+                                robot.drive.follower.pose().y() + "," +
+                                robot.shooter.getVelocity() + "," +
+                                Shooter.targetVel + "," +
+                                goodShot.toString() + "," +
+                                robot.getVoltage() + "\n"
+                );
+                writer.flush();
+            }
+            catch (IOException e)
+            {RobotLog.e("Write failed: " + e.getMessage());}
+
+            lastLogTime = now.seconds();
+        }
+
+
+
         CommandScheduler.getInstance().run(); // This runs the command loop
         robot.drive.follower.update();
 
@@ -188,6 +232,16 @@ public class TestShooting extends CommandOpMode
          * 3 -> execute running commands and finish interrupted/completed ones
          * 4 -> schedule default commands for idle subsystems
          * */
+    }
+
+    @Override
+    public void end()
+    {
+        if (writer != null)
+        {
+            try { writer.flush(); writer.close(); }
+            catch (IOException e) { RobotLog.e("Close failed: " + e.getMessage()); }
+        }
     }
 
 }

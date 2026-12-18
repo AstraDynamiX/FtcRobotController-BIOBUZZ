@@ -40,6 +40,8 @@ public class Shooter extends SubsystemBase
 
         flywheelLeftMotor = initMotor(hardwareMap, "flywheelLeft");
         flywheelRightMotor = initMotor(hardwareMap, "flywheelRight");
+        flywheelLeftMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT);
+        flywheelRightMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT);
         flywheelRightMotor.setInverted(false);
         flywheelLeftMotor.setInverted(true);
     }

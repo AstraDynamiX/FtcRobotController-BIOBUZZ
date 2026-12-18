@@ -23,7 +23,7 @@ public class Shoot extends CommandBase
         SHOOT,
         REST
     }
-    private ShootState shootState;
+    public ShootState shootState;
 
 
     public Shoot(ShootState state)
@@ -52,9 +52,8 @@ public class Shoot extends CommandBase
                 robot.lift.ready();
                 robot.shooter.setFlywheelVelocity(TARGET_VEL);
 
-
                 timer.reset();
-                //shootState = ShootState.SHOOT;
+                this.shootState = ShootState.SHOOT;
                 break;
             }
             case SHOOT:
