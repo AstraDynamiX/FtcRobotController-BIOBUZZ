@@ -23,8 +23,8 @@ public class BasicServoTest extends OpMode
     @Override
     public void init()
     {
-        servo1 = hardwareMap.get(Servo.class, "ramp0");
-        servo2 = hardwareMap.get(Servo.class, "ramp3");
+        servo1 = hardwareMap.get(Servo.class, "ramp1");
+        servo2 = hardwareMap.get(Servo.class, "ramp2");
         /*crServoAngle = new AbsoluteAnalogEncoder(hardwareMap, "", 3.3, AngleUnit.RADIANS);
         crServo = new CRServoEx(hardwareMap, "");
         crServo.setRunMode(CRServoEx.RunMode.RawPower);
