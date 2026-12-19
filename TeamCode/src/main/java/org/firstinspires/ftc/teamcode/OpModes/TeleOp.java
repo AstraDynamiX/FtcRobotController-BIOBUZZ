@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.OpModes.Tests;
+package org.firstinspires.ftc.teamcode.OpModes;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
@@ -32,7 +32,7 @@ public class TeleOp extends CommandOpMode
 {
     private FileWriter writer;
     private double lastLogTime = 0;
-    public static volatile long SHOOT_VEL = 2300;
+    public static volatile long SHOOT_VEL = 2250;
     private ElapsedTime now = new ElapsedTime();
 
     public Robot robot;

@@ -10,6 +10,8 @@ import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
+import com.seattlesolvers.solverslib.hardware.motors.Motor;
+import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
 
 import org.firstinspires.ftc.teamcode.Commands.elementary.SetShooterServo;
@@ -48,12 +50,12 @@ public class Red2LR extends CommandOpMode {
 
     @Override
     public void run(){
-        if(timer.milliseconds() < 800){
+        if(timer.milliseconds() < 2000){
             robot.drive.driveRobotCentric(0.4, 0, 0);
             timer2.reset();
         }
-        if(timer2.milliseconds() > 500 && timer2.milliseconds() < 1500){
-            robot.drive.driveRobotCentric(0, 0.2, 0);
+        if(timer2.milliseconds() > 500 && timer2.milliseconds() < 600){
+            new MotorEx(hardwareMap, "lfWheel").setRunMode(Motor.RunMode.RawPower).set(-0.2);
         }
         CommandScheduler.getInstance().run();
         robot.drive.follower.update();
