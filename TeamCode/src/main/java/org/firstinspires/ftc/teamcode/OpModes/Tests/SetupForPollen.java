@@ -14,7 +14,7 @@ public class SetupForPollen extends OpMode {
     public void init(){
         robot = Robot.getInstance();
         robot.init(hardwareMap, Robot.OP_MODE_TYPE.TELEOP);
-        robot.start();
+        //robot.start();
     }
 
     @Override

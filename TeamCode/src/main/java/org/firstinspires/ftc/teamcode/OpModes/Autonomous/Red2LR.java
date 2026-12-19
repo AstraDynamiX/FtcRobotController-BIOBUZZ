@@ -4,6 +4,7 @@ import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
@@ -15,6 +16,7 @@ import org.firstinspires.ftc.teamcode.Commands.elementary.SimpleShoot;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 import org.firstinspires.ftc.teamcode.Mechanisms.SlotReader;
 
+@Autonomous(name = "Last")
 public class Red2LR extends CommandOpMode {
 
     private Robot robot;
@@ -23,6 +25,14 @@ public class Red2LR extends CommandOpMode {
     public void initialize(){
         robot =  Robot.getInstance();
         robot.init(hardwareMap, Robot.OP_MODE_TYPE.AUTO);
+
+        register(
+                robot.drive,
+                robot.intake,
+                robot.lift,
+                robot.shooter,
+                robot.slotReader
+        );
     }
 
     @Override
@@ -30,11 +40,11 @@ public class Red2LR extends CommandOpMode {
         robot.start(PoseFactory.degrees().of(8.7913, 134.2317, 90));
         schedule(new SequentialCommandGroup(
                 new ParallelCommandGroup(
-                        new FollowPathCommand(robot.drive.follower, path1(), true),
-                        new SetShooterServo(0, SlotReader.SlotStatus.POLLEN),
-                        new SetShooterServo(1, SlotReader.SlotStatus.POLLEN),
-                        new SetShooterServo(2, SlotReader.SlotStatus.POLLEN),
-                        new SetShooterServo(3, SlotReader.SlotStatus.POLLEN)
+                        new FollowPathCommand(robot.drive.follower, path1(), true)
+                        //new SetShooterServo(0, SlotReader.SlotStatus.POLLEN),
+                        //new SetShooterServo(1, SlotReader.SlotStatus.POLLEN),
+                        //new SetShooterServo(2, SlotReader.SlotStatus.POLLEN),
+                        //new SetShooterServo(3, SlotReader.SlotStatus.POLLEN)
                 ),
                 new SimpleShoot(2500),
                 new FollowPathCommand(robot.drive.follower, path2())

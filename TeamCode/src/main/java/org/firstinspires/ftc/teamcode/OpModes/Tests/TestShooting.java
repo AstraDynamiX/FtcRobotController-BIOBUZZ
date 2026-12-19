@@ -32,6 +32,7 @@ public class TestShooting extends CommandOpMode
 {
     private FileWriter writer;
     private double lastLogTime = 0;
+    public static volatile long SHOOT_VEL = 2500;
     private ElapsedTime now = new ElapsedTime();
 
     public Robot robot;
@@ -41,6 +42,7 @@ public class TestShooting extends CommandOpMode
     private boolean redAlliance = false;
     private boolean confirmed = false;
     private boolean isFtcDashboardEnabled = true;
+    private int counter = 0;
 
     GamepadEx driver1;
     GamepadEx driver2;
@@ -76,7 +78,7 @@ public class TestShooting extends CommandOpMode
                 true
         );
         driver1.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenReleased(
-                new SimpleShoot(2500),
+                new SimpleShoot(SHOOT_VEL),
                 true
         );
 
@@ -124,7 +126,7 @@ public class TestShooting extends CommandOpMode
         robot.drive.setDefaultCommand(
                 new PerpetualCommand(
                         new InstantCommand(
-                                ()-> {robot.drive.driveFieldCentric(
+                                ()-> {robot.drive.driveRobotCentric(
                                         driver1.getLeftY(),
                                         driver1.getLeftX(),
                                         driver1.getRightX() * 0.7
@@ -172,7 +174,7 @@ public class TestShooting extends CommandOpMode
     @Override
     public void run()
     {
-        robot.drive.driveFieldCentric(driver1.getLeftY(), -driver1.getLeftX(), -driver1.getRightX());
+        robot.drive.driveRobotCentric(driver1.getLeftY(), -driver1.getLeftX(), -driver1.getRightX());
 
         for (int i = 0; i < 4; i++)
         {
@@ -180,6 +182,11 @@ public class TestShooting extends CommandOpMode
             telemetry.addData("", robot.slotReader.getCurrentSlotStatuses()[i]);
         }
         telemetry.addData("LIFT POS", robot.lift.getLiftPosition());
+
+        if(driver1.getButton(GamepadKeys.Button.DPAD_DOWN)){
+            schedule(new SimpleShoot(SHOOT_VEL));
+            counter++;
+        }
 
         if (writer != null && now.seconds() - lastLogTime >= 0.05) // 20 Hz
         {

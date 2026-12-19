@@ -23,7 +23,7 @@ public class SimpleShoot extends CommandBase {
     @Override
     public void initialize(){
         robot.shooter.setFlywheelVelocity(vel);
-        robot.lift.ready();
+        robot.lift.rest();
         robot.shooter.setupShooters(robot.slotReader.getLockedSlotStatuses());
         timer = new ElapsedTime();
         timer.reset();
@@ -31,7 +31,7 @@ public class SimpleShoot extends CommandBase {
 
     @Override
     public void execute(){
-        if(timer.now(TimeUnit.MILLISECONDS)>1000){
+        if(timer != null && timer.milliseconds()>4000){
             robot.lift.shoot();
             timer2 = new ElapsedTime();
             timer2.reset();
