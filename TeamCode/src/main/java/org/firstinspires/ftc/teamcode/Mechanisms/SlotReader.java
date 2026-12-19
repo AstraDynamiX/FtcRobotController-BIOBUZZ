@@ -29,7 +29,7 @@ public class SlotReader extends SubsystemBase
     private SlotStatus[] prevSlotStatuses = new SlotStatus[]
     {SlotStatus.EMPTY, SlotStatus.EMPTY, SlotStatus.EMPTY, SlotStatus.EMPTY};
 
-    private SlotStatus[] lockedSlotStatuses = new SlotStatus[]
+    public SlotStatus[] lockedSlotStatuses = new SlotStatus[]
     {SlotStatus.EMPTY, SlotStatus.EMPTY, SlotStatus.EMPTY, SlotStatus.EMPTY};
 
 

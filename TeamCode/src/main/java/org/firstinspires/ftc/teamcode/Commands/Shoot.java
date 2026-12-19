@@ -8,13 +8,16 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
 import java.util.concurrent.TimeUnit;
 
-@Config
 public class Shoot extends CommandBase
 {
     private final Robot robot;
     private ElapsedTime timer = new ElapsedTime();
-    public static double TARGET_VEL = 2500;
-    public static double REST_VEL = 0;
+    public static double TARGET_VEL = 2300;
+    public static double REST_VEL = 1000;
+    public static int counter = 0;
+    public static int counter2 = 0;
+    public static int counter3 = 0;
+    private boolean finished = false;
 
 
     public enum ShootState
@@ -23,13 +26,16 @@ public class Shoot extends CommandBase
         SHOOT,
         REST
     }
-    public ShootState shootState;
+    public static ShootState shootState;
 
 
     public Shoot(ShootState state)
     {
         robot = Robot.getInstance();
         shootState = state;
+        timer = new ElapsedTime();
+        this.finished = false;
+        counter++;
         addRequirements(robot.shooter, robot.lift, robot.slotReader);
     }
 
@@ -49,12 +55,13 @@ public class Shoot extends CommandBase
                 robot.shooter.setFlywheelVelocity(TARGET_VEL);
 
                 timer.reset();
+                counter2++;
                 this.shootState = ShootState.SHOOT;
                 break;
             }
             case SHOOT:
             {
-                if (robot.shooter.isAtTargetVelocity() || (timer.milliseconds() > 2000))
+                if (robot.shooter.isAtTargetVelocity() || (timer.milliseconds() > 4000))
                 {
                     robot.lift.shoot();
 
@@ -67,12 +74,23 @@ public class Shoot extends CommandBase
             {
                 if ((timer.milliseconds() > 800))
                 {
-                    robot.lift.rest();
-                    robot.shooter.setFlywheelVelocity(REST_VEL);
-                    robot.slotReader.ResetSlotStatuses();
+                    finished = true;
+                    timer.reset();
+                    counter3++;
                 }
                 break;
             }
         }
+    }
+
+    public boolean isFinished()
+    {
+        return this.finished;
+    }
+
+    public void end(boolean interrupted){
+        robot.lift.rest();
+        robot.shooter.setFlywheelVelocity(REST_VEL);
+        robot.slotReader.ResetSlotStatuses();
     }
 }

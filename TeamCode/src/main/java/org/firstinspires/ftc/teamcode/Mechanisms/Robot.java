@@ -64,13 +64,11 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
         slotReader = new SlotReader(hardwareMap);
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
-
-        if (opModeType.equals(OP_MODE_TYPE.AUTO)) {start();}
     }
 
-    public void start()
+    public void start(Pose startPose)
     {
-        drive.initialize(PoseFactory.degrees().of(8.7913, 5.7683, 90));
+        drive.initialize(startPose);
         intake.initialize();
         shooter.initialize();
         lift.initialize();

@@ -15,17 +15,17 @@ import org.firstinspires.ftc.teamcode.Functions.Extra;
 @Config
 public class Shooter extends SubsystemBase
 {
-    private double RAMP_POLLEN_POS = 0.28; //TODO
-    private double RAMP_NECTAR_POS = 0.95; //TODO
+    public static double RAMP_POLLEN_POS = 0.28;
+    public static double RAMP_NECTAR_POS = 1;
 
     public MotorEx flywheelLeftMotor;
     public MotorEx flywheelRightMotor;
-    private final ServoEx[] rampServos = new ServoEx[4];
+    public ServoEx[] rampServos = new ServoEx[4];
 
     public static double targetVel;
 
-    public static double kP = 0.03;
-    public static double kI = 0;
+    public static double kP = 0.05;
+    public static double kI = 0.01;
     public static double kD = 0;
 
     public static double kS = 0;
@@ -51,7 +51,7 @@ public class Shooter extends SubsystemBase
 
     public MotorEx initMotor(HardwareMap hardwareMap, String id)
     {
-        MotorEx motor = new MotorEx(hardwareMap, id, Motor.GoBILDA.RPM_1620);
+        MotorEx motor = new MotorEx(hardwareMap, id);
         motor.setVeloCoefficients(kP, kI, kD);
         motor.setFeedforwardCoefficients(kS, kV, kA);
 
