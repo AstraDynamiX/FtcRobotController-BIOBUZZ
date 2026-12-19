@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Commands.elementary;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandBase;
 
@@ -7,6 +8,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
 import java.util.concurrent.TimeUnit;
 
+@Config
 public class SimpleShoot extends CommandBase {
     private Robot robot;
     private ElapsedTime timer;

@@ -17,12 +17,14 @@ public class SwitchShooterServo extends CommandBase {
 
     @Override
     public void initialize(){
-        if(Math.abs(robot.shooter.rampServos[n].get() - Shooter.RAMP_NECTAR_POS) > TOLERANCE){
-            robot.slotReader.lockedSlotStatuses[n] = SlotReader.SlotStatus.NECTAR;
-            robot.shooter.rampServos[n].set(Shooter.RAMP_NECTAR_POS);
-        } else {
-            robot.slotReader.lockedSlotStatuses[n] = SlotReader.SlotStatus.POLLEN;
-            robot.shooter.rampServos[n].set(Shooter.RAMP_POLLEN_POS);
+        if(robot.shooter.rampServos[n]!=null){
+            if(Math.abs(robot.shooter.rampServos[n].get() - Shooter.RAMP_NECTAR_POS) > TOLERANCE){
+                robot.slotReader.lockedSlotStatuses[n] = SlotReader.SlotStatus.NECTAR;
+                robot.shooter.rampServos[n].set(Shooter.RAMP_NECTAR_POS);
+            } else {
+                robot.slotReader.lockedSlotStatuses[n] = SlotReader.SlotStatus.POLLEN;
+                robot.shooter.rampServos[n].set(Shooter.RAMP_POLLEN_POS);
+            }
         }
     }
 

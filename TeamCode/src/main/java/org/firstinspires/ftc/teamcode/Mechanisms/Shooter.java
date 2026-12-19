@@ -22,7 +22,7 @@ public class Shooter extends SubsystemBase
     public MotorEx flywheelRightMotor;
     public ServoEx[] rampServos = new ServoEx[4];
 
-    public static double targetVel;
+    public static double targetVel = 0;
 
     public static double kP = 0.2;
     public static double kI = 0.08;
