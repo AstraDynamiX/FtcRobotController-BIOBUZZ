@@ -11,25 +11,30 @@ import org.firstinspires.ftc.teamcode.Commands.elementary.PrepareToShoot;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
 //UNFINISHED
-public class FullShoot extends CommandGroupBase {
+public class FullShoot extends SequentialCommandGroup {
+
     private Robot robot;
 
+    public FullShoot(Pose pose) throws UnsupportedOperationException{
+        robot = Robot.getInstance();
 
-
-    public FullShoot(Pose pose){
-        throw new UnsupportedOperationException("This instantioation is not currently supported!");
+        addCommands(
+                new PrepareToShoot(),
+                new WaitCommand(1000),
+                new Fire(pose)
+        );
+        addRequirements(robot.lift, robot.shooter);
     }
 
     public FullShoot(double targetVel){
-        new SequentialCommandGroup(
+        robot = Robot.getInstance();
+
+        addCommands(
                 new PrepareToShoot(),
                 new WaitCommand(1000),
                 new Fire(3000)
         );
+        addRequirements(robot.lift, robot.shooter);
     }
 
-    @Override
-    public void addCommands(Command... commands) {
-
-    }
 }

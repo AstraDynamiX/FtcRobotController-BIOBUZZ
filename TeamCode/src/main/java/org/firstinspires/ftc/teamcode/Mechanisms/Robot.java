@@ -78,6 +78,9 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
         slotReader.initialize();
     }
 
+    public void start()
+    {this.start(new Pose(0,0,0));}
+
     public double getVoltage()
     {
         // this is chopped for loop times

@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.pedropathing.api.PoseFactory;
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.RobotLog;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
@@ -21,6 +22,7 @@ import org.firstinspires.ftc.teamcode.Commands.elementary.SwitchShooterServo;
 import org.firstinspires.ftc.teamcode.Functions.Extra;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 import org.firstinspires.ftc.teamcode.Mechanisms.OldShooter;
+import org.firstinspires.ftc.teamcode.Mechanisms.simple.Shooter;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -109,6 +111,7 @@ public class TeleOp extends CommandOpMode
 
         robot = Robot.getInstance();
         robot.init(hardwareMap, Robot.OP_MODE_TYPE.TELEOP);
+        robot.setBulkReading(hardwareMap, LynxModule.BulkCachingMode.AUTO);
 
         register( // All subsystems
                 robot.drive,
@@ -196,7 +199,7 @@ public class TeleOp extends CommandOpMode
                                 robot.drive.follower.pose().x() + "," +
                                 robot.drive.follower.pose().y() + "," +
                                 robot.shooter.getVelocity() + "," +
-                                OldShooter.targetVel + "," +
+                                Shooter.targetVel + "," +
                                 robot.getVoltage() + "\n"
                 );
                 writer.flush();
@@ -220,11 +223,7 @@ public class TeleOp extends CommandOpMode
         packet.put("Velocity:", -robot.shooter.getVelocity());
         packet.put("Pose", robot.drive.follower.pose());
         packet.put("Distance:", robot.drive.follower.pose().distance(Extra.UP_RED_HIVE_POSE));
-        packet.put("Target Velocity", OldShooter.targetVel);
-        packet.put("Shoot State", Shoot.shootState);
-        packet.put("Shoot Counter", Shoot.counter);
-        packet.put("Shoot Counter2", Shoot.counter2);
-        packet.put("Shoot Counter3", Shoot.counter3);
+        packet.put("Target Velocity", Shooter.targetVel);
         packet.fieldOverlay().setFill("blue").fillCircle(robot.drive.follower.pose().x(), robot.drive.follower.pose().y(), 10);
         FtcDashboard dashboard = FtcDashboard.getInstance();
         dashboard.sendTelemetryPacket(packet);
