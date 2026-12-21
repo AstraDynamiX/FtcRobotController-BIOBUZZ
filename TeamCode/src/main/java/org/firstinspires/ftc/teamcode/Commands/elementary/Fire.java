@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.Commands.elementary;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandBase;
+import com.seattlesolvers.solverslib.command.WaitCommand;
 
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
@@ -41,7 +42,9 @@ public class Fire extends CommandBase {
 
 
     public void end(boolean interrupted){
-        robot.shooter.deactivate();
+        if(!interrupted){
+            robot.shooter.deactivate();
+        }
     }
 
     @Override
