@@ -3,19 +3,16 @@ package org.firstinspires.ftc.teamcode.Mechanisms.simple;
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
-import com.seattlesolvers.solverslib.controller.PIDController;
 import com.seattlesolvers.solverslib.controller.PIDFController;
-import com.seattlesolvers.solverslib.controller.wpilibcontroller.SimpleMotorFeedforward;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
-import com.seattlesolvers.solverslib.hardware.motors.MotorGroup;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 import org.firstinspires.ftc.teamcode.Functions.Extra;
 import org.firstinspires.ftc.teamcode.Mechanisms.SlotReader;
 
 @Config
-public class ExpShooter extends SubsystemBase
+public class Shooter extends SubsystemBase
 {
     public static double RAMP_POLLEN_POS = 0.29;
     public static double RAMP_NECTAR_POS = 1;
@@ -28,6 +25,7 @@ public class ExpShooter extends SubsystemBase
     public static boolean isActive = false;
 
     public static double TOLERANCE = 0.01;
+    public static long REST_VELOCITY;
 
     public static double kP = 2e-4;
     public static double kI = 8e-5;
@@ -37,7 +35,7 @@ public class ExpShooter extends SubsystemBase
 
 
 
-    public ExpShooter(HardwareMap hardwareMap)
+    public Shooter(HardwareMap hardwareMap)
     {
         for (int i = 0; i < 4; i++)
         {
@@ -78,7 +76,7 @@ public class ExpShooter extends SubsystemBase
     public void setFlywheelVelocity(double targetVelocity)
     {targetVel = targetVelocity;}
 
-    public void setIsActive(boolean active){
+    private void setIsActive(boolean active){
         isActive = active;
     }
     public void activate(){this.setIsActive(true);}
@@ -87,8 +85,17 @@ public class ExpShooter extends SubsystemBase
     public boolean isAtTargetVelocity()
     {return Math.abs(flywheelLeftMotor.getVelocity()- targetVel) <= TOLERANCE;}
 
+    public boolean isActive()
+    {return isActive;}
+
     public double getVelocity()
     {return flywheelLeftMotor.getVelocity();}
+
+    public void spinUp()
+    {
+        this.activate();
+        this.setFlywheelVelocity(REST_VELOCITY);
+    }
 
 
     public void initialize() {

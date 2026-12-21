@@ -42,7 +42,9 @@ public class SimpleShoot extends CommandBase {
 
     @Override
     public void end(boolean interrupted)
-    {robot.shooter.setFlywheelVelocity(REST_VELOCITY);}
+    {robot.shooter.setFlywheelVelocity(REST_VELOCITY);
+        robot.lift.rest();
+    }
 
     @Override
     public boolean isFinished()

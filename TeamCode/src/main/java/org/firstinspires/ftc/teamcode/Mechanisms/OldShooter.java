@@ -1,19 +1,14 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
-import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
-import com.seattlesolvers.solverslib.controller.PIDController;
-import com.seattlesolvers.solverslib.controller.wpilibcontroller.SimpleMotorFeedforward;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
-import com.seattlesolvers.solverslib.hardware.motors.MotorGroup;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
-import org.firstinspires.ftc.teamcode.Functions.Extra;
-
-@Config
-public class Shooter extends SubsystemBase
+@Deprecated
+//Use Shooter.java from Mechanisms.simple
+public class OldShooter extends SubsystemBase
 {
     public static double RAMP_POLLEN_POS = 0.29;
     public static double RAMP_NECTAR_POS = 1;
@@ -33,7 +28,7 @@ public class Shooter extends SubsystemBase
     public static double kA = 0;
 
 
-    public Shooter(HardwareMap hardwareMap)
+    public OldShooter(HardwareMap hardwareMap)
     {
         for (int i = 0; i < 4; i++)
         {

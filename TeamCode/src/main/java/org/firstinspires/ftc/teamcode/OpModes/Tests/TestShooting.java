@@ -20,7 +20,7 @@ import org.firstinspires.ftc.teamcode.Commands.elementary.SimpleShoot;
 import org.firstinspires.ftc.teamcode.Commands.elementary.SwitchShooterServo;
 import org.firstinspires.ftc.teamcode.Functions.Extra;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
+import org.firstinspires.ftc.teamcode.Mechanisms.OldShooter;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -196,7 +196,7 @@ public class TestShooting extends CommandOpMode
                                 robot.drive.follower.pose().x() + "," +
                                 robot.drive.follower.pose().y() + "," +
                                 robot.shooter.getVelocity() + "," +
-                                Shooter.targetVel + "," +
+                                OldShooter.targetVel + "," +
                                 robot.getVoltage() + "\n"
                 );
                 writer.flush();
@@ -220,7 +220,7 @@ public class TestShooting extends CommandOpMode
         packet.put("Velocity:", -robot.shooter.getVelocity());
         packet.put("Pose", robot.drive.follower.pose());
         packet.put("Distance:", robot.drive.follower.pose().distance(Extra.UP_RED_HIVE_POSE));
-        packet.put("Target Velocity", Shooter.targetVel);
+        packet.put("Target Velocity", OldShooter.targetVel);
         packet.put("Shoot State", Shoot.shootState);
         packet.put("Shoot Counter", Shoot.counter);
         packet.put("Shoot Counter2", Shoot.counter2);

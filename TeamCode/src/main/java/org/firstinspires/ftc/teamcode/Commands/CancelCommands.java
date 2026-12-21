@@ -12,7 +12,15 @@ public class CancelCommands extends CommandBase
     public CancelCommands()
     {
         robot = Robot.getInstance();
-        addRequirements(robot.drive, robot.flowerRamp, robot.intake, robot.shooter);
+        addRequirements(
+                robot.drive,
+                robot.intake,
+                robot.camera,
+                robot.lift,
+                robot.flowerRamp,
+                robot.shooter,
+                robot.slotReader
+        );
     }
 
     @Override
