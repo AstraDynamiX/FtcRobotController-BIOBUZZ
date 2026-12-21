@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.pedropathing.api.PoseFactory;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.RobotLog;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
@@ -27,7 +28,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TestShooting", group = "tests")
-@Config
+@Disabled
 public class TestShooting extends CommandOpMode
 {
     private FileWriter writer;
