@@ -1,173 +1,307 @@
 package org.firstinspires.ftc.teamcode.OpModes;
 
-import com.pedropathing.follower.Follower;
-import com.pedropathing.geometry.Pose;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
+import com.pedropathing.api.PoseFactory;
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.util.ElapsedTime;
+import com.qualcomm.robotcore.util.RobotLog;
+import com.seattlesolvers.solverslib.command.CommandOpMode;
+import com.seattlesolvers.solverslib.command.CommandScheduler;
+import com.seattlesolvers.solverslib.command.InstantCommand;
+import com.seattlesolvers.solverslib.command.PerpetualCommand;
+import com.seattlesolvers.solverslib.gamepad.GamepadEx;
+import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
+import com.seattlesolvers.solverslib.gamepad.SlewRateLimiter;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.LaunchBoard;
-import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
+import org.firstinspires.ftc.teamcode.Commands.SetFrontState;
+import org.firstinspires.ftc.teamcode.Commands.Shoot;
+import org.firstinspires.ftc.teamcode.Commands.elementary.SimpleShoot;
+import org.firstinspires.ftc.teamcode.Commands.elementary.SwitchShooterServo;
+import org.firstinspires.ftc.teamcode.Functions.Extra;
+import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
+import org.firstinspires.ftc.teamcode.Mechanisms.OldShooter;
+import org.firstinspires.ftc.teamcode.Mechanisms.simple.Shooter;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp")
-public class TeleOp extends OpMode {
+@Config
+public class TeleOp extends CommandOpMode
+{
+    private FileWriter writer;
+    private double lastLogTime = 0;
+    public static volatile long SHOOT_VEL = 2250;
+    private ElapsedTime now = new ElapsedTime();
 
-    private final double MOTOR_MULTIPLIER = 0.95;
-    private final double STRAFE_MULTIPLIER = 1.4;
+    public Robot robot;
+    public ElapsedTime timer;
 
-    LaunchBoard LaunchBoard = new LaunchBoard();
-
-    private Follower follower;
-    public static Pose startingPose; //See ExampleAuto to understand how to use this
-
-    //Flags for buttons
-    private boolean buttonHeld = false;
-    ElapsedTime buttonHoldTimer = new ElapsedTime();
-
-    //Init loop booleans
+    // Init loop booleans
     private boolean redAlliance = false;
     private boolean confirmed = false;
+    private boolean isFtcDashboardEnabled = true;
+    private int counter = 0;
 
-    private int launchState = 0;
-    private double flywheelMultiplier = 475;
-    private boolean autoAdjustment = false;
-    private boolean robotCentricDrive = true;
-    private boolean outtake = false;
+
+    GamepadEx driver1;
+    GamepadEx driver2;
+
+
+    private void configureBindings()
+    {
+        driver1 = new GamepadEx(gamepad1)
+                .setJoystickSlewRateLimiters(
+                        new SlewRateLimiter(4.0), // left stick x
+                        new SlewRateLimiter(4.0), // left stick y
+                        new SlewRateLimiter(8.0), // right stick x (turning can respond faster)
+                        null                      // right stick y (not limited)
+                );
+        driver1.getGamepadButton(GamepadKeys.Button.TRIANGLE).whenPressed(
+                new SetFrontState(SetFrontState.FrontState.REST),
+                true
+        );
+        driver1.getGamepadButton(GamepadKeys.Button.CROSS).whenPressed(
+                new SetFrontState(SetFrontState.FrontState.INTAKE_ALL),
+                true
+        );
+        driver1.getGamepadButton(GamepadKeys.Button.SQUARE).whenPressed(
+                new SetFrontState(SetFrontState.FrontState.LOCK_BALLS_IN),
+                true
+        );
+        driver1.getGamepadButton(GamepadKeys.Button.CIRCLE).whenPressed(
+                new SetFrontState(SetFrontState.FrontState.FLOWER),
+                true
+        );
+        driver1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenPressed(
+                new SetFrontState(SetFrontState.FrontState.OUTTAKE),
+                true
+        );
+        driver1.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenReleased(
+                new SimpleShoot(SHOOT_VEL),
+                true
+        );
+
+
+        driver2 = new GamepadEx(gamepad2);
+        driver2.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenPressed(
+                new SwitchShooterServo(0)
+        );
+        driver2.getGamepadButton(GamepadKeys.Button.DPAD_LEFT).whenPressed(
+                new SwitchShooterServo(1)
+        );
+        driver2.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(
+                new SwitchShooterServo(2)
+        );
+        driver2.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT).whenPressed(
+                new SwitchShooterServo(3)
+        );
+
+
+        // Trigger objects can also be created and used to bind commands
+        // Such objects can be composed of multiple buttons and/or conditions
+    }
+    private boolean fieldCentric = false;
+    private boolean isShootingReady = false;
 
 
     @Override
-    public void init()
+    public void initialize()
     {
-        follower = Constants.createFollower(hardwareMap);
-        follower.setStartingPose(startingPose == null ? new Pose() : startingPose);
-        follower.update();
+        super.reset();
 
-        telemetry.addData("BOOTED:", "");
+        robot = Robot.getInstance();
+        robot.init(hardwareMap, Robot.OP_MODE_TYPE.TELEOP);
+
+        register(
+                robot.drive,
+                robot.intake,
+                robot.lift,
+                robot.shooter,
+                robot.flowerRamp,
+                //robot.camera,
+                robot.slotReader
+        );
+        //schedule(/*all commands which are to run on init*/);
+
+        driver1 = new GamepadEx(gamepad1)
+                .setJoystickSlewRateLimiters(
+                        new SlewRateLimiter(4.0), // left stick x
+                        new SlewRateLimiter(4.0), // left stick y
+                        new SlewRateLimiter(8.0), // right stick x (turning can respond faster)
+                        null                      // right stick y (not limited)
+                );
+
+        robot.drive.setDefaultCommand(
+                new PerpetualCommand(
+                new InstantCommand(
+                        ()-> {robot.drive.driveFieldCentric(
+                                driver1.getLeftY(),
+                                driver1.getLeftX(),
+                                driver1.getRightX() * 0.7
+                        );},
+                        robot.drive
+                )
+        ));
     }
 
-    @Override
-    public void init_loop()
+    /*@Override
+    public void initialize_loop()
     {
         if (confirmed)
         {telemetry.addData("CONFIRMED", (redAlliance) ? "red" : "blue");}
         else
         {
-            if (gamepad1.bWasPressed())
+            if (driver1.wasJustPressed(GamepadKeys.Button.CIRCLE))
             {redAlliance = !redAlliance;}
 
-            if (gamepad1.a)
-            {
-                confirmed = true;
-                LaunchBoard.init(hardwareMap, redAlliance);
-            }
+            if (driver1.wasJustPressed(GamepadKeys.Button.CROSS))
+            {confirmed = true;}
 
             telemetry.addData("", "() - change alliance, X - confirm");
             telemetry.addData("ALLIANCE", (redAlliance) ? "red" : "blue");
         }
-    }
-
-    @Override
-    public void start()
-    {
-        //LaunchBoard.start();
-        follower.startTeleopDrive(true);
-    }
-
-    @Override
-    public void loop()
-    {
-        follower.setTeleOpDrive(
-                -gamepad1.left_stick_y * MOTOR_MULTIPLIER / (gamepad1.left_trigger+1),
-                -gamepad1.left_stick_x * MOTOR_MULTIPLIER * STRAFE_MULTIPLIER / (gamepad1.left_trigger+1),
-                -gamepad1.right_stick_x * MOTOR_MULTIPLIER / (gamepad1.left_trigger+1),
-                robotCentricDrive
-        );
-        follower.update();
-
-        /*if (gamepad1.optionsWasPressed())
-        {autoAdjustment = !autoAdjustment;}*/
-
-        if (gamepad1.shareWasPressed())
-        {robotCentricDrive = !robotCentricDrive;}
-
-        //Shooting
-        if (gamepad1.leftBumperWasPressed())
-        {
-            switch (launchState)
-            {
-                case 0: LaunchBoard.Intake(); break;
-                case 1: LaunchBoard.Rev(); break;
-            }
-            launchState++;
-            if (launchState == 2) {launchState = 0;}
-        }
-
-        if(gamepad1.x)
-        {
-            outtake = true;
-            LaunchBoard.Outtake();
-        }
-        if (!gamepad1.x && outtake)
-        {
-            outtake = false;
-            LaunchBoard.Intake();
-        }
-
-        if (gamepad1.rightBumperWasPressed())
-        {LaunchBoard.Shoot();}
-
-        if (gamepad1.y)
-        {LaunchBoard.Idle();}
-
-        //Flywheel and angle adjustment
-        if (gamepad1.dpadUpWasPressed())
-        {flywheelMultiplier += 12.5;}
-
-        if (gamepad1.dpadDownWasPressed())
-        {flywheelMultiplier -= 12.5;}
-
-        //Functions that get called every loop with no input condition
-        LaunchBoard.UpdateLaunch(autoAdjustment, flywheelMultiplier);
-
-        // ------ Telemetry ------
-        telemetry.addData("ROBOT CENTRIC", robotCentricDrive);
-        telemetry.addData("AUTO ADJUSTMENT", autoAdjustment);
-        telemetry.addData("DISTANCE", LaunchBoard.getDistance());
-        telemetry.addData("LAUNCH ANGLE", LaunchBoard.getLaunchAngle());
-        telemetry.addData("LAUNCH SPEED", LaunchBoard.getFlywheelSpeed());
-
-        if (!autoAdjustment)
-        {telemetry.addData("FLYWHEEL MULTIPLIER", flywheelMultiplier);}
-    }
-
-    /*@Override
-    public void stop()
-    {
-        LaunchBoard.stop();
     }*/
 
-    // ------ state machines ------
-
-    public boolean UpdateButtonHold(boolean button)
+    @Override
+    public void preRun()
     {
-        if (buttonHeld)
+        timer = new ElapsedTime();
+        robot.start(PoseFactory.degrees().of(8.7913, 5.7683, 90));
+    }
+
+    @Override
+    public void run()
+    {
+        // Drive
+        if (gamepad1.optionsWasPressed()) {fieldCentric = !fieldCentric;}
+        if (fieldCentric)
+        {robot.drive.driveFieldCentric(driver1.getLeftY(), -driver1.getLeftX(), -driver1.getRightX());}
+        else {robot.drive.driveRobotCentric(driver1.getLeftY(), -driver1.getLeftX(), -driver1.getRightX());}
+
+        // Front state
+        if (gamepad1.triangleWasPressed())
+        {schedule(new SetFrontState(SetFrontState.FrontState.REST));}
+
+        if (gamepad1.crossWasPressed())
+        {schedule(new SetFrontState(SetFrontState.FrontState.INTAKE_ALL));}
+
+        if (gamepad1.squareWasPressed())
+        {schedule(new SetFrontState(SetFrontState.FrontState.LOCK_BALLS_IN));}
+
+        if (gamepad1.circleWasPressed())
+        {schedule(new SetFrontState(SetFrontState.FrontState.FLOWER));}
+
+        if(gamepad1.leftBumperWasPressed())
+        {schedule(new SetFrontState(SetFrontState.FrontState.OUTTAKE));}
+
+        if(gamepad2.circleWasPressed())
+        {schedule(new SetFrontState(SetFrontState.FrontState.POLLEN_ONLY));}
+
+        // Slot correction
+        boolean[] dpadKeys = new boolean[]
         {
-            if (buttonHoldTimer.milliseconds() >= 350 && button) {return true;}
-            else
-            {
-                if (!button) {buttonHeld = false;}
-                return false;
-            }
+                gamepad2.dpadUpWasPressed(),
+                gamepad2.dpadRightWasPressed(),
+                gamepad2.dpadDownWasPressed(),
+                gamepad2.dpadLeftWasPressed()
+        };
+        for (int i = 0; i < 4; i++)
+        {
+            if (dpadKeys[i])
+            {robot.slotReader.CorrectSlotStatus(i);}
         }
-        else
+
+        // Shooting
+        if (gamepad1.rightBumperWasPressed())
         {
-            if (button)
-            {
-                buttonHoldTimer.reset();
-                buttonHeld = true;
+            if (isShootingReady)
+            {schedule(new Shoot(Shoot.ShootState.SHOOT));}
+            else {schedule(new Shoot(Shoot.ShootState.READY));}
+
+            isShootingReady = !isShootingReady;
+        }
+
+        // Telemetry
+        telemetry.update();
+        TelemetryPacket packet = new TelemetryPacket();
+        packet.put("x", 3.7);
+        packet.put("status", "alive");
+
+        telemetry.addData("FIELD CENTRIC", fieldCentric);
+        /*float[][] colors = robot.slotReader.getRawColors();
+        double[] distances = robot.slotReader.getDistances();
+        telemetry.addData("RAW RGB SLOT READINGS", "");*/
+        for (int i = 0; i < 4; i++)
+        {
+            telemetry.addData("Slot " + i, robot.slotReader.getLockedSlotStatuses()[i]);
+            telemetry.addData("", robot.slotReader.getCurrentSlotStatuses()[i]);
+        }
+        telemetry.addData("LIFT POS", robot.lift.getLiftPosition());
+
+        if(driver1.getButton(GamepadKeys.Button.DPAD_DOWN)){
+            schedule(new SimpleShoot(SHOOT_VEL));
+            counter++;
+        }
+
+        if (writer != null && now.seconds() - lastLogTime >= 0.05) // 20 Hz
+        {
+            try {
+                writer.write(
+                        now.seconds() + "," +
+                                robot.drive.follower.pose().x() + "," +
+                                robot.drive.follower.pose().y() + "," +
+                                robot.shooter.getVelocity() + "," +
+                                Shooter.targetVel + "," +
+                                robot.getVoltage() + "\n"
+                );
+                writer.flush();
             }
-            return false;
+            catch (IOException e)
+            {RobotLog.e("Write failed: " + e.getMessage());}
+
+            lastLogTime = now.seconds();
+        }
+
+
+
+        CommandScheduler.getInstance().run(); // This runs the command loop
+        robot.drive.follower.update();
+
+
+
+        final PoseFactory f = PoseFactory.degrees();
+        TelemetryPacket packet = new TelemetryPacket();
+        packet.put("Voltage", robot.getVoltage());
+        packet.put("Velocity:", -robot.shooter.getVelocity());
+        packet.put("Pose", robot.drive.follower.pose());
+        packet.put("Distance:", robot.drive.follower.pose().distance(Extra.UP_RED_HIVE_POSE));
+        packet.put("Target Velocity", Shooter.targetVel);
+        packet.fieldOverlay().setFill("blue").fillCircle(robot.drive.follower.pose().x(), robot.drive.follower.pose().y(), 10);
+        FtcDashboard dashboard = FtcDashboard.getInstance();
+        dashboard.sendTelemetryPacket(packet);
+
+        telemetry.update();
+
+        /*the CommandScheduler runs stuff in this order:
+         * 1 -> subsystem periodic() methods
+         * 2 -> button polling and trigger bound commands
+         * 3 -> execute running commands and finish interrupted/completed ones
+         * 4 -> schedule default commands for idle subsystems
+         * */
+    }
+
+    @Override
+    public void end()
+    {
+        if (writer != null)
+        {
+            try { writer.flush(); writer.close(); }
+            catch (IOException e) { RobotLog.e("Close failed: " + e.getMessage()); }
         }
     }
 
 }
-

@@ -23,18 +23,18 @@ public class BasicServoTest extends OpMode
     @Override
     public void init()
     {
-        /*servo1 = hardwareMap.get(Servo.class, "angleAdjuster");
-        servo2 = hardwareMap.get(Servo.class, "leftLed");*/
-        crServoAngle = new AbsoluteAnalogEncoder(hardwareMap, "lfAngle", 3.3, AngleUnit.RADIANS);
-        crServo = new CRServoEx(hardwareMap, "lfPod");
+        servo1 = hardwareMap.get(Servo.class, "ramp1");
+        servo2 = hardwareMap.get(Servo.class, "ramp2");
+        /*crServoAngle = new AbsoluteAnalogEncoder(hardwareMap, "", 3.3, AngleUnit.RADIANS);
+        crServo = new CRServoEx(hardwareMap, "");
         crServo.setRunMode(CRServoEx.RunMode.RawPower);
-        crServo.setCachingTolerance(0.01);
+        crServo.setCachingTolerance(0.01);*/
     }
 
     @Override
     public void loop()
     {
-        /*if (gamepad1.dpadDownWasPressed()) servoPos1 -= 0.05;
+        if (gamepad1.dpadDownWasPressed()) servoPos1 -= 0.05;
         if (gamepad1.dpadUpWasPressed()) servoPos1 += 0.05;
 
         telemetry.addData("SERVO 1", servoPos1);
@@ -46,11 +46,11 @@ public class BasicServoTest extends OpMode
         if (gamepad1.dpadRightWasPressed()) servoPos2 += 0.02;
 
         telemetry.addData("SERVO 2", servoPos2);
-        servo2.setPosition(servoPos2);*/
+        servo2.setPosition(servoPos2);
 
-        if (gamepad1.right_trigger > 0.2) {crServo.set(gamepad1.right_trigger);}
+        /*if (gamepad1.right_trigger > 0.2) {crServo.set(gamepad1.right_trigger);}
         else {crServo.set(-gamepad1.left_trigger);}
 
-        telemetry.addData("CR SERVO", Math.toDegrees(crServoAngle.getCurrentPosition()));
+        telemetry.addData("CR SERVO", Math.toDegrees(crServoAngle.getCurrentPosition()));*/
     }
 }

@@ -1,8 +1,8 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
-import static org.firstinspires.ftc.teamcode.Mechanisms.Extra.GRAV_ACCEL;
+import static org.firstinspires.ftc.teamcode.Functions.Extra.GRAV_ACCEL;
 
-import com.bylazar.configurables.annotations.Configurable;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -17,8 +17,8 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 
-@Configurable
 @TeleOp(group = "tests")
+@Disabled
 public class ShooterAutomaticAdjustmentTest extends OpMode
 {
     public static double GOAL_HEIGHT = 42; //TODO

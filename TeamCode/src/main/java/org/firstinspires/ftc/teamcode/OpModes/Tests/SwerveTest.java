@@ -1,8 +1,9 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
-import static org.firstinspires.ftc.teamcode.Mechanisms.Extra.ComputeTargetAngle;
-import static org.firstinspires.ftc.teamcode.Mechanisms.Extra.WrapAngle;
+import static org.firstinspires.ftc.teamcode.Functions.Extra.ComputeTargetAngle;
+import static org.firstinspires.ftc.teamcode.Functions.Extra.WrapAngle;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
@@ -15,6 +16,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 
 @TeleOp(group = "tests")
+@Deprecated
+@Disabled
 public class SwerveTest extends OpMode
 {
     private CRServoEx crServo;
