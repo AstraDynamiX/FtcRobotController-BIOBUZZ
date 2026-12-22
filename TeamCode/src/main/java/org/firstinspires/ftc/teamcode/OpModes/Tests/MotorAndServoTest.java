@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -9,7 +8,6 @@ import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 @TeleOp(group = "tests basic")
-@Disabled
 public class MotorAndServoTest extends OpMode
 {
     private MotorEx motor1;
@@ -24,11 +22,12 @@ public class MotorAndServoTest extends OpMode
     @Override
     public void init()
     {
-        motor1 = initMotor(hardwareMap, true, "intake",
+        motor1 = initMotor(hardwareMap, true, "in_m",
                 4, 0.5, 0);
-        motor2 = initMotor(hardwareMap, false, "rfWheel",
+        motor2 = initMotor(hardwareMap, false, "rf_m",
                 4, 0.5, 0);
-        servo = new ServoEx(hardwareMap, "intakeAngle");
+        servo = new ServoEx(hardwareMap, "in_s");
+        servo.set(0.5);
     }
 
     private MotorEx initMotor(
@@ -37,7 +36,7 @@ public class MotorAndServoTest extends OpMode
     )
     {
         MotorEx motor;
-        motor = new MotorEx(hwMap, name, Motor.GoBILDA.RPM_435);
+        motor = new MotorEx(hwMap, name, Motor.GoBILDA.RPM_1150);
         motor.setRunMode(MotorEx.RunMode.VelocityControl);
         motor.setVeloCoefficients(kp, ki, kd);
         motor.setInverted(inverted);
