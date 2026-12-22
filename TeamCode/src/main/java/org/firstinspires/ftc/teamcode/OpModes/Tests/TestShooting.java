@@ -215,9 +215,6 @@ public class TestShooting extends CommandOpMode
         packet.put("Distance:", robot.drive.follower.pose().distance(Extra.UP_RED_HIVE_POSE));
         packet.put("Target Velocity", Shooter.targetVel);
         packet.put("Shoot State", Shoot.shootState);
-        packet.put("Shoot Counter", Shoot.counter);
-        packet.put("Shoot Counter2", Shoot.counter2);
-        packet.put("Shoot Counter3", Shoot.counter3);
         packet.fieldOverlay().setFill("blue").fillCircle(robot.drive.follower.pose().x(), robot.drive.follower.pose().y(), 10);
         FtcDashboard dashboard = FtcDashboard.getInstance();
         dashboard.sendTelemetryPacket(packet);

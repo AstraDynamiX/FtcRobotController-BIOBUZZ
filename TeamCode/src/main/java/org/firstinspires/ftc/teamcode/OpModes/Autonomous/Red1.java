@@ -81,7 +81,7 @@ public class Red1 extends CommandOpMode
     @Override
     public void preRun()
     {
-        robot.start();
+        robot.start(new Pose(0, 0, 0));
     }
 
     @Override

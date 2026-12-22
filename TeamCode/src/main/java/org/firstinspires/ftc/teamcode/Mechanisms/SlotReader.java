@@ -59,6 +59,13 @@ public class SlotReader extends SubsystemBase
         {SlotStatus.EMPTY, SlotStatus.EMPTY, SlotStatus.EMPTY, SlotStatus.EMPTY};
     }
 
+    public void CorrectSlotStatus(int slotNum)
+    {
+        if (lockedSlotStatuses[slotNum] != SlotStatus.POLLEN)
+        {lockedSlotStatuses[slotNum] = SlotStatus.POLLEN;}
+        else {lockedSlotStatuses[slotNum] = SlotStatus.NECTAR;}
+    }
+
     public float[][] getRawColors()
     {return slotColors;}
 

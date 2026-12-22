@@ -7,33 +7,39 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
 import java.util.concurrent.TimeUnit;
 
-public class SimpleShoot extends CommandBase {
+public class SimpleShoot extends CommandBase
+{
     private Robot robot;
     private ElapsedTime timer;
     private ElapsedTime timer2;
     public double vel;
     public static double REST_VELOCITY = 1500;
 
-    public SimpleShoot(double Vel){
+    public SimpleShoot(double Vel)
+    {
         robot = Robot.getInstance();
         vel = Vel;
         addRequirements(robot.shooter, robot.lift);
     }
 
     @Override
-    public void initialize(){
+    public void initialize()
+    {
         robot.shooter.setFlywheelVelocity(vel);
         robot.lift.ready();
         robot.shooter.setupShooters(robot.slotReader.getLockedSlotStatuses());
+
         timer = new ElapsedTime();
         timer.reset();
+        timer2 = new ElapsedTime();
     }
 
     @Override
-    public void execute(){
-        if(timer.now(TimeUnit.MILLISECONDS)>1000){
+    public void execute()
+    {
+        if (timer.milliseconds() > 1000)
+        {
             robot.lift.shoot();
-            timer2 = new ElapsedTime();
             timer2.reset();
         }
     }
@@ -44,7 +50,7 @@ public class SimpleShoot extends CommandBase {
 
     @Override
     public boolean isFinished()
-    {return timer2!=null && timer2.now(TimeUnit.MILLISECONDS)>500;}
+    {return timer2 != null && timer2.milliseconds() > 500;}
 
 
 }
