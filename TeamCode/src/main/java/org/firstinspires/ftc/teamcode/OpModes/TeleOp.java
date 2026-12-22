@@ -225,12 +225,6 @@ public class TeleOp extends CommandOpMode
             isShootingReady = !isShootingReady;
         }
 
-        // Telemetry
-        telemetry.update();
-        TelemetryPacket packet = new TelemetryPacket();
-        packet.put("x", 3.7);
-        packet.put("status", "alive");
-
         telemetry.addData("FIELD CENTRIC", fieldCentric);
         /*float[][] colors = robot.slotReader.getRawColors();
         double[] distances = robot.slotReader.getDistances();
