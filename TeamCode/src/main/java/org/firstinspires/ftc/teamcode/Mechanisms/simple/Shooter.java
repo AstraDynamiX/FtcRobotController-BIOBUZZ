@@ -82,6 +82,7 @@ public class Shooter extends SubsystemBase
     public void activate(){this.setIsActive(true);}
     public void deactivate(){this.setIsActive(false);}
 
+
     public boolean isAtTargetVelocity()
     {return Math.abs(flywheelLeftMotor.getVelocity()- targetVel) <= TOLERANCE;}
 
