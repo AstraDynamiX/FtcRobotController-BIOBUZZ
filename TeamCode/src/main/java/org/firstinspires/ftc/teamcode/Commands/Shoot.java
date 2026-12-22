@@ -52,7 +52,7 @@ public class Shoot extends CommandBase
                 robot.lift.ready();
                 robot.shooter.setFlywheelVelocity(TARGET_VEL);
 
-                
+
                 finished = true;
                 break;
             }
