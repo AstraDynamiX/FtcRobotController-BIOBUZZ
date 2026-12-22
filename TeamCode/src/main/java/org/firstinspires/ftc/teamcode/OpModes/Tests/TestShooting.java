@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.pedropathing.api.PoseFactory;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.RobotLog;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
@@ -20,18 +21,19 @@ import org.firstinspires.ftc.teamcode.Commands.elementary.SimpleShoot;
 import org.firstinspires.ftc.teamcode.Commands.elementary.SwitchShooterServo;
 import org.firstinspires.ftc.teamcode.Functions.Extra;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
+import org.firstinspires.ftc.teamcode.Mechanisms.OldShooter;
 
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TestShooting", group = "tests")
-@Config
+@Disabled
 public class TestShooting extends CommandOpMode
 {
     private FileWriter writer;
     private double lastLogTime = 0;
+    public static volatile long SHOOT_VEL = 2500;
     private ElapsedTime now = new ElapsedTime();
 
     public Robot robot;
@@ -41,6 +43,7 @@ public class TestShooting extends CommandOpMode
     private boolean redAlliance = false;
     private boolean confirmed = false;
     private boolean isFtcDashboardEnabled = true;
+    private int counter = 0;
 
     GamepadEx driver1;
     GamepadEx driver2;
@@ -76,7 +79,7 @@ public class TestShooting extends CommandOpMode
                 true
         );
         driver1.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenReleased(
-                new SimpleShoot(2500),
+                new SimpleShoot(SHOOT_VEL),
                 true
         );
 
@@ -124,7 +127,7 @@ public class TestShooting extends CommandOpMode
         robot.drive.setDefaultCommand(
                 new PerpetualCommand(
                         new InstantCommand(
-                                ()-> {robot.drive.driveFieldCentric(
+                                ()-> {robot.drive.driveRobotCentric(
                                         driver1.getLeftY(),
                                         driver1.getLeftX(),
                                         driver1.getRightX() * 0.7
@@ -172,7 +175,7 @@ public class TestShooting extends CommandOpMode
     @Override
     public void run()
     {
-        robot.drive.driveFieldCentric(driver1.getLeftY(), -driver1.getLeftX(), -driver1.getRightX());
+        robot.drive.driveRobotCentric(driver1.getLeftY(), -driver1.getLeftX(), -driver1.getRightX());
 
         for (int i = 0; i < 4; i++)
         {
@@ -180,6 +183,11 @@ public class TestShooting extends CommandOpMode
             telemetry.addData("", robot.slotReader.getCurrentSlotStatuses()[i]);
         }
         telemetry.addData("LIFT POS", robot.lift.getLiftPosition());
+
+        if(driver1.getButton(GamepadKeys.Button.DPAD_DOWN)){
+            schedule(new SimpleShoot(SHOOT_VEL));
+            counter++;
+        }
 
         if (writer != null && now.seconds() - lastLogTime >= 0.05) // 20 Hz
         {
@@ -189,7 +197,7 @@ public class TestShooting extends CommandOpMode
                                 robot.drive.follower.pose().x() + "," +
                                 robot.drive.follower.pose().y() + "," +
                                 robot.shooter.getVelocity() + "," +
-                                Shooter.targetVel + "," +
+                                OldShooter.targetVel + "," +
                                 robot.getVoltage() + "\n"
                 );
                 writer.flush();
@@ -213,7 +221,7 @@ public class TestShooting extends CommandOpMode
         packet.put("Velocity:", -robot.shooter.getVelocity());
         packet.put("Pose", robot.drive.follower.pose());
         packet.put("Distance:", robot.drive.follower.pose().distance(Extra.UP_RED_HIVE_POSE));
-        packet.put("Target Velocity", Shooter.targetVel);
+        packet.put("Target Velocity", OldShooter.targetVel);
         packet.put("Shoot State", Shoot.shootState);
         packet.fieldOverlay().setFill("blue").fillCircle(robot.drive.follower.pose().x(), robot.drive.follower.pose().y(), 10);
         FtcDashboard dashboard = FtcDashboard.getInstance();

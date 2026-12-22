@@ -26,27 +26,26 @@ public class SimpleShoot extends CommandBase
     public void initialize()
     {
         robot.shooter.setFlywheelVelocity(vel);
-        robot.lift.ready();
+        robot.lift.rest();
         robot.shooter.setupShooters(robot.slotReader.getLockedSlotStatuses());
-
         timer = new ElapsedTime();
         timer.reset();
-        timer2 = new ElapsedTime();
     }
 
     @Override
-    public void execute()
-    {
-        if (timer.milliseconds() > 1000)
-        {
+    public void execute(){
+        if(timer != null && timer.milliseconds()>4000){
             robot.lift.shoot();
+            timer2 = new ElapsedTime();
             timer2.reset();
         }
     }
 
     @Override
     public void end(boolean interrupted)
-    {robot.shooter.setFlywheelVelocity(REST_VELOCITY);}
+    {robot.shooter.setFlywheelVelocity(REST_VELOCITY);
+        robot.lift.rest();
+    }
 
     @Override
     public boolean isFinished()

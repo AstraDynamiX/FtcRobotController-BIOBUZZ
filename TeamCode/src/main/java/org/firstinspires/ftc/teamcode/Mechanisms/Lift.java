@@ -14,7 +14,7 @@ public class Lift extends SubsystemBase
     private int READY_POS = 1600; //TODO
     private int SHOOT_POS = 2100;
     private int INTAKE_POS = -5;
-    private int REST_POS = 500;
+    private int REST_POS = 400;
 
     ElapsedTime timer = new ElapsedTime();
     private final MotorEx liftMotor; // Note: gear ratio 14/16

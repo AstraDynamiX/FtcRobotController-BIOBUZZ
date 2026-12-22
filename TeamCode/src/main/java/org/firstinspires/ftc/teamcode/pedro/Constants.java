@@ -42,8 +42,8 @@ public class Constants
         c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
         c.xPodOffset.set(2.7150654229592153);
         c.yPodOffset.set(3.7270853838582676);
-        c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
-        c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
+        c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
+        c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
         c.globalDistanceUnit.set(DistanceUnit.INCH);
         c.offsetUnits.set(DistanceUnit.INCH);
     });
@@ -61,7 +61,9 @@ public class Constants
                 c.coast.set(Controller.proportionalFeedforward(0.0167837966690543));
                 c.brake.set(Controller.proportionalFeedforward(0.014266227168696155));
 
-                c.headingFeedback.set(Controller.proportional(14.04710982857881));
+//                c.headingFeedback.set(Controller.proportional(14.04710982857881));
+                c.headingFeedback.set(Controller.proportional(10.04710982857881));
+                //c.headingFeedback.set(Controller.pid(10.04710982857881, 0, 0.05));
                 c.headingBrakeCoefficients.set(Vector2D.cartesian(0.08380275896114266, 0.007312922427248088));
 
                 c.linearBrakeCoefficients.set(Matrix.diag(0.09160007823695969, 0.06098887688184105));
