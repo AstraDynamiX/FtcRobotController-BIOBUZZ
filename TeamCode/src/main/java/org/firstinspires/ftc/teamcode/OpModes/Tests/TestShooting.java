@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
 import com.acmerobotics.dashboard.FtcDashboard;
-import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.pedropathing.api.PoseFactory;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
@@ -21,7 +20,7 @@ import org.firstinspires.ftc.teamcode.Commands.elementary.SimpleShoot;
 import org.firstinspires.ftc.teamcode.Commands.elementary.SwitchShooterServo;
 import org.firstinspires.ftc.teamcode.Functions.Extra;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
-import org.firstinspires.ftc.teamcode.Mechanisms.OldShooter;
+import org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -197,7 +196,7 @@ public class TestShooting extends CommandOpMode
                                 robot.drive.follower.pose().x() + "," +
                                 robot.drive.follower.pose().y() + "," +
                                 robot.shooter.getVelocity() + "," +
-                                OldShooter.targetVel + "," +
+                                Shooter.targetVel + "," +
                                 robot.getVoltage() + "\n"
                 );
                 writer.flush();
@@ -221,7 +220,7 @@ public class TestShooting extends CommandOpMode
         packet.put("Velocity:", -robot.shooter.getVelocity());
         packet.put("Pose", robot.drive.follower.pose());
         packet.put("Distance:", robot.drive.follower.pose().distance(Extra.UP_RED_HIVE_POSE));
-        packet.put("Target Velocity", OldShooter.targetVel);
+        packet.put("Target Velocity", Shooter.targetVel);
         packet.put("Shoot State", Shoot.shootState);
         packet.fieldOverlay().setFill("blue").fillCircle(robot.drive.follower.pose().x(), robot.drive.follower.pose().y(), 10);
         FtcDashboard dashboard = FtcDashboard.getInstance();

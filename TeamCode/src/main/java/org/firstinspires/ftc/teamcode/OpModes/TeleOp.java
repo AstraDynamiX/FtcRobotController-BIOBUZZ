@@ -4,7 +4,6 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.pedropathing.api.PoseFactory;
-import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.RobotLog;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
@@ -21,10 +20,8 @@ import org.firstinspires.ftc.teamcode.Commands.elementary.SimpleShoot;
 import org.firstinspires.ftc.teamcode.Commands.elementary.SwitchShooterServo;
 import org.firstinspires.ftc.teamcode.Functions.Extra;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
-import org.firstinspires.ftc.teamcode.Mechanisms.OldShooter;
-import org.firstinspires.ftc.teamcode.Mechanisms.simple.Shooter;
+import org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
-import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 
@@ -232,11 +229,16 @@ public class TeleOp extends CommandOpMode
         packet.put("status", "alive");
 
         telemetry.addData("FIELD CENTRIC", fieldCentric);
-        /*float[][] colors = robot.slotReader.getRawColors();
+        float[][] colors = robot.slotReader.getRawColors();
         double[] distances = robot.slotReader.getDistances();
-        telemetry.addData("RAW RGB SLOT READINGS", "");*/
+        telemetry.addData("RAW RGB SLOT READINGS", "");
         for (int i = 0; i < 4; i++)
         {
+            telemetry.addData(
+                    "Slot " + i,
+                    "R: %.3f G: %.3f B: %.3f A: %.3f D: %.3f",
+                    colors[i][0], colors[i][1], colors[i][2], colors[i][3], distances[i]
+            );
             telemetry.addData("Slot " + i, robot.slotReader.getLockedSlotStatuses()[i]);
             telemetry.addData("", robot.slotReader.getCurrentSlotStatuses()[i]);
         }
@@ -274,7 +276,6 @@ public class TeleOp extends CommandOpMode
 
 
         final PoseFactory f = PoseFactory.degrees();
-        TelemetryPacket packet = new TelemetryPacket();
         packet.put("Voltage", robot.getVoltage());
         packet.put("Velocity:", -robot.shooter.getVelocity());
         packet.put("Pose", robot.drive.follower.pose());

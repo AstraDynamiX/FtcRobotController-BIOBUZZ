@@ -16,7 +16,7 @@ public class ShooterSetupTest extends OpMode
     {
         robot = Robot.getInstance();
         robot.init(hardwareMap, Robot.OP_MODE_TYPE.TELEOP);
-        robot.start(new Pose(0, 0, 0));
+        robot.start();
     }
 
     @Override

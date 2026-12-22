@@ -43,7 +43,7 @@ public class Fire extends CommandBase {
 
     public void end(boolean interrupted){
         if(!interrupted){
-            robot.shooter.deactivate();
+            //robot.shooter.deactivate();
         }
     }
 

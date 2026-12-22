@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit;
 public class Lift extends SubsystemBase
 {
     private int READY_POS = 1600; //TODO
-    private int SHOOT_POS = 2100;
+    private int SHOOT_POS = 2050;
     private int INTAKE_POS = -5;
     private int REST_POS = 400;
 

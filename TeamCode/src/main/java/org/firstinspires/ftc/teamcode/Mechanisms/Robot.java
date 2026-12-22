@@ -9,7 +9,7 @@ import com.seattlesolvers.solverslib.command.Command;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.simple.Shooter;
+import org.firstinspires.ftc.teamcode.Mechanisms.simple.SimpleShooter;
 
 // Singleton Robot class
 public class Robot extends com.seattlesolvers.solverslib.command.Robot

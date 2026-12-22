@@ -2,15 +2,15 @@ package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.simple.Shooter;
+import org.firstinspires.ftc.teamcode.Mechanisms.simple.SimpleShooter;
 import org.firstinspires.ftc.teamcode.Mechanisms.simple.SimpleDrive;
 
 public class TEST2112 extends OpMode {
     private SimpleDrive drive;
-    private Shooter shooter;
+    private SimpleShooter shooter;
 
     public void init(){
-        shooter = new Shooter(hardwareMap);
+        shooter = new SimpleShooter(hardwareMap);
         drive = new SimpleDrive(hardwareMap);
     }
 

@@ -42,7 +42,7 @@ public class SlotReader extends SubsystemBase
     public void initialize()
     {
         slotSensors[0].setGain(6);
-        slotSensors[1].setGain(7);
+        slotSensors[1].setGain(8);
         slotSensors[2].setGain(7);
         slotSensors[3].setGain(12);
 

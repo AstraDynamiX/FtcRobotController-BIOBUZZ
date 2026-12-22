@@ -1,17 +1,12 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.simple;
+package org.firstinspires.ftc.teamcode.Mechanisms;
 
-import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
-import com.seattlesolvers.solverslib.controller.PIDFController;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
-import org.firstinspires.ftc.teamcode.Functions.Extra;
-import org.firstinspires.ftc.teamcode.Mechanisms.SlotReader;
 
-@Config
 public class Shooter extends SubsystemBase
 {
     public static double RAMP_POLLEN_POS = 0.29;
@@ -22,17 +17,14 @@ public class Shooter extends SubsystemBase
     public ServoEx[] rampServos = new ServoEx[4];
 
     public static double targetVel = 0;
-    public static boolean isActive = false;
 
-    public static double TOLERANCE = 0.01;
-    public static long REST_VELOCITY;
-
-    public static double kP = 2e-4;
-    public static double kI = 8e-5;
+    public static double kP = 0.2;
+    public static double kI = 0.08;
     public static double kD = 0;
-    public static double F = 0;
-    public PIDFController pid = new PIDFController(kP, kI, kD, F);
 
+    public static double kS = 0;
+    public static double kV = 0;
+    public static double kA = 0;
 
 
     public Shooter(HardwareMap hardwareMap)
@@ -43,12 +35,21 @@ public class Shooter extends SubsystemBase
             rampServos[i].set(RAMP_POLLEN_POS);
         }
 
-        flywheelLeftMotor = new MotorEx(hardwareMap, "flywheelLeft");
-        flywheelRightMotor = new MotorEx(hardwareMap, "flywheelRight");
+        flywheelLeftMotor = initMotor(hardwareMap, "flywheelLeft");
+        flywheelRightMotor = initMotor(hardwareMap, "flywheelRight");
         flywheelLeftMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT);
         flywheelRightMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT);
         flywheelRightMotor.setInverted(false);
         flywheelLeftMotor.setInverted(true);
+    }
+
+    public MotorEx initMotor(HardwareMap hardwareMap, String id)
+    {
+        MotorEx motor = new MotorEx(hardwareMap, id);
+        motor.setVeloCoefficients(kP, kI, kD);
+        motor.setFeedforwardCoefficients(kS, kV, kA);
+
+        return motor;
     }
 
     public void setupShooters(SlotReader.SlotStatus[] slotStatuses)
@@ -76,48 +77,19 @@ public class Shooter extends SubsystemBase
     public void setFlywheelVelocity(double targetVelocity)
     {targetVel = targetVelocity;}
 
-    private void setIsActive(boolean active){
-        isActive = active;
-    }
-    public void activate(){this.setIsActive(true);}
-    public void deactivate(){this.setIsActive(false);}
-
     public boolean isAtTargetVelocity()
-    {return Math.abs(flywheelLeftMotor.getVelocity()- targetVel) <= TOLERANCE;}
-
-    public boolean isActive()
-    {return isActive;}
+    {return Math.abs(flywheelLeftMotor.getVelocity()- targetVel) <= 0.01;}
 
     public double getVelocity()
     {return flywheelLeftMotor.getVelocity();}
 
-    public void spinUp()
-    {
-        this.activate();
-        this.setFlywheelVelocity(REST_VELOCITY);
-    }
 
-
-    public void initialize() {
-        setupShooters(new SlotReader.SlotStatus[] {
-                SlotReader.SlotStatus.POLLEN,
-                SlotReader.SlotStatus.POLLEN,
-                SlotReader.SlotStatus.POLLEN,
-                SlotReader.SlotStatus.POLLEN
-        });
-    }
+    public void initialize() {}
 
     public void normal()
     {
-        if(isActive){
-            double pow = pid.calculate(flywheelLeftMotor.getCorrectedVelocity(), targetVel);
-            flywheelRightMotor.set(Extra.clamp(pow, -1, 1));
-            flywheelLeftMotor.set(Extra.clamp(pow, -1, 1));
-        }else {
-            flywheelRightMotor.set(0);
-            flywheelLeftMotor.set(0);
-        }
-
+        flywheelLeftMotor.setVelocity(targetVel);
+        flywheelRightMotor.setVelocity(targetVel);
     }
 
     public void periodic() {this.normal();}
