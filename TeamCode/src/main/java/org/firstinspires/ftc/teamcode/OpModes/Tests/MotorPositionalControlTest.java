@@ -1,7 +1,8 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
-import static org.firstinspires.ftc.teamcode.Mechanisms.Helpers.Extra.ComputeTargetAngle;
+import static org.firstinspires.ftc.teamcode.Functions.Extra.ComputeTargetAngle;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
@@ -10,6 +11,7 @@ import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import org.firstinspires.ftc.teamcode.Mechanisms.LocalizationBoard;
 
 @TeleOp(group = "tests")
+@Disabled
 public class MotorPositionalControlTest extends OpMode
 {
     private double TICKS_PER_REV;
@@ -34,7 +36,7 @@ public class MotorPositionalControlTest extends OpMode
     @Override
     public void init()
     {
-        LocalizationBoard.init(hardwareMap);
+        LocalizationBoard.init(hardwareMap, 7);
 
         motor = new MotorEx(hardwareMap, "turret", Motor.GoBILDA.RPM_435);
         motor.setRunMode(MotorEx.RunMode.PositionControl);
@@ -61,7 +63,7 @@ public class MotorPositionalControlTest extends OpMode
 
         currentAngleTicks = motor.getCurrentPosition() / GEAR_RATIO;
         currentAngle = currentAngleTicks / TICKS_PER_REV * 2 * Math.PI;
-        LocalizationBoard.cameraPosition.yaw = currentAngle;
+        LocalizationBoard.SetCameraOrientation(currentAngle);
 
         // Control motor using joystick, where joystick points = where motor points
         // (release => motor keeps position)
@@ -69,7 +71,7 @@ public class MotorPositionalControlTest extends OpMode
         {desiredAngle = Math.atan2(-gamepad1.left_stick_y, gamepad1.left_stick_x) - Math.PI/2;}
         else if (!joystickControl)
         {
-            bearing = LocalizationBoard.GetAprilTagPosition("bearing");
+            bearing = LocalizationBoard.GetAprilTag("bearing");
             desiredAngle = -bearing;
         }
 

@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.OpModes.Readers;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -22,6 +23,7 @@ import java.io.IOException;
  */
 
 @TeleOp(group = "readers")
+@Disabled
 public class MotorStepReader extends OpMode
 {
     private FileWriter writer;
