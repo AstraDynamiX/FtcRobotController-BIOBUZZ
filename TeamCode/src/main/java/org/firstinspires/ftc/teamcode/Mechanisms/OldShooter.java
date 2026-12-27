@@ -1,20 +1,31 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
-//Use Shooter.java from Mechanisms.simple
+@Config
 public class OldShooter extends SubsystemBase
 {
-    public static double RAMP_POLLEN_POS = 0.29;
-    public static double RAMP_NECTAR_POS = 1;
+    public static double RAMP_POLLEN_POS0 = 0.29;
+    public static double RAMP_POLLEN_POS1 = 0.29;
+    public static double RAMP_POLLEN_POS2 = 0.29;
+    public static double RAMP_POLLEN_POS3 = 0.29;
+
+    public static double RAMP_NECTAR_POS0 = 1;
+    public static double RAMP_NECTAR_POS1 = 1;
+    public static double RAMP_NECTAR_POS2 = 1;
+    public static double RAMP_NECTAR_POS3 = 1;
 
     public MotorEx flywheelLeftMotor;
     public MotorEx flywheelRightMotor;
-    public ServoEx[] rampServos = new ServoEx[4];
+    public ServoEx ramp0;
+    public ServoEx ramp1;
+    public ServoEx ramp2;
+    public ServoEx ramp3;
 
     public static double targetVel = 0;
 
@@ -29,11 +40,10 @@ public class OldShooter extends SubsystemBase
 
     public OldShooter(HardwareMap hardwareMap)
     {
-        for (int i = 0; i < 4; i++)
-        {
-            rampServos[i] = new ServoEx(hardwareMap, "ramp" + i);
-            rampServos[i].set(RAMP_POLLEN_POS);
-        }
+        ramp0 = new ServoEx(hardwareMap, "ramp0");
+        ramp1 = new ServoEx(hardwareMap, "ramp1");
+        ramp2 = new ServoEx(hardwareMap, "ramp2");
+        ramp3 = new ServoEx(hardwareMap, "ramp3");
 
         flywheelLeftMotor = initMotor(hardwareMap, "flywheelLeft");
         flywheelRightMotor = initMotor(hardwareMap, "flywheelRight");
@@ -56,21 +66,26 @@ public class OldShooter extends SubsystemBase
     {
         if (slotStatuses.length != 4) {throw new IllegalArgumentException("There must be 4 slot statuses!");}
 
-        for (int i = 0; i < 4; i++)
+        if(slotStatuses[0] == SlotReader.SlotStatus.NECTAR)
         {
-            switch (slotStatuses[i])
-            {
-                case POLLEN:
-                {
-                    rampServos[i].set(RAMP_POLLEN_POS);
-                    break;
-                }
-                case NECTAR:
-                {
-                    rampServos[i].set(RAMP_NECTAR_POS);
-                    break;
-                }
-            }
+            ramp0.set(RAMP_NECTAR_POS0);
+        } else {
+            ramp0.set(RAMP_POLLEN_POS0);
+        }
+        if (slotStatuses[1] == SlotReader.SlotStatus.NECTAR) {
+            ramp1.set(RAMP_NECTAR_POS1);
+        } else {
+            ramp1.set(RAMP_POLLEN_POS1);
+        }
+        if (slotStatuses[2] == SlotReader.SlotStatus.NECTAR) {
+            ramp2.set(RAMP_NECTAR_POS2);
+        } else {
+            ramp2.set(RAMP_POLLEN_POS2);
+        }
+        if (slotStatuses[3] == SlotReader.SlotStatus.NECTAR) {
+            ramp3.set(RAMP_NECTAR_POS3);
+        } else {
+            ramp3.set(RAMP_POLLEN_POS3);
         }
     }
 

@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.OpModes.Tests;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
@@ -15,6 +16,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.simple.SimpleDrive;
 
 @TeleOp(name = "Test 112", group = "test")
 @Config
+@Disabled
 public class TEST2112 extends CommandOpMode {
     private Robot robot;
     public static double Vel;

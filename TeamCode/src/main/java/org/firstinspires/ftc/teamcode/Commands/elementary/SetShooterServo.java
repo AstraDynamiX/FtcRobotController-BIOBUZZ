@@ -6,6 +6,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 import org.firstinspires.ftc.teamcode.Mechanisms.OldShooter;
 import org.firstinspires.ftc.teamcode.Mechanisms.SlotReader;
 
+@Deprecated
 public class SetShooterServo extends CommandBase {
     private Robot robot;
     private int n;
@@ -18,7 +19,7 @@ public class SetShooterServo extends CommandBase {
 
     @Override
     public void initialize(){
-        switch (status){
+        /*switch (status){
             case POLLEN:{
                 robot.shooter.rampServos[n].set(OldShooter.RAMP_POLLEN_POS);
                 break;
@@ -31,7 +32,7 @@ public class SetShooterServo extends CommandBase {
                 robot.shooter.rampServos[n].set(OldShooter.RAMP_POLLEN_POS);
                 break;
             }
-        }
+        }*/
     }
 
     @Override
