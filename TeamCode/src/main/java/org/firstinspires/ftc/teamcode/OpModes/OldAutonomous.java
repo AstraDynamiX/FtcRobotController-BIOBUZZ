@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.OpModes;
 
-import static org.firstinspires.ftc.teamcode.Mechanisms.Helpers.Extra.NormalizeAngle;
+/*import static org.firstinspires.ftc.teamcode.Mechanisms.Helpers.Extra.NormalizeAngle;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.geometry.BezierLine;
@@ -34,7 +34,7 @@ class AutoStep
 }
 
 @com.qualcomm.robotcore.eventloop.opmode.Autonomous(name = "Autonomous")
-public class Autonomous extends OpMode
+public class OldAutonomous extends OpMode
 {
     private final double SHOOT_DELAY = 3000; // Wait for flywheel rev
     private final double SHOOT_TIME = 3000; // Wait for shooting before starting path
@@ -202,7 +202,7 @@ public class Autonomous extends OpMode
      *  - the end pose of a step is the start pose of the next step
      *  - only the poses from one alliance (side of the field) is used
      */
-    private void StartRoutine(Pose start)
+    /*private void StartRoutine(Pose start)
     {
         currentPose = AlliancePose(start);
         follower.setPose(currentPose);
@@ -256,4 +256,4 @@ public class Autonomous extends OpMode
         }
     }
 
-}
+}*/

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.Helpers;
+package org.firstinspires.ftc.teamcode.Functions;
 
 public class Rotations
 {

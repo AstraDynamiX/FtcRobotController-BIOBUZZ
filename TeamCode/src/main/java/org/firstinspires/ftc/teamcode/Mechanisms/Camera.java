@@ -1,18 +1,14 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
-import com.qualcomm.robotcore.hardware.HardwareMap;
+/*import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.limelightvision.LLResult;
-import com.qualcomm.hardware.limelightvision.LLResultTypes;
-import com.qualcomm.hardware.limelightvision.LLStatus;
 
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
-import org.firstinspires.ftc.robotcore.external.navigation.Position;
-import org.firstinspires.ftc.teamcode.Functions.BallPositionCalculator;
-import org.firstinspires.ftc.teamcode.Functions.Vector3d;
+//import org.firstinspires.ftc.teamcode.Functions.BallPositionCalculator;
+import org.firstinspires.ftc.teamcode.Functions.Vector3;
 import org.firstinspires.ftc.teamcode.Mechanisms.Robot.AllianceColor;
 
 import java.util.ArrayList;
@@ -108,17 +104,17 @@ public class Camera extends SubsystemBase
         return array;
     }
 
-    public ArrayList<Vector3d> getPollenLocations(LLResult result){
+    public ArrayList<Vector3> getPollenLocations(LLResult result){
         ArrayList<Pixel> centers = this.getRawBallCenters(result);
-        ArrayList<Vector3d> positions = new ArrayList<>();
+        ArrayList<Vector3> positions = new ArrayList<>();
         for(Pixel p : centers){
             positions.add(calculator.calculate(p,POLLEN_RADIUS));
         }
         return positions;
     }
-    public ArrayList<Vector3d> getNectarLocations(LLResult result){
+    public ArrayList<Vector3> getNectarLocations(LLResult result){
         ArrayList<Pixel> centers = this.getRawBallCenters(result);
-        ArrayList<Vector3d> positions = new ArrayList<Vector3d>();
+        ArrayList<Vector3> positions = new ArrayList<Vector3>();
         for(Pixel p : centers){
             positions.add(calculator.calculate(p,NECTAR_RADIUS));
         }
@@ -142,4 +138,4 @@ public class Camera extends SubsystemBase
     }
 
 
-}
+}*/

@@ -15,7 +15,7 @@ public class CancelCommands extends CommandBase
         addRequirements(
                 robot.drive,
                 robot.intake,
-                robot.camera,
+                //robot.camera,
                 robot.lift,
                 robot.flowerRamp,
                 robot.shooter,

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.simple;
+package org.firstinspires.ftc.teamcode.Mechanisms.Simple;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
@@ -6,28 +6,25 @@ import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
 
-public class SimpleDrive extends SubsystemBase
+public class SimpleDrive
 {
-    private final MotorEx rfMotor;
-    private final MotorEx rbMotor;
-    private final MotorEx lfMotor;
-    private final MotorEx lbMotor;
+    private MotorEx rfMotor;
+    private MotorEx rbMotor;
+    private MotorEx lfMotor;
+    private MotorEx lbMotor;
 
     private final double FORWARD_COEF = 0.95;
     private final double STRAFE_COEF = 0.95;
     private final double YAW_COEF = 0.95;
 
 
-    public SimpleDrive (HardwareMap hardwareMap)
+    public void initialize(HardwareMap hardwareMap)
     {
         rfMotor = new MotorEx(hardwareMap, "rfWheel");
         rbMotor = new MotorEx(hardwareMap, "rbWheel");
         lfMotor = new MotorEx(hardwareMap, "lfWheel");
         lbMotor = new MotorEx(hardwareMap, "lbWheel");
-    }
 
-    public void initialize()
-    {
         lbMotor.setInverted(true);
         lfMotor.setInverted(true);
 
@@ -42,13 +39,6 @@ public class SimpleDrive extends SubsystemBase
         lbMotor.setRunMode(Motor.RunMode.RawPower);
     }
 
-    public void SetPowers(double rfPower, double rbPower, double lfPower, double lbPower)
-    {
-        rfMotor.set(rfPower);
-        rbMotor.set(rbPower);
-        lfMotor.set(lfPower);
-        lbMotor.set(lbPower);
-    }
 
     public void PowerMecanum(double forward, double strafe, double yaw)
     {
@@ -58,11 +48,14 @@ public class SimpleDrive extends SubsystemBase
 
         double denominator = Math.max(Math.abs(modForward) + Math.abs(modStrafe) + Math.abs(modYaw), 1);
 
-        double frontLeftPower = (modForward + modStrafe + modYaw) / denominator;
-        double backLeftPower = modForward - modStrafe + modYaw;
-        double frontRightPower = modForward - modStrafe - modYaw;
-        double backRightPower = modForward + modStrafe - modYaw;
+        double lfPower = (modForward + modStrafe + modYaw) / denominator;
+        double lbPower = modForward - modStrafe + modYaw;
+        double rfPower = modForward - modStrafe - modYaw;
+        double rbPower = modForward + modStrafe - modYaw;
 
-        this.SetPowers(frontRightPower, backRightPower, frontLeftPower, backLeftPower);
+        rfMotor.set(rfPower);
+        rbMotor.set(rbPower);
+        lfMotor.set(lfPower);
+        lbMotor.set(lbPower);
     }
 }

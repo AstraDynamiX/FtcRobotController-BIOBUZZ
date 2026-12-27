@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.Functions;
 
-import org.firstinspires.ftc.teamcode.Functions.Vector3d;
-import org.firstinspires.ftc.teamcode.Mechanisms.Camera;
+/*import org.firstinspires.ftc.teamcode.Mechanisms.Camera;
 
 public class BallPositionCalculator {
 
@@ -12,7 +11,7 @@ public class BallPositionCalculator {
     private final double fx, fy, cx, cy;
 
     // Camera position relative to robot (meters)
-    private final Vector3d cameraPosition;
+    private final Vector3 cameraPosition;
 
     // Camera orientation (radians)
     private final double yaw, pitch, roll;
@@ -23,7 +22,7 @@ public class BallPositionCalculator {
     public BallPositionCalculator(
             double fx, double fy,
             double cx, double cy,
-            Vector3d cameraPosition,
+            Vector3 cameraPosition,
             double yawDegrees,
             double pitchDegrees,
             double rollDegrees
@@ -53,7 +52,7 @@ public class BallPositionCalculator {
      * @return {x, y, z} in meters, or null if no valid
      *         forward ray-plane intersection exists.
      */
-    public Vector3d calculate(Camera.Pixel pixel, double ballRadius) {
+   /* public Vector3 calculate(Camera.Pixel pixel, double ballRadius) {
         //ballRadius is in meters
 
         // 1. Pixel -> normalized camera ray
@@ -118,6 +117,6 @@ public class BallPositionCalculator {
         double ballY = cameraPosition.getY() + t * dy;
         double ballZ = ballRadius;
 
-        return  new Vector3d(ballX, ballY, ballZ);
+        return  new Vector3(ballX, ballY, ballZ);
     }
-}
+}*/

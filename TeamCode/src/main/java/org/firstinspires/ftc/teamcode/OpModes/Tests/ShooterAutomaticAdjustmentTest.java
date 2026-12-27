@@ -50,7 +50,7 @@ public class ShooterAutomaticAdjustmentTest extends OpMode
     @Override
     public void init()
     {
-        CamBoard.init(hardwareMap, 8);
+        CamBoard.init(hardwareMap);
 
         intake = hardwareMap.get(DcMotor.class, "intake");
         leftFlywheel = initMotor(hardwareMap, true, "leftFlywheel");
@@ -85,7 +85,7 @@ public class ShooterAutomaticAdjustmentTest extends OpMode
         LAUNCH_ANGLE = Math.toRadians(LAUNCH_ANGLE_DEGREES);
         //GOAL_ANGLE = Math.toRadians(GOAL_ANGLE_DEGREES);
 
-        distanceToGoal = CamBoard.GetAprilTag("range");
+        distanceToGoal = CamBoard.GetAprilTagPosition("range");
         if (distanceToGoal == 999999) return;
 
         ballExitSpeed = distanceToGoal / Math.cos(LAUNCH_ANGLE) *

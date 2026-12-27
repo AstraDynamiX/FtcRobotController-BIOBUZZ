@@ -1,9 +1,10 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
-import static org.firstinspires.ftc.teamcode.Mechanisms.Helpers.Rotations.getRotation;
+import static org.firstinspires.ftc.teamcode.Functions.Rotations.getRotation;
 
 import com.pedropathing.follower.Follower;
-import com.pedropathing.ftc.localization.localizers.PinpointLocalizer;
+import com.pedropathing.math.Pose;
+import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
@@ -15,16 +16,17 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
-import org.firstinspires.ftc.teamcode.Mechanisms.Helpers.CameraPosition;
-import org.firstinspires.ftc.teamcode.Mechanisms.Helpers.Matrix3;
-import org.firstinspires.ftc.teamcode.Mechanisms.Helpers.Vector3;
+import org.firstinspires.ftc.teamcode.Functions.CameraPosition;
+import org.firstinspires.ftc.teamcode.Functions.Matrix3;
+import org.firstinspires.ftc.teamcode.Functions.Vector3;
+
 
 public class LocalizationBoard
 {
     public CameraPosition cameraPosition;
 
     private Limelight3A limelight;
-    private GoBildaPinpointDriver pinpoint;
+    private PinpointLocalizer pinpoint;
 
     private double prevFieldForward = 0;
     private double prevFieldRight = 0;
@@ -39,18 +41,16 @@ public class LocalizationBoard
 
     public void init(HardwareMap hwMap)
     {
-        limelight = hwMap.get(Limelight3A.class, "limelight");
+        limelight = hwMap.get(Limelight3A.class, "camera");
+        limelight.pipelineSwitch(3);
 
         cameraPosition = new CameraPosition();
     }
 
-    public void init(HardwareMap hwMap, Follower follower)
+    public void init(HardwareMap hardwareMap, Follower follower)
     {
-        init(hwMap);
-
-        PinpointLocalizer localizer =
-                (PinpointLocalizer) follower.getPoseTracker().getLocalizer();
-        pinpoint = localizer.getPinpoint();
+        init(hardwareMap);
+        pinpoint = (PinpointLocalizer) follower.localizer;
 
         odometryAvailable = true;
     }
@@ -76,10 +76,17 @@ public class LocalizationBoard
         double distance = 999999;
         double bearing = 999999;
 
-        Pose2D pos = pinpoint.getPosition();
-        double curFieldForward = pos.getX(DistanceUnit.INCH);
-        double curFieldRight = pos.getY(DistanceUnit.INCH);
-        double curHeading = pos.getHeading(AngleUnit.RADIANS);
+        double curFieldForward = 0;
+        double curFieldRight = 0;
+        double curHeading = 0;
+
+        if (odometryAvailable)
+        {
+            Pose pos = pinpoint.pose();
+            curFieldForward = pos.x();
+            curFieldRight = pos.y();
+            curHeading = pos.heading();
+        }
 
         // Determine whether camera sees tag or not
         if (limelight == null) useCamera = false;
