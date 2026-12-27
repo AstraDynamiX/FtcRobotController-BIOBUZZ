@@ -34,7 +34,7 @@ public class TeleOp extends CommandOpMode
 {
     private FileWriter writer;
     private double lastLogTime = 0;
-    public static volatile long SHOOT_VEL = 2250;
+    public static volatile long SHOOT_VEL = 1800;
     private ElapsedTime now = new ElapsedTime();
 
     public Robot robot;

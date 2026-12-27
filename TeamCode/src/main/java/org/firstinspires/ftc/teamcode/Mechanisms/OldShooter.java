@@ -6,7 +6,6 @@ import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
-@Deprecated
 //Use Shooter.java from Mechanisms.simple
 public class OldShooter extends SubsystemBase
 {

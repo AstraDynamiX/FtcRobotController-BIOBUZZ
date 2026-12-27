@@ -15,7 +15,6 @@ public class PrepareToShoot extends CommandBase {
 
     public void initialize()
     {
-        robot.shooter.spinUp();
         robot.lift.ready();
     }
 

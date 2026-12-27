@@ -27,7 +27,7 @@ public class Shooter extends SubsystemBase
     public static double TOLERANCE = 0.01;
     public static long REST_VELOCITY;
 
-    public static double kP = 2e-4;
+    public static double kP = 0.1;
     public static double kI = 8e-5;
     public static double kD = 0;
     public static double F = 0;
@@ -114,7 +114,7 @@ public class Shooter extends SubsystemBase
             double pow = pid.calculate(flywheelLeftMotor.getCorrectedVelocity(), targetVel);
             flywheelRightMotor.set(Extra.clamp(pow, -1, 1));
             flywheelLeftMotor.set(Extra.clamp(pow, -1, 1));
-        }else {
+        } else {
             flywheelRightMotor.set(0);
             flywheelLeftMotor.set(0);
         }

@@ -1,27 +1,60 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.seattlesolvers.solverslib.command.CommandOpMode;
+import com.seattlesolvers.solverslib.command.CommandScheduler;
 
+import org.firstinspires.ftc.teamcode.Commands.elementary.SimpleShoot;
+import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 import org.firstinspires.ftc.teamcode.Mechanisms.simple.Shooter;
 import org.firstinspires.ftc.teamcode.Mechanisms.simple.SimpleDrive;
 
-public class TEST2112 extends OpMode {
-    private SimpleDrive drive;
-    private Shooter shooter;
+@TeleOp(name = "Test 112", group = "test")
+@Config
+public class TEST2112 extends CommandOpMode {
+    private Robot robot;
+    public static double Vel;
 
-    public void init(){
-        shooter = new Shooter(hardwareMap);
-        drive = new SimpleDrive(hardwareMap);
+    public void initialize(){
+        robot = Robot.getInstance();
+        robot.init(hardwareMap, Robot.OP_MODE_TYPE.AUTO);
+        register(
+                robot.shooter,
+                robot.drive,
+                robot.lift
+        );
     }
 
-    public void start(){
-        shooter.initialize();
-        drive.initialize();
+    public void preRun(){
+        robot.start();
     }
 
-    @Override
-    public void loop() {
-        drive.PowerMecanum(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
-        shooter.setFlywheelVelocity(5800);
+    public void run(){
+        if (gamepad1.circleWasReleased()){
+            robot.lift.shoot();
+        }
+        if (gamepad1.dpadDownWasPressed()){
+            Vel-=20;
+        }
+        if (gamepad1.dpadUpWasPressed()){
+            Vel+=20;
+        }
+
+        robot.shooter.setFlywheelVelocity(Vel);
+
+        CommandScheduler.getInstance().run();
+
+        TelemetryPacket packet = new TelemetryPacket();
+        packet.put("VEL", Vel);
+        packet.put("Real Velocity", robot.shooter.getVelocity());
+        FtcDashboard dashboard = FtcDashboard.getInstance();
+        dashboard.sendTelemetryPacket(packet);
+
+        telemetry.addData("Target Velocity: ", Vel);
+        telemetry.addData("Real Velocity: ", robot.shooter.getVelocity());
     }
 }

@@ -8,10 +8,11 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Robot;
 
 import java.util.concurrent.TimeUnit;
 
+@Config
 public class Shoot extends CommandBase
 {
     public static double TARGET_VEL = 2300;
-    public static double REST_VEL = 1000;
+    public static double REST_VEL = 1800;
 
     private final Robot robot;
     private ElapsedTime timer = new ElapsedTime();

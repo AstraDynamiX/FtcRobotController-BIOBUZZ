@@ -43,7 +43,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
     public static double VOLTAGE_SENSOR_POLLING_RATE = 5; // Hertz
 
     public Drive drive;
-    public Shooter shooter;
+    public OldShooter shooter;
     public Lift lift;
     public Intake intake;
     public SlotReader slotReader;
@@ -58,7 +58,7 @@ public class Robot extends com.seattlesolvers.solverslib.command.Robot
     {
         drive = new Drive(hardwareMap);
         intake = new Intake(hardwareMap);
-        shooter = new Shooter(hardwareMap);
+        shooter = new OldShooter(hardwareMap);
         lift = new Lift(hardwareMap);
         flowerRamp = new FlowerRamp(hardwareMap);
         //camera = new Camera(hardwareMap);
