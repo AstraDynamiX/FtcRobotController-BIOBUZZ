@@ -134,18 +134,6 @@ public class TeleOp extends CommandOpMode
                         new SlewRateLimiter(8.0), // right stick x (turning can respond faster)
                         null                      // right stick y (not limited)
                 );
-
-        robot.drive.setDefaultCommand(
-                new PerpetualCommand(
-                new InstantCommand(
-                        ()-> {robot.drive.driveFieldCentric(
-                                driver1.getLeftY(),
-                                driver1.getLeftX(),
-                                driver1.getRightX() * 0.7
-                        );},
-                        robot.drive
-                )
-        ));
     }
 
     /*@Override
@@ -180,7 +168,8 @@ public class TeleOp extends CommandOpMode
         if (gamepad1.optionsWasPressed()) {fieldCentric = !fieldCentric;}
         if (fieldCentric)
         {robot.drive.driveFieldCentric(driver1.getLeftY(), -driver1.getLeftX(), -driver1.getRightX());}
-        else {robot.drive.driveRobotCentric(driver1.getLeftY(), -driver1.getLeftX(), -driver1.getRightX());}
+        else
+        {robot.drive.driveRobotCentric(driver1.getLeftY(), driver1.getLeftX(), driver1.getRightX());}
 
         // Front state
         if (gamepad1.triangleWasPressed())

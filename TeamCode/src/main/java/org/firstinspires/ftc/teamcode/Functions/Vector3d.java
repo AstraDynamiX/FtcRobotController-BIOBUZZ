@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.Functions;
 
+import androidx.annotation.CheckResult;
+import androidx.annotation.NonNull;
+
 import com.seattlesolvers.solverslib.geometry.Vector2d;
 
 /*
@@ -31,13 +34,15 @@ public class Vector3d {
     public double getY() {return y;}
     public double getZ() {return z;}
 
-    public Vector3d add(Vector3d v){
+    @CheckResult
+    public Vector3d add(@NonNull Vector3d v){
         return new Vector3d(this.getX() + v.getX(),
                 this.getY() + v.getY(),
                 this.getZ() + v.getZ());
     }
 
-    public Vector3d substract(Vector3d v){
+    @CheckResult
+    public Vector3d substract(@NonNull Vector3d v){
         return new Vector3d(
                 this.getX() - v.getX(),
                 this.getY() - v.getY(),
@@ -45,7 +50,8 @@ public class Vector3d {
         );
     }
 
-    public double dotProduct(Vector3d v){
+    @CheckResult
+    public double dotProduct(@NonNull Vector3d v){
         return (this.getX() * v.getX()) + (this.getY() * v.getY()) + (this.getZ() * v.getZ());
     }
 
@@ -53,11 +59,13 @@ public class Vector3d {
         return Math.sqrt(this.dotProduct(this));
     }
 
+    @CheckResult
     public Vector3d scalarMultiplication(double multiplier){
         return new Vector3d(this.getX() * multiplier, this.getY() * multiplier, this.getZ() * multiplier);
     }
 
-    public Vector3d crossProduct(Vector3d v){
+    @CheckResult
+    public Vector3d crossProduct(@NonNull Vector3d v){
         return new Vector3d(
                 (this.getY() * v.getZ()) - (this.getZ() * v.getY()),
                 (this.getZ() * v.getX()) - (this.getX() * v.getZ()),
@@ -65,7 +73,8 @@ public class Vector3d {
         );
     }
 
-    public Vector3d projectedOn(Vector3d v){
+    @CheckResult
+    public Vector3d projectedOn(@NonNull Vector3d v){
         return v.scalarMultiplication(this.dotProduct(v)/v.dotProduct(v));
     }
 
@@ -73,7 +82,8 @@ public class Vector3d {
         return this.substract(v).modulus();
     }
 
-    public Vector3d hadamardProduct(Vector3d v){ //element-wise product
+    @CheckResult
+    public Vector3d hadamardProduct(@NonNull Vector3d v){ //element-wise product
         return new Vector3d(
                 this.getX() * v.getX(),
                 this.getY() * v.getY(),

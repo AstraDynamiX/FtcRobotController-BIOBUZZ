@@ -11,8 +11,8 @@ import java.util.concurrent.TimeUnit;
 
 public class Intake extends SubsystemBase
 {
-    private double DOWN_POS = 0.095;
-    private double POLLEN_ONLY_POS = 0;
+    private double DOWN_POS = 0.35;
+    private double POLLEN_ONLY_POS = 0.3;
     private double REST_POS = 0.6;
 
     private double INTAKE_POW = -0.95;

@@ -16,6 +16,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.teamcode.pedro.custom.CompensatedMecanum;
 import org.firstinspires.ftc.teamcode.pedro.custom.CompensatedMecanumConfig;
 
 @Config
@@ -34,11 +35,13 @@ public class Constants
     public static double P_T_L = 2.3240757974985002;
     public static double S_T_L = 0.8586839067266664;
 
+    public static double STRAFE_YAW_COMPENSATION = 0.02;
+
 
     public static Follower create(HardwareMap h) {
         return new Follower(
                 new PinpointLocalizer(h, localizerConfig),
-                new Mecanum(h, drivetrainConfig),
+                new CompensatedMecanum(h, compensatedMecanumConfig),
                 new Foresight(foresightConfig)
         );
     }
@@ -57,7 +60,7 @@ public class Constants
     public static CompensatedMecanumConfig compensatedMecanumConfig = new CompensatedMecanumConfig(c ->{
         c.mecanumConfig.set(drivetrainConfig);
         c.USE_ASYMMETRIC_COMPENSATION.set(false);
-        c.STRAFE_YAW_COMPENSATION.set(0.0);
+        c.STRAFE_YAW_COMPENSATION.set(STRAFE_YAW_COMPENSATION);
     });
 
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
@@ -109,7 +112,7 @@ public class Constants
 
                 //NEW\\
                 c.headingDeviationTolerance.set(Math.toRadians(11.25)); //standard
-                c.headingDriveRatio.set(0.1);
+                //c.headingDriveRatio.set(0.1);
                 c.cosineScale.set(true);
             }
     );
